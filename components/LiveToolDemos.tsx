@@ -355,7 +355,7 @@ export function LiveToolDemos({ initialTab = "port" }: { initialTab?: DemoTab })
   // ──────────────────────────────────────────
   // 10. QRForge State
   // ──────────────────────────────────────────
-  const [qrText, setQrText] = useState("https://tools.saasuji.com");
+  const [qrText, setQrText] = useState("https://everytools.top");
   const [qrFg, setQrFg] = useState("#38bdf8");
   const [copiedQr, setCopiedQr] = useState(false);
 

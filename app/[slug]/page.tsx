@@ -41,12 +41,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `${product.name} — ${product.tagline} | Trexoo`,
     description: `${product.description} One-time purchase of $${product.priceUSD.toFixed(2)}. 100% offline macOS utility.`,
     alternates: {
-      canonical: `https://tools.saasuji.com/${product.slug}`,
+      canonical: `https://everytools.top/${product.slug}`,
     },
     openGraph: {
       title: `${product.name} — Standalone macOS Tool ($${product.priceUSD.toFixed(2)})`,
       description: product.tagline,
-      url: `https://tools.saasuji.com/${product.slug}`,
+      url: `https://everytools.top/${product.slug}`,
       siteName: "Trexoo",
       type: "website",
     },
@@ -94,12 +94,12 @@ export default async function ProductPage({ params }: PageProps) {
     },
     featureList: product.keyFeatures,
     description: product.description,
-    downloadUrl: `https://tools.saasuji.com${product.downloadUrl}`,
-    screenshot: product.image ? `https://tools.saasuji.com${product.image}` : undefined,
+    downloadUrl: `https://everytools.top${product.downloadUrl}`,
+    screenshot: product.image ? `https://everytools.top${product.image}` : undefined,
     author: {
       "@type": "Organization",
       name: "Trexoo",
-      url: "https://tools.saasuji.com",
+      url: "https://everytools.top",
     },
   };
 
@@ -111,19 +111,19 @@ export default async function ProductPage({ params }: PageProps) {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://tools.saasuji.com",
+        item: "https://everytools.top",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: product.category,
-        item: "https://tools.saasuji.com/products",
+        item: "https://everytools.top/products",
       },
       {
         "@type": "ListItem",
         position: 3,
         name: product.name,
-        item: `https://tools.saasuji.com/${product.slug}`,
+        item: `https://everytools.top/${product.slug}`,
       },
     ],
   };

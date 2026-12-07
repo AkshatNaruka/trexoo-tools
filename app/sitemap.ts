@@ -6,7 +6,7 @@ import { ALTERNATIVES } from "@/lib/alternatives";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://tools.saasuji.com";
+  const baseUrl = "https://everytools.top";
   const now = new Date();
 
   // 1. Core Platform & Pillar pages

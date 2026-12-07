@@ -9,12 +9,12 @@ export const metadata: Metadata = {
   description:
     "Offline tools for content creators and publishers. Vector QR generation, lossless image compression, and multi-page PDF compilation.",
   alternates: {
-    canonical: "https://tools.saasuji.com/content",
+    canonical: "https://everytools.top/content",
   },
   openGraph: {
     title: "Content & Media Automation Utilities | Trexoo",
     description: "Offline native tools for content creators and publishers.",
-    url: "https://tools.saasuji.com/content",
+    url: "https://everytools.top/content",
     siteName: "Trexoo",
     type: "website",
   },

@@ -7,13 +7,13 @@ export const metadata: Metadata = {
   description:
     "13 standalone Apple Silicon & Intel native utilities. Zero subscriptions, 100% offline. Pay $2.99–$14.99 once.",
   alternates: {
-    canonical: "https://tools.saasuji.com/products",
+    canonical: "https://everytools.top/products",
   },
   openGraph: {
     title: "Catalog — 13 Native macOS Utilities | Trexoo",
     description:
       "13 standalone native Mac utilities. 100% offline, zero subscriptions.",
-    url: "https://tools.saasuji.com/products",
+    url: "https://everytools.top/products",
     siteName: "Trexoo",
     type: "website",
   },
@@ -26,14 +26,14 @@ export default function ProductsPage() {
     name: "Native Apple Apps — macOS & iOS Utilities",
     description:
       "13 Standalone native Mac & iOS utilities. 100% offline, zero subscriptions.",
-    url: "https://tools.saasuji.com/products",
+    url: "https://everytools.top/products",
     mainEntity: {
       "@type": "ItemList",
       itemListElement: PRODUCTS.map((p, idx) => ({
         "@type": "ListItem",
         position: idx + 1,
         name: p.name,
-        url: `https://tools.saasuji.com/${p.slug}`,
+        url: `https://everytools.top/${p.slug}`,
         description: p.description,
       })),
     },

@@ -27,6 +27,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://tools.saasuji.com/sitemap.xml",
+    sitemap: "https://everytools.top/sitemap.xml",
   };
 }

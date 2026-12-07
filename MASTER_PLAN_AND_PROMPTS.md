@@ -5,7 +5,7 @@
 ### 1.1 Commercial & Routing Model
 - **100% Standalone One-Time Tools (Zero Bundles)**: Every utility in the Trexoo catalog is sold strictly as an individual, one-time lifetime license (`$2.99` to `$14.99`). There are no bundle packs, no recurring subscriptions, and no forced multi-app tiers.
 - **Unified Web App with Dual Routing (`baseurl/{product}` & `{product}.baseurl`)**:
-  - **Primary Path Routing**: `https://tools.saasuji.com/{product}` (or any configured `baseurl/{product}`, e.g. `/notchly`, `/portpilot`, `/spaceex`, `/jsonlens`, `/hashcheck`, `/timestamp`, `/subnetmate`, `/textdiff`, `/datecalc`, `/margincalc`, `/qrforge`, `/imageshrink`, `/images2pdf`).
+  - **Primary Path Routing**: `https://everytools.top/{product}` (or any configured `baseurl/{product}`, e.g. `/notchly`, `/portpilot`, `/spaceex`, `/jsonlens`, `/hashcheck`, `/timestamp`, `/subnetmate`, `/textdiff`, `/datecalc`, `/margincalc`, `/qrforge`, `/imageshrink`, `/images2pdf`).
   - **Subdomain Routing**: `https://{product}.trexoo.ai` transparently rewrites to `/{product}` via [`middleware.ts`](file:///Users/akshatnaruka/Desktop/iOS%20Tools/trexoo-web/middleware.ts).
   - **Legacy Path Normalization**: `/products/{product}` permanently redirects to `/{product}` via [`next.config.ts`](file:///Users/akshatnaruka/Desktop/iOS%20Tools/trexoo-web/next.config.ts), and all internal links across `Footer.tsx`, `app/checkout/page.tsx`, `ProductCard.tsx`, and `TrexooSuiteNav.tsx` resolve directly to `/{product}`.
 

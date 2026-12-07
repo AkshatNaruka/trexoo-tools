@@ -8,7 +8,7 @@ interface InstallCommandSnippetProps {
 }
 
 export function InstallCommandSnippet({
-  command = "curl -fsSL https://tools.saasuji.com/install.sh | bash -s jsonlens",
+  command = "curl -fsSL https://everytools.top/install.sh | bash -s jsonlens",
 }: InstallCommandSnippetProps) {
   const [copied, setCopied] = useState(false);
 

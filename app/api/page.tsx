@@ -18,12 +18,12 @@ export const metadata: Metadata = {
   description:
     "Unified developer platform for lifetime license verification, zero-auth checkout webhooks, and direct app distribution.",
   alternates: {
-    canonical: "https://tools.saasuji.com/api",
+    canonical: "https://everytools.top/api",
   },
   openGraph: {
     title: "Developer APIs & Tools | Trexoo",
     description: "Lightweight, zero-auth APIs for license validation and app distribution.",
-    url: "https://tools.saasuji.com/api",
+    url: "https://everytools.top/api",
     siteName: "Trexoo",
     type: "website",
   },

@@ -173,4 +173,4 @@ export function curlCommandFor(slug: string): string {
 }
 
 export const INSTALL_SCRIPT_URL = `https://raw.githubusercontent.com/${RELEASE_REPO}/${RELEASE_TAG}/install.sh`;
-export const SITE_INSTALL_SCRIPT_URL = "https://tools.saasuji.com/install.sh";
+export const SITE_INSTALL_SCRIPT_URL = "https://everytools.top/install.sh";

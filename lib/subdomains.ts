@@ -4,7 +4,7 @@ export const PRODUCT_SLUGS = new Set(PRODUCTS.map((p) => p.slug));
 
 export function getSubdomainHost(slug: string): string {
   const isProd = process.env.NODE_ENV === "production";
-  const baseDomain = process.env.NEXT_PUBLIC_BASE_DOMAIN || (isProd ? "tools.saasuji.com" : "localhost:3000");
+  const baseDomain = process.env.NEXT_PUBLIC_BASE_DOMAIN || (isProd ? "everytools.top" : "localhost:3000");
   
   if (baseDomain.includes("localhost")) {
     return `${slug}.localhost:3000`;

@@ -6,13 +6,13 @@ export const metadata: Metadata = {
   description:
     "Independent macOS & iOS software studio. Thirteen single-purpose native Swift utilities sold individually ($2.99–$14.99 once). Zero subscriptions, 100% offline.",
   alternates: {
-    canonical: "https://tools.saasuji.com",
+    canonical: "https://everytools.top",
   },
   openGraph: {
     title: "Trexoo — 13 Native macOS Utilities · Owned Forever",
     description:
       "Thirteen standalone native Mac utilities. Zero subscriptions, 100% offline execution.",
-    url: "https://tools.saasuji.com",
+    url: "https://everytools.top",
     siteName: "Trexoo",
     type: "website",
   },
@@ -29,10 +29,10 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Trexoo",
-    url: "https://tools.saasuji.com",
+    url: "https://everytools.top",
     description:
       "Independent technology studio crafting standalone native macOS & iOS utilities with zero subscriptions.",
-    logo: "https://tools.saasuji.com/icon.png",
+    logo: "https://everytools.top/icon.png",
     sameAs: ["https://x.com/trexooai"],
   };
 
@@ -40,7 +40,7 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Trexoo",
-    url: "https://tools.saasuji.com",
+    url: "https://everytools.top",
     description: "13 standalone native macOS utilities sold individually for life.",
   };
 

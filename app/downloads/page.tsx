@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: "Free Downloads — Every Trexoo Mac App | Trexoo",
   description:
     "Download any Trexoo macOS app directly. DMG installers and zipped app bundles, one-line curl installer, SHA-256 checksums. No account, no email gate.",
-  alternates: { canonical: "https://tools.saasuji.com/downloads" },
+  alternates: { canonical: "https://everytools.top/downloads" },
 };
 
 const tools = PRODUCTS.filter((product) => DOWNLOADS[product.slug]);
