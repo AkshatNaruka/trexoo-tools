@@ -1,0 +1,554 @@
+:root {
+  /* x.ai Pure Pitch-Black Design System */
+  --bg-primary: #000000;
+  --bg-secondary: #080808;
+  --bg-card: #0a0a0a;
+  --bg-card-hover: #111111;
+  --bg-elevated: #141414;
+  
+  --border-color: #1a1a1a;
+  --border-subtle: #141414;
+  --border-hover: #333333;
+  --border-focus: #555555;
+  --border: #1a1a1a;
+
+  --text-primary: #ffffff;
+  --text-secondary: #888888;
+  --text-muted: #555555;
+  --text-disabled: #333333;
+
+  /* Accents */
+  --accent-white: #ffffff;
+  --accent-emerald: #10b981;
+  --accent-sky: #38bdf8;
+  --accent-amber: #f59e0b;
+  --accent-rose: #f43f5e;
+  --accent-blue: #3b82f6;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "SF Mono", "Geist Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Structural Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+}
+
+/* Subtle Geometric Grid Backdrop */
+.grid-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 640px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 65% 55% at 50% 0%, #000 70%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 65% 55% at 50% 0%, #000 70%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Typography Helpers */
+.font-display {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.hero-title {
+  font-size: clamp(2.6rem, 5.8vw, 4.4rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  color: #ffffff;
+}
+
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 640px;
+}
+
+/* x.ai Minimalist Cards */
+.glass-card, .x-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  position: relative;
+}
+
+.glass-card:hover, .x-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+}
+
+/* Bento Card Style (from x.ai) */
+.x-bento-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.x-bento-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: #0d0d0d;
+  transform: translateY(-2px);
+}
+
+/* Badges & Monospace Tags */
+.badge, .x-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.03);
+  color: #cccccc;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.badge-green {
+  background: rgba(16, 185, 129, 0.1);
+  color: #34d399;
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+.badge-blue {
+  background: rgba(56, 189, 248, 0.1);
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+/* x.ai Pill Buttons */
+.btn-primary, .x-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #000000;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 9px 20px;
+  border-radius: var(--radius-full);
+  border: 1px solid #ffffff;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-primary:hover, .x-btn-primary:hover {
+  background: #e5e5e5;
+  border-color: #e5e5e5;
+  transform: translateY(-1px);
+}
+
+.btn-secondary, .x-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 0.85rem;
+  padding: 9px 20px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-secondary:hover, .x-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-ghost, .x-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-ghost:hover, .x-btn-ghost:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Code Snippet / Terminal Box */
+.terminal-block {
+  background: #070707;
+  border: 1px solid #1c1c1c;
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Traffic Light Terminal Window Chrome */
+.terminal-window {
+  background: #050505;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.8);
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: #090909;
+}
+
+.traffic-lights {
+  display: flex;
+  gap: 6px;
+}
+
+.traffic-light {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.traffic-light-red { background: #ff5f57; }
+.traffic-light-yellow { background: #febc2e; }
+.traffic-light-green { background: #28c840; }
+
+/* Table styles for comparisons */
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.comparison-table th {
+  text-align: left;
+  padding: 12px 16px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.comparison-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.comparison-table tr:hover td {
+  background: #0a0a0a;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #333333;
+}
+
+/* ==========================================================================
+   NotchBay-Inspired Tactile & Kinetic Enhancements
+   ========================================================================== */
+
+/* 1. Reveal on scroll (smooth blur-to-focus transition) */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  filter: blur(8px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* 2. Floating Dynamic Island Notch Header */
+.notch-nav {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #000000;
+  color: #ffffff;
+  border-radius: 0 0 24px 24px;
+  padding: 10px 14px 10px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: none;
+  max-width: calc(100vw - 32px);
+  transition: all 0.42s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.85);
+}
+
+.notch-nav.nav-compact {
+  padding: 7px 12px 7px 16px;
+  gap: 2px;
+}
+
+.notch-nav .links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow: hidden;
+  max-width: 420px;
+  transition: max-width 0.42s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.28s ease,
+              transform 0.42s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.notch-nav.nav-compact .links {
+  max-width: 0;
+  opacity: 0;
+  transform: translateX(-8px);
+  pointer-events: none;
+}
+
+.navdiv {
+  width: 0;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.25);
+  opacity: 0;
+  margin: 0 -2px;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.26s ease,
+              margin 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.notch-nav.nav-compact .navdiv {
+  width: 1px;
+  opacity: 1;
+  margin: 0 10px;
+}
+
+/* Dynamic Island Ambient Aura */
+#navGlow {
+  position: fixed;
+  top: -46px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 960px;
+  max-width: 96vw;
+  height: 260px;
+  z-index: 99;
+  pointer-events: none;
+  opacity: 0.9;
+  transition: opacity 0.7s ease;
+}
+
+#navGlow .aura {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(34% 28% at 50% 18%, rgba(255, 255, 255, 0.24), transparent 70%),
+    radial-gradient(54% 46% at 50% 24%, rgba(56, 189, 248, 0.14), transparent 72%),
+    radial-gradient(74% 64% at 50% 32%, rgba(16, 185, 129, 0.1), transparent 75%);
+  filter: blur(28px);
+  animation: naura 7s ease-in-out infinite alternate;
+}
+
+@keyframes naura {
+  from { transform: translateY(-6px) scale(1); opacity: 0.72; }
+  to   { transform: translateY(12px) scale(1.06); opacity: 1; }
+}
+
+/* 3. Ticker Marquee */
+.ticker {
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 14px 0;
+  position: relative;
+  background: #000000;
+}
+
+.ticker-track {
+  display: flex;
+  gap: 42px;
+  white-space: nowrap;
+  animation: tick 32s linear infinite;
+  width: max-content;
+}
+
+@keyframes tick {
+  to { transform: translateX(-50%); }
+}
+
+.ticker span {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ticker b {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.ticker .dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+}
+
+/* 4. Tactile Button Physics */
+.btn-tactile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.2s ease,
+              background-color 0.2s ease,
+              border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-tactile:hover {
+  transform: translateY(-2px);
+}
+
+.btn-tactile:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* 5. Reduced Motion Safety */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  #navGlow .aura {
+    animation: none !important;
+  }
+  .ticker-track {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01s !important;
+    transition-duration: 0.01s !important;
+  }
+}
+
+/* 6. Pure CSS Card Hover Utility */
+.card-hover-border {
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.card-hover-border:hover {
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+

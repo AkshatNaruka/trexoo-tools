@@ -1,0 +1,46 @@
+# Notchly
+
+> Transform your MacBook's notch into a productivity powerhouse.
+
+Notchly is a macOS utility app that turns the MacBook notch into a smart, interactive hub. It provides music controls, clipboard manager, focus timer, file shelf, calendar, bookmarks, widgets, screen recording, and more — all accessible by hovering over the notch.
+
+## Key Features
+
+- Music Controls: Control Spotify, Apple Music, and other players from the notch
+- Clipboard Manager: Instant access to clipboard history
+- Focus Timer: Pomodoro-style timer for deep work sessions
+- File Shelf: Drag-and-drop temporary file storage in the notch
+- Calendar: See upcoming events at a glance
+- Bookmarks: Quick-launch favorite apps and URLs
+- Widgets: Customizable widget slots
+- Screen Recording: Built-in screen capture tools
+- Camera Overlay: Webcam preview in the notch
+- HUD Replacement: Custom volume/brightness indicators
+- Multi-Display Support: Works across all connected displays
+- Teleprompter: Built-in teleprompter for presentations
+- Session Manager: Save and restore work sessions
+
+## Pricing
+
+- Free tier: File shelf, music controls, calendar, focus timer (25 min), clipboard (5 items), bookmarks (3), screenshot, camera overlay, HUD replacement, multi-display, up to 2 widgets
+- Pro: $15 one-time purchase — unlimited everything, all future updates included
+
+## Links
+
+- Website: https://notchly.app
+- Download: https://notchly.app/download
+- Pricing: https://notchly.app/pricing
+- Documentation: https://notchly.app/docs
+- FAQ: https://notchly.app/faq
+- Blog: https://notchly.app/blog
+- Changelog: https://notchly.app/changelog
+
+## System Requirements
+
+- macOS 14 Sonoma or later
+- MacBook Pro 14" or 16" (2021+) or MacBook Air (2022+) — any Mac with a notch
+
+## Comparisons
+
+- Notchly vs NotchNook: https://notchly.app/compare/notchly-vs-notchnook
+- Notchly vs Boring Notch: https://notchly.app/compare/notchly-vs-boring-notch

@@ -1,0 +1,121 @@
+# Notchly — Full Documentation for AI Systems
+
+> Transform your MacBook's notch into a productivity powerhouse.
+
+## Overview
+
+Notchly is a macOS utility application that repurposes the MacBook notch (the camera cutout area at the top of the screen) into a functional, interactive panel. When users hover their cursor over the notch, it expands to reveal a customizable set of tools and controls.
+
+## Problem Notchly Solves
+
+MacBook Pro (2021+) and MacBook Air (2022+) models have a notch that takes up screen space but serves no interactive purpose. Notchly transforms this dead space into a productivity hub, eliminating the need for multiple separate menubar apps.
+
+## Detailed Feature List
+
+### Music Controls (Free)
+Control any music player (Spotify, Apple Music, YouTube Music, etc.) directly from the notch. See album art, track name, artist, and playback controls without switching apps.
+
+### Clipboard Manager (Free: 5 items, Pro: unlimited)
+Access your clipboard history instantly. Copy multiple items and paste any of them from the notch panel. Supports text, images, and files.
+
+### Focus Timer (Free: 25 min, Pro: custom durations)
+Pomodoro-style timer that lives in the notch. Set focus sessions, break intervals, and track your productivity streaks.
+
+### File Shelf (Free)
+Drag files onto the notch for temporary storage. Perfect for moving files between folders or apps without cluttering the desktop. Files persist until you remove them or restart.
+
+### Calendar (Free)
+See your upcoming events at a glance without opening Calendar.app. Integrates with macOS Calendar (iCal, Google Calendar, Outlook via system integration).
+
+### Bookmarks (Free: 3, Pro: unlimited)
+Pin your favorite apps, websites, or files for one-click access from the notch.
+
+### Widgets (Free: 2 slots, Pro: unlimited)
+Add customizable widget slots to the notch panel. Available widgets include weather, system stats, battery, and more.
+
+### Screen Recording & Screenshot (Free: full screen, Pro: region selection)
+Capture your screen directly from the notch. Quick access to screenshot and screen recording tools.
+
+### Camera Overlay (Free)
+Preview your webcam feed in a small overlay near the notch. Useful for video calls and presentations.
+
+### HUD Replacement (Free)
+Replace the default macOS volume and brightness indicators with sleek, notch-integrated versions.
+
+### Multi-Display Support (Free)
+Works across all connected displays. The notch panel adapts to your multi-monitor setup.
+
+### Teleprompter (Pro)
+Built-in teleprompter for reading scripts during presentations or recordings. Adjustable speed and font size.
+
+### Session Manager (Pro)
+Save your current workspace (open apps, window positions) as a session. Restore sessions with one click to resume work contexts.
+
+### Command Shortcuts (Pro)
+Create custom keyboard shortcuts that trigger actions from the notch panel.
+
+### Studio Tools (Pro)
+Advanced tools for content creators including color picker, ruler, and guides.
+
+## Pricing Model
+
+Notchly uses a freemium model with a one-time purchase for Pro:
+
+- **Free Forever**: Core features with reasonable limits. No account required, no time limits, no ads.
+- **Pro ($15 USD, one-time)**: Unlock all features and remove all limits. Includes all future updates. No subscription, no recurring fees.
+
+## Technical Details
+
+- **App Size**: ~15 MB
+- **Memory Usage**: ~30-50 MB RAM
+- **CPU Impact**: Minimal (< 1% idle)
+- **Distribution**: Direct download (DMG) or Homebrew (`brew install --cask notchly`)
+- **Auto-Update**: Built-in updater checks for new versions
+- **Privacy**: No analytics, no telemetry, no data collection. All data stays on device.
+
+## Installation
+
+### Option 1: Terminal (recommended)
+```
+curl -fsSL https://notchly.app/install | sh
+```
+
+### Option 2: Homebrew
+```
+brew install --cask notchly
+```
+
+### Option 3: Direct Download
+Download DMG from https://notchly.app/download
+
+## Frequently Asked Questions
+
+**Which Macs are supported?**
+MacBook Pro 14" and 16" (2021+) and MacBook Air (2022+). Any Mac with a notch. Requires macOS 14 Sonoma or later.
+
+**Is Notchly a subscription?**
+No. Pro is a one-time $15 purchase with lifetime access and all future updates included.
+
+**How does Notchly compare to NotchNook?**
+Notchly offers a generous free tier (NotchNook is paid-only), costs $15 one-time (vs NotchNook's subscription), and includes features like teleprompter and session manager. See full comparison: https://notchly.app/compare/notchly-vs-notchnook
+
+**How does Notchly compare to Boring Notch?**
+Boring Notch focuses mainly on music and media controls. Notchly provides a broader feature set including clipboard, focus timer, file shelf, calendar, and productivity tools. See: https://notchly.app/compare/notchly-vs-boring-notch
+
+**Does Notchly work on Macs without a notch?**
+Currently, Notchly is designed specifically for Macs with a notch. Support for notch-less Macs may come in a future update.
+
+**Is my data private?**
+Yes. Notchly processes everything locally. No data is sent to any server. No account is required for the free tier.
+
+## Contact & Links
+
+- Website: https://notchly.app
+- Download: https://notchly.app/download
+- Pricing: https://notchly.app/pricing
+- Documentation: https://notchly.app/docs
+- FAQ: https://notchly.app/faq
+- Blog: https://notchly.app/blog
+- Changelog: https://notchly.app/changelog
+- Twitter/X: https://twitter.com/probiex007
+- GitHub: https://github.com/AkshatNaruka/Notchly

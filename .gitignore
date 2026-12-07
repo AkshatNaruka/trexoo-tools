@@ -1,0 +1,30 @@
+# Next.js
+.next/
+out/
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Local Environment
+.env*.local
+.env
+
+# Vercel
+.vercel
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# macOS
+.DS_Store
+
+# TypeScript build info
+*.tsbuildinfo
+.env*
+
+# Installer binaries are hosted on GitHub Releases, not in the repo
+public/downloads/
