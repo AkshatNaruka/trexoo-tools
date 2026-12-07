@@ -14,7 +14,7 @@ const SNIPPETS: CodeSnippet[] = [
     language: "bash",
     tabLabel: "cURL / Terminal",
     code: `# 1. Verify a lifetime Trexoo license key via REST
-curl -X POST https://trexoo.ai/api/license/verify \\
+curl -X POST https://tools.saasuji.com/api/license/verify \\
   -H "Content-Type: application/json" \\
   -d '{
     "licenseKey": "TRX-7A9B-882C-44FE",
@@ -23,7 +23,7 @@ curl -X POST https://trexoo.ai/api/license/verify \\
   }'
 
 # 2. Or install and sanitize binary directly in 1 command:
-curl -fsSL https://trexoo.ai/install.sh | bash -s spaceex`,
+curl -fsSL https://tools.saasuji.com/install.sh | bash -s spaceex`,
   },
   {
     language: "typescript",

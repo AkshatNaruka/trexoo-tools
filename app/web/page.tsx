@@ -17,13 +17,13 @@ export const metadata: Metadata = {
   description:
     "Explore production SaaS platforms, startup discovery engines, career intelligence tools, and developer utilities. Featuring SaasUji, SkillUply, StealTheSpot, Timertia, and more.",
   alternates: {
-    canonical: "https://trexoo.ai/web",
+    canonical: "https://tools.saasuji.com/web",
   },
   openGraph: {
     title: "Web Apps & Cloud SaaS Platforms | Trexoo",
     description:
       "Production-ready SaaS products, indie discovery platforms, and modern web tools created by Akshat Naruka.",
-    url: "https://trexoo.ai/web",
+    url: "https://tools.saasuji.com/web",
     siteName: "Trexoo",
     type: "website",
   },
@@ -36,7 +36,7 @@ export default function WebAppsPage() {
     "name": "Web Apps & Cloud SaaS Platforms",
     "description":
       "Production-ready SaaS platforms, startup discovery engines, career intelligence tools, and developer utilities.",
-    "url": "https://trexoo.ai/web",
+    "url": "https://tools.saasuji.com/web",
     "mainEntity": {
       "@type": "ItemList",
       "itemListElement": SAAS_PRODUCTS.map((p, idx) => ({

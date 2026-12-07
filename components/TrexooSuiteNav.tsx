@@ -171,7 +171,7 @@ export function TrexooSuiteSwitcher({
                 }}
               >
                 Sold individually as one-time purchases. Jump to any tool at{" "}
-                <code style={{ fontFamily: "var(--font-mono)" }}>trexoo.ai/&#123;product&#125;</code>
+                <code style={{ fontFamily: "var(--font-mono)" }}>tools.saasuji.com/&#123;product&#125;</code>
               </div>
             </div>
 
@@ -621,7 +621,7 @@ export function TrexooProductFooter({
           }}
         >
           <div>
-            © {new Date().getFullYear()} Trexoo Studio • {product.name} (/{product.slug} &amp; {product.slug}.trexoo.ai)
+            © {new Date().getFullYear()} Trexoo Studio • {product.name} (/{product.slug} &amp; tools.saasuji.com/{product.slug})
           </div>
           <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
             <span>SOLD SEPARATELY</span>

@@ -27,6 +27,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://trexoo.ai/sitemap.xml",
+    sitemap: "https://tools.saasuji.com/sitemap.xml",
   };
 }

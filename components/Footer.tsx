@@ -161,6 +161,11 @@ export function Footer() {
                 fontSize: "0.82rem",
               }}
             >
+              <li>
+                <Link href="/downloads" style={{ color: "var(--text-secondary)" }}>
+                  Free downloads (.dmg / .zip / curl)
+                </Link>
+              </li>
               {ALTERNATIVES.slice(0, 5).map((alt) => (
                 <li key={alt.slug}>
                   <Link href={`/alternatives/${alt.slug}`} style={{ color: "var(--text-secondary)" }}>

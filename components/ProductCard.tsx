@@ -32,7 +32,7 @@ export function ProductCard({ product }: ProductCardProps) {
     setTimeout(() => setCopiedCommand(false), 2000);
   };
 
-  const subdomainLabel = `${product.slug}.trexoo.ai`;
+  const subdomainLabel = `tools.saasuji.com/${product.slug}`;
 
   return (
     <>

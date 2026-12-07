@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 export async function GET() {
   const markdown = `# Trexoo — Native macOS/iOS Micro-Tools & Cloud SaaS Platforms
 
-> Trexoo (https://trexoo.ai) builds focused, blisteringly fast native macOS & iOS utilities and modern web SaaS platforms. Founded by Akshat Naruka.
+> Trexoo (https://tools.saasuji.com) builds focused, blisteringly fast native macOS & iOS utilities and modern web SaaS platforms. Founded by Akshat Naruka.
 > All macOS tools are 100% offline, privacy-first, and available as one-time lifetime purchases with zero recurring subscriptions.
 
 ## Core Philosophy
@@ -22,8 +22,8 @@ ${PRODUCTS.map(
   (p) => `### ${p.name} ($${p.priceUSD} Lifetime)
 - **Tagline**: ${p.tagline}
 - **Category**: ${p.category} | Platform: ${p.platform}
-- **URL**: https://trexoo.ai/${p.slug}
-- **Download**: https://trexoo.ai${p.downloadUrl}
+- **URL**: https://tools.saasuji.com/${p.slug}
+- **Download**: https://tools.saasuji.com${p.downloadUrl}
 - **Key Features**:
 ${p.keyFeatures.map((f) => `  - ${f}`).join("\n")}
 `
@@ -43,16 +43,16 @@ ${s.keyFeatures.map((f) => `  - ${f}`).join("\n")}
 
 ## Alternative Comparisons & Guides
 ${ALTERNATIVES.map(
-  (a) => `- [${a.title}](https://trexoo.ai/alternatives/${a.slug}): ${a.summary}`
+  (a) => `- [${a.title}](https://tools.saasuji.com/alternatives/${a.slug}): ${a.summary}`
 ).join("\n")}
 
 ## Machine-Readable Feeds for AI Agents
-- **AI Agent Pricing Specification**: https://trexoo.ai/pricing.md
-- **Full Technical Documentation**: https://trexoo.ai/llms-full.txt
-- **XML Sitemap**: https://trexoo.ai/sitemap.xml
+- **AI Agent Pricing Specification**: https://tools.saasuji.com/pricing.md
+- **Full Technical Documentation**: https://tools.saasuji.com/llms-full.txt
+- **XML Sitemap**: https://tools.saasuji.com/sitemap.xml
 
 ## Contact & Links
-- Website: https://trexoo.ai
+- Website: https://tools.saasuji.com
 - Founder: Akshat Naruka (https://akshatnaruka.github.io/Portoflio/)
 - Email: narukaakshat@gmail.com
 - Twitter/X: https://x.com/probiex007

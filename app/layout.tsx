@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     "HashCheck",
     "SubnetMate"
   ],
-  authors: [{ name: "Trexoo Lab", url: "https://trexoo.ai" }],
+  authors: [{ name: "Trexoo Lab", url: "https://tools.saasuji.com" }],
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Trexoo.ai — Small Useful Native iOS & macOS Tools",
     description: "One problem. One native workflow. Instant result. Lifetime unlock. Zero subscriptions.",
-    url: "https://trexoo.ai",
+    url: "https://tools.saasuji.com",
     siteName: "Trexoo.ai",
     type: "website"
   },
@@ -55,20 +55,20 @@ const structuredData = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://trexoo.ai/#website",
-      "url": "https://trexoo.ai",
+      "@id": "https://tools.saasuji.com/#website",
+      "url": "https://tools.saasuji.com",
       "name": "Trexoo",
       "description": "Native macOS & iOS micro-tools and cloud SaaS applications. Zero subscriptions, 100% offline, privacy-first.",
       "publisher": {
-        "@id": "https://trexoo.ai/#organization"
+        "@id": "https://tools.saasuji.com/#organization"
       }
     },
     {
       "@type": "Organization",
-      "@id": "https://trexoo.ai/#organization",
+      "@id": "https://tools.saasuji.com/#organization",
       "name": "Trexoo",
-      "url": "https://trexoo.ai",
-      "logo": "https://trexoo.ai/icon.svg",
+      "url": "https://tools.saasuji.com",
+      "logo": "https://tools.saasuji.com/icon.svg",
       "founder": {
         "@type": "Person",
         "name": "Akshat Naruka",
@@ -83,7 +83,7 @@ const structuredData = {
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://trexoo.ai/#application",
+      "@id": "https://tools.saasuji.com/#application",
       "name": "Trexoo Standalone Utilities Suite",
       "operatingSystem": "macOS 13.0+, iOS 16.0+",
       "applicationCategory": "DeveloperApplication, UtilitiesApplication",
@@ -95,7 +95,7 @@ const structuredData = {
         "offerCount": "13"
       },
       "publisher": {
-        "@id": "https://trexoo.ai/#organization"
+        "@id": "https://tools.saasuji.com/#organization"
       }
     }
   ]

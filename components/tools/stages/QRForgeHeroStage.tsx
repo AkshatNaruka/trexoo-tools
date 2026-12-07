@@ -4,7 +4,7 @@ import { useState } from "react";
 import { QrCode, Download, ShieldCheck, Sparkles, Copy, Check } from "lucide-react";
 
 export function QRForgeHeroStage() {
-  const [content, setContent] = useState("https://trexoo.ai");
+  const [content, setContent] = useState("https://tools.saasuji.com");
   const [color, setColor] = useState("#38bdf8");
   const [copied, setCopied] = useState(false);
 

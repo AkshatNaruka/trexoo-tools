@@ -103,7 +103,7 @@ export default function ProductLandingClient({ product }: ProductLandingClientPr
             }}
           >
             <Globe size={11} />
-            {product.slug}.trexoo.ai
+            tools.saasuji.com/{product.slug}
           </span>
           <span
             style={{
@@ -158,7 +158,7 @@ export default function ProductLandingClient({ product }: ProductLandingClientPr
                 }}
               >
                 <Globe size={11} />
-                {product.slug}.trexoo.ai
+                tools.saasuji.com/{product.slug}
               </span>
               <span
                 style={{

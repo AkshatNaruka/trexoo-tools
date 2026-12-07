@@ -41,12 +41,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `${product.name} — ${product.tagline} | Trexoo`,
     description: `${product.description} One-time purchase of $${product.priceUSD.toFixed(2)}. 100% offline macOS utility.`,
     alternates: {
-      canonical: `https://trexoo.ai/${product.slug}`,
+      canonical: `https://tools.saasuji.com/${product.slug}`,
     },
     openGraph: {
       title: `${product.name} — Standalone macOS Tool ($${product.priceUSD.toFixed(2)})`,
       description: product.tagline,
-      url: `https://trexoo.ai/${product.slug}`,
+      url: `https://tools.saasuji.com/${product.slug}`,
       siteName: "Trexoo",
       type: "website",
     },
@@ -94,12 +94,12 @@ export default async function ProductPage({ params }: PageProps) {
     },
     featureList: product.keyFeatures,
     description: product.description,
-    downloadUrl: `https://trexoo.ai${product.downloadUrl}`,
-    screenshot: product.image ? `https://trexoo.ai${product.image}` : undefined,
+    downloadUrl: `https://tools.saasuji.com${product.downloadUrl}`,
+    screenshot: product.image ? `https://tools.saasuji.com${product.image}` : undefined,
     author: {
       "@type": "Organization",
       name: "Trexoo",
-      url: "https://trexoo.ai",
+      url: "https://tools.saasuji.com",
     },
   };
 
@@ -111,19 +111,19 @@ export default async function ProductPage({ params }: PageProps) {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://trexoo.ai",
+        item: "https://tools.saasuji.com",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: product.category,
-        item: "https://trexoo.ai/products",
+        item: "https://tools.saasuji.com/products",
       },
       {
         "@type": "ListItem",
         position: 3,
         name: product.name,
-        item: `https://trexoo.ai/${product.slug}`,
+        item: `https://tools.saasuji.com/${product.slug}`,
       },
     ],
   };

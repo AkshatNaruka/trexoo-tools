@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 export async function GET() {
   const markdown = `# Trexoo.ai Complete Knowledge Base & Product Specifications
 
-> Full machine-readable documentation of Trexoo (https://trexoo.ai).
+> Full machine-readable documentation of Trexoo (https://tools.saasuji.com).
 > Built by Akshat Naruka.
 
 ## Overview
@@ -28,8 +28,8 @@ ${PRODUCTS.map(
 - Category: ${p.category}
 - Platform: ${p.platform}
 - One-Time Price: $${p.priceUSD} USD
-- Canonical URL: https://trexoo.ai/${p.slug}
-- Direct Download: https://trexoo.ai${p.downloadUrl}
+- Canonical URL: https://tools.saasuji.com/${p.slug}
+- Direct Download: https://tools.saasuji.com${p.downloadUrl}
 - CLI One-Liner: \`${p.terminalCommand}\`
 - Problem Solved: ${p.problemStatement}
 - Solution: ${p.solutionStatement}
@@ -65,10 +65,10 @@ ${a.metrics.map((m) => `  * ${m.label}: Trexoo = ${m.trexooValue} | ${a.competit
 ).join("\n")}
 
 ## Machine-Readable Endpoints & Specifications
-- **AI Agent Pricing Specification**: https://trexoo.ai/pricing.md
-- **Concise LLM Context**: https://trexoo.ai/llms.txt
-- **XML Sitemap**: https://trexoo.ai/sitemap.xml
-- **Robots Policy**: https://trexoo.ai/robots.txt
+- **AI Agent Pricing Specification**: https://tools.saasuji.com/pricing.md
+- **Concise LLM Context**: https://tools.saasuji.com/llms.txt
+- **XML Sitemap**: https://tools.saasuji.com/sitemap.xml
+- **Robots Policy**: https://tools.saasuji.com/robots.txt
 
 ## Developer & Founder Profile
 - Founder: Akshat Naruka

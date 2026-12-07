@@ -27,12 +27,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: cat.description,
     keywords: cat.keywords,
     alternates: {
-      canonical: `https://trexoo.ai/category/${cat.slug}`,
+      canonical: `https://tools.saasuji.com/category/${cat.slug}`,
     },
     openGraph: {
       title: `${cat.name} — Native macOS Micro-Tools`,
       description: cat.description,
-      url: `https://trexoo.ai/category/${cat.slug}`,
+      url: `https://tools.saasuji.com/category/${cat.slug}`,
       siteName: "Trexoo",
       type: "website",
     },
@@ -56,14 +56,14 @@ export default async function CategoryPage({ params }: PageProps) {
     "@type": "CollectionPage",
     name: `${cat.name} — Native Mac Tools`,
     description: cat.description,
-    url: `https://trexoo.ai/category/${cat.slug}`,
+    url: `https://tools.saasuji.com/category/${cat.slug}`,
     mainEntity: {
       "@type": "ItemList",
       itemListElement: categoryProducts.map((p, idx) => ({
         "@type": "ListItem",
         position: idx + 1,
         name: p.name,
-        url: `https://trexoo.ai/${p.slug}`,
+        url: `https://tools.saasuji.com/${p.slug}`,
         description: p.description,
       })),
     },
