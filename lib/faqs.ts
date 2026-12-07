@@ -27,7 +27,7 @@ export const GENERAL_FAQS: FAQItem[] = [
   {
     question: "What is your refund policy?",
     answer:
-      "We offer an unconditional 30-Day Money-Back Guarantee. If any app doesn't meet your expectations or solve your daily needs, simply email support@trexoo.ai for a full immediate refund.",
+      "We offer an unconditional 30-Day Money-Back Guarantee. If any app doesn't meet your expectations or solve your daily needs, simply reply to your receipt email or write to narukaakshat@gmail.com for a full immediate refund.",
   },
   {
     question: "Do I have to pay any monthly subscriptions or hidden fees?",

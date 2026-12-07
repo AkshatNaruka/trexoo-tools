@@ -23,8 +23,8 @@ export interface DeliveryResult {
   reason?: string;
 }
 
-const FROM_ADDRESS = process.env.FULFILLMENT_FROM || "Trexoo <licenses@mac.everytools.top>";
-const REPLY_TO = process.env.FULFILLMENT_REPLY_TO || "support@mac.everytools.top";
+const FROM_ADDRESS = process.env.FULFILLMENT_FROM || "Trexoo <licenses@everytools.top>";
+const REPLY_TO = process.env.FULFILLMENT_REPLY_TO || "narukaakshat@gmail.com";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mac.everytools.top";
 
 function escapeHtml(value: string): string {
