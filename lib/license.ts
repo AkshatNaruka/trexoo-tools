@@ -1,6 +1,6 @@
 import crypto from "crypto";
 
-const PUBLIC_KEY_RAW_B64 = "ot42UeFC2cc0NOPDYk+b9ZjA+FSKYJA84wr6aKXzzDo=";
+const PUBLIC_KEY_RAW_B64 = "s7n/iJ6DyvlBVOklJjbrpA87865WXVM849TKWnQ2VNs=";
 const ED25519_SPKI_PREFIX = Buffer.from("302a300506032b6570032100", "hex");
 
 function toBase64Url(buf: Buffer): string {

@@ -1,6 +1,24 @@
 import { NextRequest, NextResponse } from "next/server";
 import { DodoPaymentsService } from "@/lib/dodo";
 import { signOfflineLicenseKey } from "@/lib/license";
+import { sendDeliveryEmail } from "@/lib/fulfillment";
+import { PRODUCTS, getProductBySlug } from "@/lib/products";
+
+function resolveProduct(data: any) {
+  const slug = data?.metadata?.slug || data?.product_slug;
+  if (slug) {
+    const bySlug = getProductBySlug(String(slug));
+    if (bySlug) return bySlug;
+  }
+  const cart = Array.isArray(data?.product_cart) ? data.product_cart : [];
+  const ids: string[] = cart.map((item: any) => item?.product_id).filter(Boolean);
+  if (data?.product_id) ids.push(String(data.product_id));
+  for (const id of ids) {
+    const match = PRODUCTS.find((p) => p.dodoProductId === id);
+    if (match) return match;
+  }
+  return undefined;
+}
 
 export async function POST(req: NextRequest) {
   const secret = process.env.DODO_PAYMENTS_WEBHOOK_KEY;
@@ -23,13 +41,30 @@ export async function POST(req: NextRequest) {
     if (eventType === "payment.succeeded" || eventType === "order.completed") {
       const data = event.data || event;
       const email = data.customer?.email;
-      const paymentId = data.payment_id || data.id;
-      const productSlug = data.metadata?.slug || data.product_slug || "spaceex";
-      const signed = signOfflineLicenseKey(productSlug, String(paymentId || Date.now()), "personal-1mac");
+      const paymentId = String(data.payment_id || data.id || Date.now());
+      const product = resolveProduct(data);
+
+      if (!product) {
+        console.warn(`[Dodo Webhook] Payment ${paymentId}: could not map payload to a product.`);
+        return NextResponse.json({ received: true, fulfilled: false, reason: "unknown_product" });
+      }
+
+      const signed = signOfflineLicenseKey(product.slug, paymentId, "personal-1mac");
       const licenseKey = data.license_key || signed.key;
 
-      console.log(`[Dodo Webhook] Payment ${paymentId} (${productSlug}) -> issued ${signed.mode} license for ${email}`);
-      // Here license is recorded / fulfillment email sent
+      if (!email) {
+        console.warn(`[Dodo Webhook] Payment ${paymentId} (${product.slug}) has no customer email.`);
+        return NextResponse.json({ received: true, fulfilled: false, reason: "missing_email" });
+      }
+
+      const delivery = await sendDeliveryEmail({
+        product,
+        licenseKey,
+        email: String(email),
+        orderId: paymentId
+      });
+
+      return NextResponse.json({ received: true, fulfilled: delivery.delivered, transport: delivery.transport });
     }
 
     return NextResponse.json({ received: true });
