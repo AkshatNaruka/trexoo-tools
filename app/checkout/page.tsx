@@ -47,7 +47,15 @@ function CheckoutContent() {
 
       const data = await response.json();
 
+      // The REST checkout session needs a key with checkout_sessions:write. When
+      // that scope is missing (or the API is down) fall back to the product's
+      // hosted checkout page, which is always live. A dead Buy button is worse
+      // than a redirect that skips our branded form.
       if (!response.ok || !data.checkout_url) {
+        if (product.hostedCheckoutUrl) {
+          window.location.href = product.hostedCheckoutUrl;
+          return;
+        }
         throw new Error(data.error || "Failed to initialize checkout session");
       }
 
