@@ -103,7 +103,7 @@ export default function ProductLandingClient({ product }: ProductLandingClientPr
             }}
           >
             <Globe size={11} />
-            everytools.top/{product.slug}
+            mac.everytools.top/{product.slug}
           </span>
           <span
             style={{
@@ -158,7 +158,7 @@ export default function ProductLandingClient({ product }: ProductLandingClientPr
                 }}
               >
                 <Globe size={11} />
-                everytools.top/{product.slug}
+                mac.everytools.top/{product.slug}
               </span>
               <span
                 style={{

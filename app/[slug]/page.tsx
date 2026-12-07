@@ -41,12 +41,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `${product.name} — ${product.tagline} | Trexoo`,
     description: `${product.description} One-time purchase of $${product.priceUSD.toFixed(2)}. 100% offline macOS utility.`,
     alternates: {
-      canonical: `https://everytools.top/${product.slug}`,
+      canonical: `https://mac.everytools.top/${product.slug}`,
     },
     openGraph: {
       title: `${product.name} — Standalone macOS Tool ($${product.priceUSD.toFixed(2)})`,
       description: product.tagline,
-      url: `https://everytools.top/${product.slug}`,
+      url: `https://mac.everytools.top/${product.slug}`,
       siteName: "Trexoo",
       type: "website",
     },
@@ -94,12 +94,12 @@ export default async function ProductPage({ params }: PageProps) {
     },
     featureList: product.keyFeatures,
     description: product.description,
-    downloadUrl: `https://everytools.top${product.downloadUrl}`,
-    screenshot: product.image ? `https://everytools.top${product.image}` : undefined,
+    downloadUrl: `https://mac.everytools.top${product.downloadUrl}`,
+    screenshot: product.image ? `https://mac.everytools.top${product.image}` : undefined,
     author: {
       "@type": "Organization",
       name: "Trexoo",
-      url: "https://everytools.top",
+      url: "https://mac.everytools.top",
     },
   };
 
@@ -111,19 +111,19 @@ export default async function ProductPage({ params }: PageProps) {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://everytools.top",
+        item: "https://mac.everytools.top",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: product.category,
-        item: "https://everytools.top/products",
+        item: "https://mac.everytools.top/products",
       },
       {
         "@type": "ListItem",
         position: 3,
         name: product.name,
-        item: `https://everytools.top/${product.slug}`,
+        item: `https://mac.everytools.top/${product.slug}`,
       },
     ],
   };

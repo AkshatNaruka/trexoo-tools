@@ -27,6 +27,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://everytools.top/sitemap.xml",
+    sitemap: "https://mac.everytools.top/sitemap.xml",
   };
 }

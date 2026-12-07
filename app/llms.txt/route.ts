@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 export async function GET() {
   const markdown = `# Trexoo — Native macOS/iOS Micro-Tools & Cloud SaaS Platforms
 
-> Trexoo (https://everytools.top) builds focused, blisteringly fast native macOS & iOS utilities and modern web SaaS platforms. Founded by Akshat Naruka.
+> Trexoo (https://mac.everytools.top) builds focused, blisteringly fast native macOS & iOS utilities and modern web SaaS platforms. Founded by Akshat Naruka.
 > All macOS tools are 100% offline, privacy-first, and available as one-time lifetime purchases with zero recurring subscriptions.
 
 ## Core Philosophy
@@ -22,8 +22,8 @@ ${PRODUCTS.map(
   (p) => `### ${p.name} ($${p.priceUSD} Lifetime)
 - **Tagline**: ${p.tagline}
 - **Category**: ${p.category} | Platform: ${p.platform}
-- **URL**: https://everytools.top/${p.slug}
-- **Download**: https://everytools.top${p.downloadUrl}
+- **URL**: https://mac.everytools.top/${p.slug}
+- **Download**: https://mac.everytools.top${p.downloadUrl}
 - **Key Features**:
 ${p.keyFeatures.map((f) => `  - ${f}`).join("\n")}
 `
@@ -43,16 +43,16 @@ ${s.keyFeatures.map((f) => `  - ${f}`).join("\n")}
 
 ## Alternative Comparisons & Guides
 ${ALTERNATIVES.map(
-  (a) => `- [${a.title}](https://everytools.top/alternatives/${a.slug}): ${a.summary}`
+  (a) => `- [${a.title}](https://mac.everytools.top/alternatives/${a.slug}): ${a.summary}`
 ).join("\n")}
 
 ## Machine-Readable Feeds for AI Agents
-- **AI Agent Pricing Specification**: https://everytools.top/pricing.md
-- **Full Technical Documentation**: https://everytools.top/llms-full.txt
-- **XML Sitemap**: https://everytools.top/sitemap.xml
+- **AI Agent Pricing Specification**: https://mac.everytools.top/pricing.md
+- **Full Technical Documentation**: https://mac.everytools.top/llms-full.txt
+- **XML Sitemap**: https://mac.everytools.top/sitemap.xml
 
 ## Contact & Links
-- Website: https://everytools.top
+- Website: https://mac.everytools.top
 - Founder: Akshat Naruka (https://akshatnaruka.github.io/Portoflio/)
 - Email: narukaakshat@gmail.com
 - Twitter/X: https://x.com/probiex007

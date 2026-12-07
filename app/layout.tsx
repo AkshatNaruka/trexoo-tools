@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     "HashCheck",
     "SubnetMate"
   ],
-  authors: [{ name: "Trexoo Lab", url: "https://everytools.top" }],
+  authors: [{ name: "Trexoo Lab", url: "https://mac.everytools.top" }],
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Trexoo.ai — Small Useful Native iOS & macOS Tools",
     description: "One problem. One native workflow. Instant result. Lifetime unlock. Zero subscriptions.",
-    url: "https://everytools.top",
+    url: "https://mac.everytools.top",
     siteName: "Trexoo.ai",
     type: "website"
   },
@@ -55,20 +55,20 @@ const structuredData = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://everytools.top/#website",
-      "url": "https://everytools.top",
+      "@id": "https://mac.everytools.top/#website",
+      "url": "https://mac.everytools.top",
       "name": "Trexoo",
       "description": "Native macOS & iOS micro-tools and cloud SaaS applications. Zero subscriptions, 100% offline, privacy-first.",
       "publisher": {
-        "@id": "https://everytools.top/#organization"
+        "@id": "https://mac.everytools.top/#organization"
       }
     },
     {
       "@type": "Organization",
-      "@id": "https://everytools.top/#organization",
+      "@id": "https://mac.everytools.top/#organization",
       "name": "Trexoo",
-      "url": "https://everytools.top",
-      "logo": "https://everytools.top/icon.svg",
+      "url": "https://mac.everytools.top",
+      "logo": "https://mac.everytools.top/icon.svg",
       "founder": {
         "@type": "Person",
         "name": "Akshat Naruka",
@@ -83,7 +83,7 @@ const structuredData = {
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://everytools.top/#application",
+      "@id": "https://mac.everytools.top/#application",
       "name": "Trexoo Standalone Utilities Suite",
       "operatingSystem": "macOS 13.0+, iOS 16.0+",
       "applicationCategory": "DeveloperApplication, UtilitiesApplication",
@@ -95,7 +95,7 @@ const structuredData = {
         "offerCount": "13"
       },
       "publisher": {
-        "@id": "https://everytools.top/#organization"
+        "@id": "https://mac.everytools.top/#organization"
       }
     }
   ]

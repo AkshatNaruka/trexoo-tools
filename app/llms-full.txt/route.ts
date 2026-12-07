@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 export async function GET() {
   const markdown = `# Trexoo.ai Complete Knowledge Base & Product Specifications
 
-> Full machine-readable documentation of Trexoo (https://everytools.top).
+> Full machine-readable documentation of Trexoo (https://mac.everytools.top).
 > Built by Akshat Naruka.
 
 ## Overview
@@ -28,8 +28,8 @@ ${PRODUCTS.map(
 - Category: ${p.category}
 - Platform: ${p.platform}
 - One-Time Price: $${p.priceUSD} USD
-- Canonical URL: https://everytools.top/${p.slug}
-- Direct Download: https://everytools.top${p.downloadUrl}
+- Canonical URL: https://mac.everytools.top/${p.slug}
+- Direct Download: https://mac.everytools.top${p.downloadUrl}
 - CLI One-Liner: \`${p.terminalCommand}\`
 - Problem Solved: ${p.problemStatement}
 - Solution: ${p.solutionStatement}
@@ -65,10 +65,10 @@ ${a.metrics.map((m) => `  * ${m.label}: Trexoo = ${m.trexooValue} | ${a.competit
 ).join("\n")}
 
 ## Machine-Readable Endpoints & Specifications
-- **AI Agent Pricing Specification**: https://everytools.top/pricing.md
-- **Concise LLM Context**: https://everytools.top/llms.txt
-- **XML Sitemap**: https://everytools.top/sitemap.xml
-- **Robots Policy**: https://everytools.top/robots.txt
+- **AI Agent Pricing Specification**: https://mac.everytools.top/pricing.md
+- **Concise LLM Context**: https://mac.everytools.top/llms.txt
+- **XML Sitemap**: https://mac.everytools.top/sitemap.xml
+- **Robots Policy**: https://mac.everytools.top/robots.txt
 
 ## Developer & Founder Profile
 - Founder: Akshat Naruka

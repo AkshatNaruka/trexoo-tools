@@ -14,7 +14,7 @@ TOOL_RAW="${1:-}"
 TOOL=$(echo "$TOOL_RAW" | tr '[:upper:]' '[:lower:]')
 
 BASE_URL="${TREXOO_DOWNLOAD_BASE:-https://github.com/AkshatNaruka/trexoo-tools/releases/download/v2.0.0}"
-FALLBACK_BASE="https://everytools.top/downloads"
+FALLBACK_BASE="https://mac.everytools.top/downloads"
 
 GREEN='\033[0;32m'
 BLUE='\033[0;34m'

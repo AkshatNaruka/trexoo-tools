@@ -32,7 +32,7 @@ export function ProductCard({ product }: ProductCardProps) {
     setTimeout(() => setCopiedCommand(false), 2000);
   };
 
-  const subdomainLabel = `everytools.top/${product.slug}`;
+  const subdomainLabel = `mac.everytools.top/${product.slug}`;
 
   return (
     <>
