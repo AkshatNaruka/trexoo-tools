@@ -6,9 +6,9 @@ import { ALTERNATIVES } from "@/lib/alternatives";
 export const dynamic = "force-static";
 
 export async function GET() {
-  const markdown = `# Trexoo — Native macOS/iOS Micro-Tools & Cloud SaaS Platforms
+  const markdown = `# Trexoo — Native macOS Micro-Tools & Cloud SaaS Platforms
 
-> Trexoo (https://mac.everytools.top) builds focused, blisteringly fast native macOS & iOS utilities and modern web SaaS platforms. Founded by Akshat Naruka.
+> Trexoo (https://mac.everytools.top) builds focused, blisteringly fast native macOS utilities and modern web SaaS platforms. Founded by Akshat Naruka.
 > All macOS tools are 100% offline, privacy-first, and available as one-time lifetime purchases with zero recurring subscriptions.
 
 ## Core Philosophy
@@ -17,7 +17,7 @@ export async function GET() {
 - **Apple Silicon Native**: Compiled natively in Swift and SwiftUI for M1–M4 and Intel architectures. 0.1s cold launch time.
 - **Customer First**: Clean, minimalist UI without advertising, tracking scripts, or background daemons.
 
-## Standalone macOS & iOS Native Utilities (13 Apps)
+## Standalone Native macOS Utilities (13 Apps)
 ${PRODUCTS.map(
   (p) => `### ${p.name} ($${p.priceUSD} Lifetime)
 - **Tagline**: ${p.tagline}

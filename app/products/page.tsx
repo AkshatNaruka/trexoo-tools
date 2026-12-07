@@ -23,9 +23,9 @@ export default function ProductsPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Native Apple Apps — macOS & iOS Utilities",
+    name: "Native macOS Utilities",
     description:
-      "13 Standalone native Mac & iOS utilities. 100% offline, zero subscriptions.",
+      "13 standalone native macOS utilities. 100% offline, zero subscriptions.",
     url: "https://mac.everytools.top/products",
     mainEntity: {
       "@type": "ItemList",

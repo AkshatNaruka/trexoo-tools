@@ -23,7 +23,7 @@ export async function GET() {
 
 ---
 
-## Standalone macOS & iOS Native Tools (13 Single-Purpose Apps)
+## Standalone Native macOS Tools (13 Single-Purpose Apps)
 
 | Tool Name | Slug | Subdomain | Price (Lifetime) | Category | Platform Support | Terminal Install One-Liner |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -42,7 +42,7 @@ ${PRODUCTS.map(
 - **Product Hub Page**: https://mac.everytools.top/${p.slug}
 - **Direct Binary Download**: https://mac.everytools.top${p.downloadUrl}
 - **Architecture**: Universal Native Binary (Apple Silicon M1/M2/M3/M4 & Intel x86_64)
-- **Minimum OS**: macOS 12.0 Monterey or later, iOS 16.0+
+- **Minimum OS**: macOS 13.0 Ventura or later (Apple Silicon or Intel)
 - **Telemetry & Network Transmission**: 0 bytes (100% offline, zero data exfiltration)
 - **Key Capabilities**:
 ${p.keyFeatures.map((f) => `  * ${f}`).join("\n")}

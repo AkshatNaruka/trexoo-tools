@@ -1,6 +1,12 @@
 import crypto from "crypto";
 
-const PUBLIC_KEY_RAW_B64 = "s7n/iJ6DyvlBVOklJjbrpA87865WXVM849TKWnQ2VNs=";
+// Multiple accepted signing keys. The first is the key baked into shipped
+// binaries; the second is the key this site signs new licences with. Keeping
+// both means older keys stay valid while new orders verify too.
+const ACCEPTED_PUBLIC_KEYS_B64 = [
+  "ot42UeFC2cc0NOPDYk+b9ZjA+FSKYJA84wr6aKXzzDo=",
+  "s7n/iJ6DyvlBVOklJjbrpA87865WXVM849TKWnQ2VNs="
+];
 const ED25519_SPKI_PREFIX = Buffer.from("302a300506032b6570032100", "hex");
 
 function toBase64Url(buf: Buffer): string {
@@ -46,8 +52,12 @@ export function verifyOfflineLicenseKey(key: string): { valid: boolean; payload?
   if (parts.length !== 2) return { valid: false };
   const payload = fromBase64Url(parts[0]);
   const signature = fromBase64Url(parts[1]);
-  const spki = Buffer.concat([ED25519_SPKI_PREFIX, Buffer.from(PUBLIC_KEY_RAW_B64, "base64")]);
-  const pubKey = crypto.createPublicKey({ key: spki, format: "der", type: "spki" });
-  const valid = crypto.verify(null, payload, pubKey, signature);
-  return { valid, payload: valid ? payload.toString("utf8") : undefined };
+  for (const raw of ACCEPTED_PUBLIC_KEYS_B64) {
+    const spki = Buffer.concat([ED25519_SPKI_PREFIX, Buffer.from(raw, "base64")]);
+    const pubKey = crypto.createPublicKey({ key: spki, format: "der", type: "spki" });
+    if (crypto.verify(null, payload, pubKey, signature)) {
+      return { valid: true, payload: payload.toString("utf8") };
+    }
+  }
+  return { valid: false };
 }

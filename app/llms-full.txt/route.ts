@@ -6,13 +6,13 @@ import { ALTERNATIVES } from "@/lib/alternatives";
 export const dynamic = "force-static";
 
 export async function GET() {
-  const markdown = `# Trexoo.ai Complete Knowledge Base & Product Specifications
+  const markdown = `# Trexoo Complete Knowledge Base & Product Specifications
 
 > Full machine-readable documentation of Trexoo (https://mac.everytools.top).
 > Built by Akshat Naruka.
 
 ## Overview
-Trexoo provides lightweight, privacy-respecting native macOS and iOS software alongside production web SaaS applications.
+Trexoo provides lightweight, privacy-respecting native macOS software alongside production web SaaS applications.
 
 ## Technical Architecture & Security Model
 - **Offline Integrity**: Apps do not connect to external network sockets for telemetry, analytics, or licensing.

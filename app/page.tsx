@@ -4,7 +4,7 @@ import { TrexooStudioHome } from "@/components/home/TrexooStudioHome";
 export const metadata: Metadata = {
   title: "Trexoo — 13 Native macOS Utilities · Owned Forever",
   description:
-    "Independent macOS & iOS software studio. Thirteen single-purpose native Swift utilities sold individually ($2.99–$14.99 once). Zero subscriptions, 100% offline.",
+    "Independent macOS software studio. Thirteen single-purpose native Swift utilities sold individually ($2.99–$14.99 once). Zero subscriptions, 100% offline.",
   alternates: {
     canonical: "https://mac.everytools.top",
   },
@@ -31,7 +31,7 @@ export default function HomePage() {
     name: "Trexoo",
     url: "https://mac.everytools.top",
     description:
-      "Independent technology studio crafting standalone native macOS & iOS utilities with zero subscriptions.",
+      "Independent technology studio crafting standalone native macOS utilities with zero subscriptions.",
     logo: "https://mac.everytools.top/icon.png",
     sameAs: ["https://x.com/trexooai"],
   };

@@ -106,12 +106,49 @@ export class DodoPaymentsService {
     return response.json();
   }
 
-  public static verifyWebhookSignature(payload: string, signatureHeader: string | null, webhookSecret: string): boolean {
+  /**
+   * Verify a Dodo webhook using the Standard Webhooks spec (what Dodo actually
+   * sends): signed content is `${webhook-id}.${webhook-timestamp}.${body}`,
+   * signed with HMAC-SHA256 and the base64-decoded `whsec_...` secret, and the
+   * `webhook-signature` header carries one or more `v1,<base64>` entries.
+   *
+   * A legacy hex-over-body check is kept as a fallback so older integrations and
+   * hand-signed local tests keep working.
+   */
+  public static verifyWebhookSignature(
+    payload: string,
+    signatureHeader: string | null,
+    webhookSecret: string,
+    messageId?: string | null,
+    timestamp?: string | null
+  ): boolean {
     if (!signatureHeader || !webhookSecret) return false;
+
+    const safeEqual = (a: string, b: string): boolean => {
+      const bufA = Buffer.from(a);
+      const bufB = Buffer.from(b);
+      return bufA.length === bufB.length && crypto.timingSafeEqual(bufA, bufB);
+    };
+
     try {
-      const hmac = crypto.createHmac("sha256", webhookSecret);
-      const computed = hmac.update(payload).digest("hex");
-      return crypto.timingSafeEqual(Buffer.from(computed), Buffer.from(signatureHeader));
+      const keyB64 = webhookSecret.startsWith("whsec_")
+        ? webhookSecret.slice("whsec_".length)
+        : webhookSecret;
+      const key = Buffer.from(keyB64, "base64");
+
+      if (messageId && timestamp && key.length > 0) {
+        const signedContent = `${messageId}.${timestamp}.${payload}`;
+        const expected = crypto.createHmac("sha256", key).update(signedContent).digest("base64");
+        const candidates = signatureHeader
+          .split(" ")
+          .map((part) => part.trim())
+          .map((part) => (part.includes(",") ? part.slice(part.indexOf(",") + 1) : part))
+          .filter(Boolean);
+        if (candidates.some((candidate) => safeEqual(candidate, expected))) return true;
+      }
+
+      const legacyHex = crypto.createHmac("sha256", webhookSecret).update(payload).digest("hex");
+      return safeEqual(legacyHex, signatureHeader);
     } catch {
       return false;
     }

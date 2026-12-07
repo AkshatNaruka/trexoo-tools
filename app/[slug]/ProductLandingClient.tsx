@@ -582,7 +582,7 @@ export default function ProductLandingClient({ product }: ProductLandingClientPr
 
                     <div style={{ display: "flex", alignItems: "center", gap: "10px", fontFamily: "var(--font-mono)" }}>
                       <span style={{ color: "var(--accent-emerald)" }}>● 100% Offline Native</span>
-                      <span>macOS & iOS</span>
+                      <span>macOS</span>
                     </div>
                   </div>
 

@@ -33,11 +33,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const alt = getAlternativeBySlug(slug);
 
   if (!alt) {
-    return { title: "Comparison Not Found — Trexoo.ai" };
+    return { title: "Comparison Not Found — Trexoo" };
   }
 
   return {
-    title: `${alt.title} | Trexoo.ai`,
+    title: `${alt.title} | Trexoo`,
     description: alt.metaDescription,
     alternates: {
       canonical: `https://mac.everytools.top/alternatives/${alt.slug}`,
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: alt.title,
       description: alt.metaDescription,
       url: `https://mac.everytools.top/alternatives/${alt.slug}`,
-      siteName: "Trexoo.ai",
+      siteName: "Trexoo",
       type: "article",
     },
     twitter: {

@@ -22,12 +22,23 @@ function resolveProduct(data: any) {
 
 export async function POST(req: NextRequest) {
   const secret = process.env.DODO_PAYMENTS_WEBHOOK_KEY;
-  const signature = req.headers.get("dodo-signature") || req.headers.get("x-dodo-signature");
+  const signature =
+    req.headers.get("webhook-signature") ||
+    req.headers.get("dodo-signature") ||
+    req.headers.get("x-dodo-signature");
+  const messageId = req.headers.get("webhook-id");
+  const timestamp = req.headers.get("webhook-timestamp");
 
   const rawBody = await req.text();
 
   if (secret) {
-    const isValid = DodoPaymentsService.verifyWebhookSignature(rawBody, signature, secret);
+    const isValid = DodoPaymentsService.verifyWebhookSignature(
+      rawBody,
+      signature,
+      secret,
+      messageId,
+      timestamp
+    );
     if (!isValid) {
       console.warn("Invalid Dodo webhook signature received");
       return NextResponse.json({ error: "Invalid signature" }, { status: 401 });

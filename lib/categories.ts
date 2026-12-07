@@ -69,8 +69,8 @@ export const CATEGORIES: CategoryMeta[] = [
         answer: "Yes. HashCheck uses a 64KB chunked streaming engine powered by Apple CryptoKit, allowing you to hash multi-gigabyte .dmg and .iso files without memory spikes or app freezes."
       },
       {
-        question: "Can I use these developer tools on both macOS and iOS?",
-        answer: "Yes. All Trexoo developer tools are universal SwiftUI applications designed for both macOS and iOS/iPadOS."
+        question: "Do these developer tools run on macOS?",
+        answer: "Yes. All 13 Trexoo developer tools are native macOS applications. They are not iOS or iPadOS apps, so they run on Apple Silicon and Intel Macs running macOS 13 or newer."
       },
       {
         question: "What diffing algorithm is used in TextDiff?",

@@ -106,7 +106,7 @@ export const ALTERNATIVES: AlternativeMeta[] = [
     competitorName: "Postman & Web JSON Formatters",
     targetToolSlug: "jsonlens",
     title: "Offline JSONLens vs Postman & Online JSON Formatters",
-    tagline: "Sub-millisecond formatting · 100% Offline · Zero API Token Leakage · Native Mac & iOS",
+    tagline: "Sub-millisecond formatting · 100% Offline · Zero API Token Leakage · Native macOS",
     metaDescription: "Stop pasting confidential JSON payloads into web browsers. JSONLens is a native Apple Silicon JSON formatter, validator, and tree inspector that runs 100% offline.",
     summary: "Online JSON formatters and heavy API suites like Postman leak private customer data, API keys, and corporate payloads to third-party servers. JSONLens formats, minifies, validates, and tree-inspects JSON natively using Apple's Foundation JSONSerialization.",
     pricingComparison: {
@@ -202,7 +202,7 @@ export const ALTERNATIVES: AlternativeMeta[] = [
     targetToolSlug: "timestamp",
     title: "Timestamp vs EpochConverter: Native Mac Epoch Tool",
     tagline: "Live Atomic Clock · Unix Epoch ↔ ISO8601 · 0 Ads · Offline Keyboard Shortcuts",
-    metaDescription: "Convert Unix epoch timestamps to human readable dates instantly. Timestamp is an ad-free, offline native Mac and iOS utility with live ticking atomic precision.",
+    metaDescription: "Convert Unix epoch timestamps to human readable dates instantly. Timestamp is an ad-free, offline native macOS utility with live ticking atomic precision.",
     summary: "EpochConverter is cluttered with third-party advertising banners, tracking cookies, and requires switching browser tabs. Timestamp provides a live ticking atomic clock with instant epoch conversion and one-tap clipboard copy directly from your desktop.",
     pricingComparison: {
       trexooPrice: "$3.99 (₹299) Lifetime",

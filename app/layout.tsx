@@ -12,12 +12,12 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Trexoo.ai — Native iOS & macOS Micro-Tools | Lifetime Purchases",
+  title: "Trexoo — Native macOS Micro-Tools | Lifetime Purchases",
   description:
-    "Stop paying monthly subscriptions. Discover ultra-focused, blisteringly fast native macOS & iOS micro-tools. 100% offline, privacy-first, pay once and own forever.",
+    "Stop paying monthly subscriptions. Discover ultra-focused, blisteringly fast native macOS micro-tools. 100% offline, privacy-first, pay once and own forever.",
   keywords: [
     "macOS tools",
-    "iOS utilities",
+    "macOS utilities",
     "one-time purchase apps",
     "offline macOS apps",
     "Notchly",
@@ -37,15 +37,15 @@ export const metadata: Metadata = {
     other: [{ rel: "mask-icon", url: "/favicon.svg", color: "#050506" }],
   },
   openGraph: {
-    title: "Trexoo.ai — Small Useful Native iOS & macOS Tools",
+    title: "Trexoo — Small Useful Native macOS Tools",
     description: "One problem. One native workflow. Instant result. Lifetime unlock. Zero subscriptions.",
     url: "https://mac.everytools.top",
-    siteName: "Trexoo.ai",
+    siteName: "Trexoo",
     type: "website"
   },
   twitter: {
     card: "summary_large_image",
-    title: "Trexoo.ai — Native iOS & macOS Micro-Tools",
+    title: "Trexoo — Native macOS Micro-Tools",
     description: "Stop paying monthly subscriptions. Pay once and own your tools forever."
   }
 };
@@ -58,7 +58,7 @@ const structuredData = {
       "@id": "https://mac.everytools.top/#website",
       "url": "https://mac.everytools.top",
       "name": "Trexoo",
-      "description": "Native macOS & iOS micro-tools and cloud SaaS applications. Zero subscriptions, 100% offline, privacy-first.",
+      "description": "Native macOS micro-tools and cloud SaaS applications. Zero subscriptions, 100% offline, privacy-first.",
       "publisher": {
         "@id": "https://mac.everytools.top/#organization"
       }
@@ -85,7 +85,7 @@ const structuredData = {
       "@type": "SoftwareApplication",
       "@id": "https://mac.everytools.top/#application",
       "name": "Trexoo Standalone Utilities Suite",
-      "operatingSystem": "macOS 13.0+, iOS 16.0+",
+      "operatingSystem": "macOS 13.0+",
       "applicationCategory": "DeveloperApplication, UtilitiesApplication",
       "offers": {
         "@type": "AggregateOffer",

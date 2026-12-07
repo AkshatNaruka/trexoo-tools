@@ -5,7 +5,7 @@ export interface Product {
   name: string;
   tagline: string;
   category: "Developer Tools" | "Calculators" | "Media & Privacy" | "File & Documents" | "macOS Utilities";
-  platform: "macOS & iOS" | "macOS" | "iOS";
+  platform: "macOS";
   priceUSD: number;
   dodoProductId: string;
   hostedCheckoutUrl: string;
@@ -113,7 +113,7 @@ export const PRODUCTS: Product[] = [
     name: "JSONLens",
     tagline: "Format, validate, and inspect JSON files locally on your Mac and iPhone.",
     category: "Developer Tools",
-    platform: "macOS & iOS",
+    platform: "macOS",
     priceUSD: 4.99,
     dodoProductId: "pdt_0NtaFoFYUOplvjF3Y1hJj",
     hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtaFoFYUOplvjF3Y1hJj?quantity=1",
@@ -131,7 +131,7 @@ export const PRODUCTS: Product[] = [
       "Persistent session state saving your work automatically across relaunches",
       "100% offline with zero network connection needed and in-app License tab"
     ],
-    techStack: "Native Swift & SwiftUI for macOS & iOS",
+    techStack: "Native Swift & SwiftUI for macOS",
     downloadUrl: downloadUrlFor("jsonlens"),
     terminalCommand: curlCommandFor("jsonlens"),
     image: "/images/tools/jsonlens.webp"
@@ -141,7 +141,7 @@ export const PRODUCTS: Product[] = [
     name: "HashCheck",
     tagline: "Verify downloaded files and check file integrity instantly with zero command line.",
     category: "Developer Tools",
-    platform: "macOS & iOS",
+    platform: "macOS",
     priceUSD: 3.99,
     dodoProductId: "pdt_0NtaFoJCLm0YAm4OEyFTv",
     hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtaFoJCLm0YAm4OEyFTv?quantity=1",
@@ -158,7 +158,7 @@ export const PRODUCTS: Product[] = [
       "One-click copy for any calculated hash string and input persistence across relaunches",
       "Runs 100% offline on your device with complete privacy and in-app License tab"
     ],
-    techStack: "Native Swift & CryptoKit for macOS & iOS",
+    techStack: "Native Swift & CryptoKit for macOS",
     downloadUrl: downloadUrlFor("hashcheck"),
     terminalCommand: curlCommandFor("hashcheck"),
     image: "/images/tools/hashcheck.webp"
@@ -168,7 +168,7 @@ export const PRODUCTS: Product[] = [
     name: "Timestamp",
     tagline: "Convert timestamps, dates, and time zones instantly on your Mac and iPhone.",
     category: "Developer Tools",
-    platform: "macOS & iOS",
+    platform: "macOS",
     priceUSD: 3.99,
     dodoProductId: "pdt_0NtaFoN5O0tsTgchdPKH6",
     hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtaFoN5O0tsTgchdPKH6?quantity=1",
@@ -185,7 +185,7 @@ export const PRODUCTS: Product[] = [
       "Live ticking current timestamp with one-tap copy and input persistence across restarts",
       "100% private and offline on your device with in-app License tab"
     ],
-    techStack: "Native Swift & SwiftUI for macOS & iOS",
+    techStack: "Native Swift & SwiftUI for macOS",
     downloadUrl: downloadUrlFor("timestamp"),
     terminalCommand: curlCommandFor("timestamp"),
     image: "/images/tools/timestamp.webp"
@@ -195,7 +195,7 @@ export const PRODUCTS: Product[] = [
     name: "SubnetMate",
     tagline: "Network IP and subnet calculator for easy IP address and range planning.",
     category: "Developer Tools",
-    platform: "macOS & iOS",
+    platform: "macOS",
     priceUSD: 6.99,
     dodoProductId: "pdt_0NtaFoS3ZmrhFNoA1MdgP",
     hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtaFoS3ZmrhFNoA1MdgP?quantity=1",
@@ -212,7 +212,7 @@ export const PRODUCTS: Product[] = [
       "Shows total and usable device counts with automatic RFC1918 private network detection (Class A/B/C/Loopback)",
       "Clean, modern interface with input persistence and in-app License tab"
     ],
-    techStack: "Native Swift & SwiftUI for macOS & iOS",
+    techStack: "Native Swift & SwiftUI for macOS",
     downloadUrl: downloadUrlFor("subnetmate"),
     terminalCommand: curlCommandFor("subnetmate"),
     image: "/images/tools/subnetmate.webp"
@@ -222,7 +222,7 @@ export const PRODUCTS: Product[] = [
     name: "TextDiff",
     tagline: "Compare two texts or files side-by-side to highlight differences instantly.",
     category: "Developer Tools",
-    platform: "macOS & iOS",
+    platform: "macOS",
     priceUSD: 5.99,
     dodoProductId: "pdt_0NtaFoVv461O5vOisvg2b",
     hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtaFoVv461O5vOisvg2b?quantity=1",
@@ -239,7 +239,7 @@ export const PRODUCTS: Product[] = [
       "Automatic input persistence across sessions so you never lose comparison drafts",
       "100% private and offline on your computer with in-app License tab"
     ],
-    techStack: "Native Swift & SwiftUI for macOS & iOS",
+    techStack: "Native Swift & SwiftUI for macOS",
     downloadUrl: downloadUrlFor("textdiff"),
     terminalCommand: curlCommandFor("textdiff"),
     image: "/images/tools/textdiff.webp"
@@ -249,7 +249,7 @@ export const PRODUCTS: Product[] = [
     name: "DateCalc",
     tagline: "Calculate business days, countdowns, and project deadlines with zero ads.",
     category: "Calculators",
-    platform: "macOS & iOS",
+    platform: "macOS",
     priceUSD: 2.99,
     dodoProductId: "pdt_0NtaFoa9zxoQAhfTlvYpY",
     hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtaFoa9zxoQAhfTlvYpY?quantity=1",
@@ -266,7 +266,7 @@ export const PRODUCTS: Product[] = [
       "One-click summary copy ready to paste into emails, invoices, or project plans",
       "Input persistence across relaunches and in-app License tab"
     ],
-    techStack: "Native Swift & SwiftUI for macOS & iOS",
+    techStack: "Native Swift & SwiftUI for macOS",
     downloadUrl: downloadUrlFor("datecalc"),
     terminalCommand: curlCommandFor("datecalc"),
     image: "/images/tools/datecalc.webp"
@@ -276,7 +276,7 @@ export const PRODUCTS: Product[] = [
     name: "MarginCalc",
     tagline: "Calculate profit margins, markup, and break-even sales for your business.",
     category: "Calculators",
-    platform: "macOS & iOS",
+    platform: "macOS",
     priceUSD: 4.99,
     dodoProductId: "pdt_0NtaFofHIkJEBA3xWOgbL",
     hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtaFofHIkJEBA3xWOgbL?quantity=1",
@@ -293,7 +293,7 @@ export const PRODUCTS: Product[] = [
       "Instant copyable summary for client quotes, wholesale pricing, and pitch sheets",
       "100% offline financial accuracy with in-app License tab"
     ],
-    techStack: "Native Swift & SwiftUI for macOS & iOS",
+    techStack: "Native Swift & SwiftUI for macOS",
     downloadUrl: downloadUrlFor("margincalc"),
     terminalCommand: curlCommandFor("margincalc"),
     image: "/images/tools/margincalc.webp"
@@ -303,7 +303,7 @@ export const PRODUCTS: Product[] = [
     name: "QRForge",
     tagline: "Create custom QR codes for websites, Wi-Fi networks, and contact cards.",
     category: "Media & Privacy",
-    platform: "macOS & iOS",
+    platform: "macOS",
     priceUSD: 4.99,
     dodoProductId: "pdt_0NtaFokp1RcidSeF1ESit",
     hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtaFokp1RcidSeF1ESit?quantity=1",
@@ -320,7 +320,7 @@ export const PRODUCTS: Product[] = [
       "One-click copy directly to your clipboard as high-res image and persistent input fields",
       "Zero network requests, runs 100% locally with in-app License tab"
     ],
-    techStack: "Native Swift & CoreImage for macOS & iOS",
+    techStack: "Native Swift & CoreImage for macOS",
     downloadUrl: downloadUrlFor("qrforge"),
     terminalCommand: curlCommandFor("qrforge"),
     image: "/images/tools/qrforge.webp"
@@ -330,7 +330,7 @@ export const PRODUCTS: Product[] = [
     name: "ImageShrink",
     tagline: "Shrink image file sizes and remove private location data from photos.",
     category: "Media & Privacy",
-    platform: "macOS & iOS",
+    platform: "macOS",
     priceUSD: 6.99,
     dodoProductId: "pdt_0NtaFopNYIV1pLDEKKrZK",
     hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtaFopNYIV1pLDEKKrZK?quantity=1",
@@ -347,7 +347,7 @@ export const PRODUCTS: Product[] = [
       "Compression failure recovery and input persistence across app sessions",
       "100% private: all compression happens offline directly in Apple CoreGraphics and ImageIO"
     ],
-    techStack: "Native Swift & CoreGraphics for macOS & iOS",
+    techStack: "Native Swift & CoreGraphics for macOS",
     downloadUrl: downloadUrlFor("imageshrink"),
     terminalCommand: curlCommandFor("imageshrink"),
     image: "/images/tools/imageshrink.webp"
@@ -357,7 +357,7 @@ export const PRODUCTS: Product[] = [
     name: "Images2PDF",
     tagline: "Convert photos, receipts, and scans into a clean multi-page PDF.",
     category: "File & Documents",
-    platform: "macOS & iOS",
+    platform: "macOS",
     priceUSD: 4.99,
     dodoProductId: "pdt_0NtaFotiXAsfmtxrcJolu",
     hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtaFotiXAsfmtxrcJolu?quantity=1",
@@ -374,7 +374,7 @@ export const PRODUCTS: Product[] = [
       "Direct save to your Mac folders or iPhone Files app with input persistence",
       "100% offline, zero network access required, with in-app License tab"
     ],
-    techStack: "Native Swift & PDFKit for macOS & iOS",
+    techStack: "Native Swift & PDFKit for macOS",
     downloadUrl: downloadUrlFor("images2pdf"),
     terminalCommand: curlCommandFor("images2pdf"),
     image: "/images/tools/images2pdf.webp"
@@ -407,7 +407,7 @@ export function getProductFaqs(product: Product): ProductFAQ[] {
   return [
     {
       question: `How does ${product.name} protect my data compared to free online tools?`,
-      answer: `${product.name} is built from the ground up as a 100% offline native application for macOS and iOS. Unlike cloud-based alternatives and online converters that upload your data, private files, or source code to remote third-party servers, ${product.name} performs all operations directly in memory on your Mac using native Apple frameworks. It requires zero network access, emits zero background telemetry, and keeps your proprietary information completely private. Your data never leaves your device.`
+      answer: `${product.name} is built from the ground up as a 100% offline native application for macOS. Unlike cloud-based alternatives and online converters that upload your data, private files, or source code to remote third-party servers, ${product.name} performs all operations directly in memory on your Mac using native Apple frameworks. It requires zero network access, emits zero background telemetry, and keeps your proprietary information completely private. Your data never leaves your device.`
     },
     {
       question: `Is ${product.name} really a one-time purchase with zero recurring subscriptions?`,
@@ -419,7 +419,7 @@ export function getProductFaqs(product: Product): ProductFAQ[] {
     },
     {
       question: `How do I install and activate ${product.name} on my Mac?`,
-      answer: `Installation is instant. You can download the signed universal macOS .zip archive directly from Trexoo.ai and double-click to run, or install via terminal using: \`${product.terminalCommand}\`. Every download is pre-sanitized for macOS Gatekeeper. Once opened, the app is fully functional out-of-the-box, with an optional in-app License tab to activate your lifetime key.`
+      answer: `Installation is instant. You can download the signed universal macOS .zip archive directly from Trexoo and double-click to run, or install via terminal using: \`${product.terminalCommand}\`. Every download is pre-sanitized for macOS Gatekeeper. Once opened, the app is fully functional out-of-the-box, with an optional in-app License tab to activate your lifetime key.`
     }
   ];
 }
