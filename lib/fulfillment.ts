@@ -63,9 +63,9 @@ export function buildDeliveryEmail(payload: DeliveryPayload): {
     `ZIP build if you prefer a manual copy:`,
     zipUrlFor(product.slug),
     ``,
-    `Activation: open ${product.name}, choose the License tab (or Unlock), paste the key above. The license is verified offline, so it keeps working without a network connection.`,
+    `No activation required: drag ${product.name} to Applications and it runs fully. The key is your receipt, not a lock. If you want the app to show your copy as licensed, paste it in the License tab; it is checked offline and never expires.`,
     ``,
-    `Your key is valid for 1 Mac and does not expire. To move it to a new Mac, deactivate on the old one first.`,
+    `The key covers every personal Mac you own.`,
     ``,
     `Re-download any time: ${libraryUrl}`,
     ``,
@@ -93,8 +93,8 @@ export function buildDeliveryEmail(payload: DeliveryPayload): {
     <p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a8a90;margin:0 0 8px">Or install from Terminal</p>
     <div style="background:#17171a;border:1px solid #26262b;border-radius:10px;padding:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word-break:break-all;color:#ffffff;margin:0 0 28px">${escapeHtml(installCommand)}</div>
 
-    <p style="color:#a8a8ae;font-size:14px;line-height:1.7;margin:0 0 16px">Open ${escapeHtml(product.name)}, go to the License tab, paste the key. Verification is offline, so it keeps working with no network.</p>
-    <p style="color:#a8a8ae;font-size:14px;line-height:1.7;margin:0 0 16px">One Mac per key, no expiry. Moving to a new Mac? Deactivate on the old one first.</p>
+    <p style="color:#a8a8ae;font-size:14px;line-height:1.7;margin:0 0 16px">No activation required. Drag ${escapeHtml(product.name)} to Applications and it runs fully. The key is your receipt, not a lock.</p>
+    <p style="color:#a8a8ae;font-size:14px;line-height:1.7;margin:0 0 16px">Want the app to show your copy as licensed? Paste the key in the License tab. Offline check, never expires, covers every personal Mac you own.</p>
     <p style="color:#a8a8ae;font-size:14px;line-height:1.7;margin:0 0 28px"><a href="${escapeHtml(libraryUrl)}" style="color:#ffffff">Re-download any time</a> · <a href="${escapeHtml(zipUrlFor(product.slug))}" style="color:#ffffff">ZIP build</a></p>
 
     <p style="color:#6f6f76;font-size:12px;line-height:1.6;margin:0">Order ${escapeHtml(payload.orderId)} · Reply to this email for support.</p>

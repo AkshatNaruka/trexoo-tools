@@ -34,11 +34,11 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "SpaceEX",
     dmg: {
       file: "SpaceEX.dmg",
-      sha256: "11d7cbc9c6a038caa5d11fcc21a4c577a1199039e964bce7318e2e00341a9f19",
+      sha256: "ebcfcd17215aca8374acdbd09b99de407f7679c975508422844df9389d749501",
     },
     zip: {
       file: "SpaceEX.zip",
-      sha256: "c45f472b152a47d6203955a1529e310ddd4b0f03393c98fae47a0fa59ff6d699",
+      sha256: "4ae8c009939dbbe23a6e4b349ecab02c7a71798d8d7b7949d8f179d5d4cfee4d",
     },
   },
   notchly: {
