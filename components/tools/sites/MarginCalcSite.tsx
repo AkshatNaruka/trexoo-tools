@@ -2,7 +2,10 @@
 
 import React, { useState } from "react";
 import { CraftPageShell, CraftPageConfig } from "./CraftPageShell";
+import { craftProductPrice, craftSiblingLinks } from "@/lib/craft-catalog";
 import { downloadUrlFor } from "@/lib/downloads";
+
+const MARGINCALC_PRICE = craftProductPrice("margincalc");
 
 function MarginCalcStage() {
   const [cost, setCost] = useState<number>(28);
@@ -215,7 +218,7 @@ const CONFIG: CraftPageConfig = {
   slug: "margincalc",
   name: "MarginCalc",
   glyph: "%",
-  price: "$3.99",
+  price: MARGINCALC_PRICE,
   downloadUrl: downloadUrlFor("margincalc"),
   defaultTheme: "light",
   themeVars: {
@@ -235,7 +238,7 @@ const CONFIG: CraftPageConfig = {
   heroTitleSerif: "not vanity revenue.",
   heroSub:
     "Confusing markup with gross margin — or forgetting Stripe and App Store fees — silently erodes your take-home profit. MarginCalc models COGS, discounts, and payment fees live.",
-  heroNote: "macOS 14+ · Native Swift Financial Studio · One-time $3.99 purchase, no subscription",
+  heroNote: `macOS 14+ · Native Swift Financial Studio · One-time ${MARGINCALC_PRICE} purchase, no subscription`,
   menubarLeft: ["Margin", "Markup", "Discounts", "Break-Even"],
   menubarStatus: "65.0% Gross · 61.7% Net",
   windowTitle: "MarginCalc — Unit Economics & Waterfall Studio",
@@ -245,7 +248,7 @@ const CONFIG: CraftPageConfig = {
   statementSerif: "Never mix them up again.",
   statementDim: "See every dollar of net take-home before you publish a price.",
   ticker: [
-    "One-time purchase ($3.99)",
+    `One-time purchase (${MARGINCALC_PRICE})`,
     "Margin vs. Markup lock",
     "Stripe & App Store fee presets",
     "Promo discount stress-test",
@@ -391,7 +394,7 @@ const CONFIG: CraftPageConfig = {
     { v: "128", u: "-bit", l: "Native Foundation Decimal engine for cent-exact financial accuracy." },
     { v: "0", u: "cloud", l: "Your wholesale costs and profit margins stay strictly on your Mac." },
     { v: "14+", u: "macOS", l: "Native Swift & SwiftUI app for Apple Silicon and Intel Macs." },
-    { v: "$3.99", u: "once", l: "One-time standalone purchase. Pays for itself on your very first quote." },
+    { v: MARGINCALC_PRICE, u: "once", l: "One-time standalone purchase. Pays for itself on your very first quote." },
   ],
   accordion: [
     {
@@ -458,7 +461,7 @@ const CONFIG: CraftPageConfig = {
   faqs: [
     {
       q: "Is MarginCalc a one-time standalone purchase?",
-      a: "Yes. MarginCalc is $3.99 once for a lifetime standalone license — no subscriptions and no bundle packs.",
+      a: `Yes. MarginCalc is ${MARGINCALC_PRICE} once for a lifetime standalone license — no subscriptions and no bundle packs.`,
     },
     {
       q: "What is the difference between Margin and Markup?",
@@ -474,7 +477,7 @@ const CONFIG: CraftPageConfig = {
     },
   ],
   priceDesc:
-    "A permanent unit-economics and profit margin studio for macOS. Pay $3.99 once, own it forever.",
+    `A permanent unit-economics and profit margin studio for macOS. Pay ${MARGINCALC_PRICE} once, own it forever.`,
   priceFeats: [
     "Simultaneous Cost, Price, Gross Margin & Markup solver",
     "Visual revenue waterfall with COGS & gateway fees",
@@ -482,7 +485,7 @@ const CONFIG: CraftPageConfig = {
     "Promo discount & break-even unit volume simulator",
     "128-bit base-10 Decimal financial precision",
     "One-click Markdown & CSV pricing table export",
-    "One-time $3.99 standalone purchase — no subscription",
+    `One-time ${MARGINCALC_PRICE} standalone purchase — no subscription`,
   ],
   finalTitleMain: "Protect your margin.",
   finalTitleSerif: "On every single sale.",
@@ -490,12 +493,7 @@ const CONFIG: CraftPageConfig = {
   footerStatementMain: "Every price, markup, discount, and fee",
   footerStatementDim: "— down to the exact cent —",
   footerStatementTail: "modeled locally on your Mac.",
-  siblingLinks: [
-    { name: "DateCalc", slug: "datecalc", price: "$2.99" },
-    { name: "Timestamp", slug: "timestamp", price: "$2.99" },
-    { name: "QRForge", slug: "qrforge", price: "$4.99" },
-    { name: "Notchly", slug: "notchly", price: "$9.99" },
-  ],
+  siblingLinks: craftSiblingLinks(["datecalc", "timestamp", "qrforge", "notchly"]),
 };
 
 export default function MarginCalcSite() {

@@ -2,10 +2,9 @@ import crypto from "crypto";
 
 export interface CreateCheckoutParams {
   productId: string;
-  slug?: string;
+  slug: string;
   email: string;
-  name?: string;
-  returnUrl?: string;
+  returnUrl: string;
 }
 
 export interface CheckoutResponse {
@@ -23,11 +22,13 @@ export function openDodoCheckout(slugOrProductId: string) {
 }
 
 export class DodoPaymentsService {
-  private static getEnvironment(): "test_mode" | "live_mode" {
-    return (process.env.DODO_PAYMENTS_ENVIRONMENT as "test_mode" | "live_mode") || "test_mode";
+  public static getEnvironment(): "test_mode" | "live_mode" {
+    return process.env.DODO_PAYMENTS_ENVIRONMENT === "live_mode" ? "live_mode" : "test_mode";
   }
 
   private static getBaseUrl(): string {
+    // The local checkout test talks to a stand-in for Dodo. Ignored in production.
+    if (process.env.NODE_ENV !== "production" && process.env.DODO_TEST_BASE_URL) return process.env.DODO_TEST_BASE_URL;
     return this.getEnvironment() === "test_mode"
       ? "https://test.dodopayments.com"
       : "https://live.dodopayments.com";
@@ -35,34 +36,13 @@ export class DodoPaymentsService {
 
   public static async createCheckoutSession(params: CreateCheckoutParams): Promise<CheckoutResponse> {
     const apiKey = process.env.DODO_PAYMENTS_API_KEY;
-    const defaultReturnUrl = process.env.DODO_PAYMENTS_RETURN_URL || "http://localhost:3000/checkout/success";
-    const returnUrl = params.returnUrl || defaultReturnUrl;
-
-    if (!apiKey) {
-      // In development / demo mode when key is not yet added, generate a mock redirect to success page
-      console.warn("DODO_PAYMENTS_API_KEY is not set. Using test checkout redirect.");
-      const mockLicenseKey = `TREXOO-${params.productId.toUpperCase()}-${Math.random().toString(36).substring(2, 8).toUpperCase()}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
-      const delimiter = returnUrl.includes("?") ? "&" : "?";
-      const mockUrl = `${returnUrl}${delimiter}status=succeeded&payment_id=mock_pay_${Date.now()}&email=${encodeURIComponent(params.email)}&license_key=${mockLicenseKey}&product_id=${params.productId}`;
-      return {
-        checkout_url: mockUrl,
-        session_id: `mock_sess_${Date.now()}`
-      };
-    }
+    if (!apiKey) throw new Error("DODO_PAYMENTS_API_KEY is not set");
 
     const payload = {
-      product_cart: [
-        {
-          product_id: params.productId,
-          quantity: 1
-        }
-      ],
-      customer: {
-        email: params.email,
-        name: params.name || "Trexoo Customer"
-      },
-      return_url: returnUrl,
-      metadata: params.slug ? { slug: params.slug } : undefined
+      product_cart: [{ product_id: params.productId, quantity: 1 }],
+      customer: { email: params.email },
+      return_url: params.returnUrl,
+      metadata: { slug: params.slug }
     };
 
     const response = await fetch(`${this.getBaseUrl()}/checkouts`, {
@@ -80,6 +60,7 @@ export class DodoPaymentsService {
     }
 
     const data = await response.json();
+    if (!data.checkout_url && !data.url) throw new Error("Dodo did not return a checkout address");
     return {
       checkout_url: data.checkout_url || data.url,
       session_id: data.session_id || data.id
@@ -106,14 +87,38 @@ export class DodoPaymentsService {
     return response.json();
   }
 
+  /** Payments that went through for this address and were not refunded, newest first. */
+  public static async findPaidPayments(email: string) {
+    const list = async (path: string): Promise<any[]> => {
+      const response = await fetch(`${this.getBaseUrl()}${path}`, { headers: { Authorization: `Bearer ${process.env.DODO_PAYMENTS_API_KEY}` }, cache: "no-store" });
+      if (!response.ok) throw new Error(`Dodo answered ${response.status} to ${path.split("?")[0]}`);
+      return (await response.json()).items ?? [];
+    };
+    const customers = (await list(`/customers?page_size=20&email=${encodeURIComponent(email)}`)).filter((c) => String(c.email).toLowerCase() === email);
+    const payments = (await Promise.all(customers.map((c) => list(`/payments?page_size=50&status=succeeded&customer_id=${encodeURIComponent(c.customer_id)}`)))).flat();
+    // The list has no products in it, so each payment is opened.
+    const open = await Promise.all(payments.filter((p) => p.refund_status !== "full").slice(0, 20).map((p) => this.getPayment(p.payment_id)));
+    return open.filter((p) => p?.status === "succeeded").map((p) => p!);
+  }
+
+  /** The price Dodo will charge, or null when the product is missing, archived or not in dollars. */
+  public static async getPriceInCents(productId: string): Promise<number | null> {
+    const response = await fetch(`${this.getBaseUrl()}/products/${encodeURIComponent(productId)}`, {
+      headers: { Authorization: `Bearer ${process.env.DODO_PAYMENTS_API_KEY}` },
+      cache: "no-store"
+    }).catch(() => null);
+    if (!response?.ok) return null;
+    const { price } = await response.json();
+    return price?.type === "one_time_price" && price.currency === "USD" ? price.price : null;
+  }
+
   /**
    * Verify a Dodo webhook using the Standard Webhooks spec (what Dodo actually
    * sends): signed content is `${webhook-id}.${webhook-timestamp}.${body}`,
    * signed with HMAC-SHA256 and the base64-decoded `whsec_...` secret, and the
    * `webhook-signature` header carries one or more `v1,<base64>` entries.
    *
-   * A legacy hex-over-body check is kept as a fallback so older integrations and
-   * hand-signed local tests keep working.
+   * Messages older than five minutes are refused, so a copied one cannot be replayed later.
    */
   public static verifyWebhookSignature(
     payload: string,
@@ -136,7 +141,8 @@ export class DodoPaymentsService {
         : webhookSecret;
       const key = Buffer.from(keyB64, "base64");
 
-      if (messageId && timestamp && key.length > 0) {
+      const age = Math.abs(Date.now() / 1000 - Number(timestamp));
+      if (messageId && timestamp && age <= 300 && key.length > 0) {
         const signedContent = `${messageId}.${timestamp}.${payload}`;
         const expected = crypto.createHmac("sha256", key).update(signedContent).digest("base64");
         const candidates = signatureHeader
@@ -144,11 +150,9 @@ export class DodoPaymentsService {
           .map((part) => part.trim())
           .map((part) => (part.includes(",") ? part.slice(part.indexOf(",") + 1) : part))
           .filter(Boolean);
-        if (candidates.some((candidate) => safeEqual(candidate, expected))) return true;
+        return candidates.some((candidate) => safeEqual(candidate, expected));
       }
-
-      const legacyHex = crypto.createHmac("sha256", webhookSecret).update(payload).digest("hex");
-      return safeEqual(legacyHex, signatureHeader);
+      return false;
     } catch {
       return false;
     }

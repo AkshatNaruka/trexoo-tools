@@ -1,7 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import { craftProductPrice } from "@/lib/craft-catalog";
 import "./minimal-craft.css";
+
+const NOTCHLY_CATALOG_PRICE = craftProductPrice("notchly");
 
 export interface SceneItem {
   tag: string;
@@ -32,6 +35,8 @@ export interface CraftPageConfig {
   downloadAltUrl?: string;
   /** One-line installer command shown under the hero CTAs. */
   terminalCommand?: string;
+  /** Replaces "Free download, no account required." for apps with a trial. */
+  downloadNote?: string;
   defaultTheme?: "light" | "dark";
   themeVars: React.CSSProperties;
   eyebrow: string;
@@ -159,7 +164,7 @@ export function CraftPageShell({ cfg }: { cfg: CraftPageConfig }) {
           <p className="tc-hero-sub">{cfg.heroSub}</p>
           <div className="tc-cta-row">
             <a className="tc-btn" href={`/checkout?product=${cfg.slug}`}>
-              Get {cfg.name} &mdash; {cfg.price}
+              Get {cfg.name} &middot; {cfg.price}
             </a>
             <a className="tc-btn ghost" href={cfg.downloadUrl} download>
               Download for macOS
@@ -167,7 +172,7 @@ export function CraftPageShell({ cfg }: { cfg: CraftPageConfig }) {
           </div>
           {(cfg.downloadAltUrl || cfg.terminalCommand) && (
             <p className="tc-dl-alt">
-              Free download, no account required.
+              {cfg.downloadNote ?? "Free download, no account required."}
               {cfg.downloadAltUrl && (
                 <>
                   {" "}
@@ -315,7 +320,21 @@ export function CraftPageShell({ cfg }: { cfg: CraftPageConfig }) {
                 <p className="tc-amb-sub">{cfg.ambientSub}</p>
               </div>
               <div className="tc-amb-priv">
-                <span>🔒</span>
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.8}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  style={{ flexShrink: 0 }}
+                >
+                  <rect x="5" y="11" width="14" height="10" rx="2" />
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                </svg>
                 <span>{cfg.ambientPrivacy}</span>
               </div>
             </div>
@@ -467,8 +486,17 @@ export function CraftPageShell({ cfg }: { cfg: CraftPageConfig }) {
                   key={item.label}
                   className={`tc-acc-card ${isActive ? "active" : "collapsed"}`}
                   style={item.gradient ? { background: item.gradient } : undefined}
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={isActive}
                   onClick={() => setAccIdx(idx)}
                   onMouseEnter={() => setAccIdx(idx)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setAccIdx(idx);
+                    }
+                  }}
                 >
                   <div className="tc-acc-preview">{item.preview}</div>
                   <div className="tc-acc-body">
@@ -557,7 +585,7 @@ export function CraftPageShell({ cfg }: { cfg: CraftPageConfig }) {
               </div>
               <p className="tc-price-desc">{cfg.priceDesc}</p>
               <a className="tc-price-cta" href={`/checkout?product=${cfg.slug}`}>
-                Get {cfg.name} &mdash; {cfg.price}
+                Get {cfg.name} &middot; {cfg.price}
               </a>
             </div>
             <ul className="tc-price-feats">
@@ -588,7 +616,7 @@ export function CraftPageShell({ cfg }: { cfg: CraftPageConfig }) {
           </h2>
           <div className="tc-cta-row" style={{ marginTop: 30 }}>
             <a className="tc-btn" href={`/checkout?product=${cfg.slug}`}>
-              Get {cfg.name} &mdash; {cfg.price}
+              Get {cfg.name} &middot; {cfg.price}
             </a>
             <a className="tc-btn ghost" href={cfg.downloadUrl} download>
               Download for macOS
@@ -718,7 +746,7 @@ export function CraftPageShell({ cfg }: { cfg: CraftPageConfig }) {
                     <a href={`/checkout?product=${cfg.slug}`}>Buy License ({cfg.price})</a>
                   </li>
                   <li>
-                    <a href="/notchly">Notchly ($9.99)</a>
+                    <a href="/notchly">Notchly ({NOTCHLY_CATALOG_PRICE})</a>
                   </li>
                   <li>
                     <a href="/products">All 13 Tools</a>

@@ -2,7 +2,10 @@
 
 import React, { useState } from "react";
 import { CraftPageShell, CraftPageConfig } from "./CraftPageShell";
+import { craftProductPrice, craftSiblingLinks } from "@/lib/craft-catalog";
 import { downloadUrlFor } from "@/lib/downloads";
+
+const IMAGESHRINK_PRICE = craftProductPrice("imageshrink");
 
 const FORMAT_STATS: Record<
   "AVIF" | "WebP" | "JPEG" | "PNG",
@@ -173,7 +176,7 @@ const CONFIG: CraftPageConfig = {
   slug: "imageshrink",
   name: "ImageShrink",
   glyph: "◈",
-  price: "$9.99",
+  price: IMAGESHRINK_PRICE,
   downloadUrl: downloadUrlFor("imageshrink"),
   defaultTheme: "light",
   themeVars: {
@@ -193,7 +196,7 @@ const CONFIG: CraftPageConfig = {
   heroTitleSerif: "Keep every pixel.",
   heroSub:
     "Retina macOS screenshots and camera exports are 5× heavier than they need to be. ImageShrink compresses PNG, JPEG, WebP, HEIC, and AVIF up to 90% smaller right on your Mac — with zero cloud uploads.",
-  heroNote: "macOS 14+ · Apple Silicon MediaEngine · One-time $9.99 purchase, no subscription",
+  heroNote: `macOS 14+ · Apple Silicon MediaEngine · One-time ${IMAGESHRINK_PRICE} purchase, no subscription`,
   menubarLeft: ["Batch", "Formats", "EXIF Privacy", "Watch Folder"],
   menubarStatus: "Saved 1.42 GB this month",
   windowTitle: "ImageShrink — Optical Compression Studio",
@@ -203,7 +206,7 @@ const CONFIG: CraftPageConfig = {
   statementSerif: "Make it 420 KB in thirty milliseconds.",
   statementDim: "Visually indistinguishable.",
   ticker: [
-    "One-time purchase ($9.99)",
+    `One-time purchase (${IMAGESHRINK_PRICE})`,
     "Up to 90% smaller files",
     "AVIF · WebP · JPEG · PNG · HEIC",
     "1-click GPS & EXIF stripper",
@@ -349,7 +352,7 @@ const CONFIG: CraftPageConfig = {
     { v: "30", u: "ms", l: "Average hardware-accelerated compression time per image on Apple Silicon." },
     { v: "0", u: "uploads", l: "100% offline processing — safe for NDA designs and private photos." },
     { v: "14+", u: "macOS", l: "Native Swift application for macOS Sonoma and Sequoia." },
-    { v: "$9.99", u: "once", l: "One-time standalone purchase. No subscriptions, no bundles." },
+    { v: IMAGESHRINK_PRICE, u: "once", l: "One-time standalone purchase. No subscriptions, no bundles." },
   ],
   accordion: [
     {
@@ -416,7 +419,7 @@ const CONFIG: CraftPageConfig = {
   faqs: [
     {
       q: "Is ImageShrink a one-time standalone purchase?",
-      a: "Yes. ImageShrink is $9.99 once for a lifetime standalone license — no subscriptions and no bundle packs.",
+      a: `Yes. ImageShrink is ${IMAGESHRINK_PRICE} once for a lifetime standalone license — no subscriptions and no bundle packs.`,
     },
     {
       q: "Are my images ever uploaded to a server?",
@@ -432,7 +435,7 @@ const CONFIG: CraftPageConfig = {
     },
   ],
   priceDesc:
-    "Own a permanent, unlimited batch image optimizer and converter for macOS. Pay $9.99 once.",
+    `Own a permanent, unlimited batch image optimizer and converter for macOS. Pay ${IMAGESHRINK_PRICE} once.`,
   priceFeats: [
     "Unlimited batch PNG, JPEG, WebP, AVIF & HEIC compression",
     "Interactive Before / After optical comparison loupe",
@@ -440,20 +443,15 @@ const CONFIG: CraftPageConfig = {
     "One-click GPS & camera EXIF privacy scrubber",
     "Display P3 & sRGB color profile preservation",
     "Batch responsive width/height downscaling",
-    "One-time $9.99 standalone purchase — no subscription",
+    `One-time ${IMAGESHRINK_PRICE} standalone purchase — no subscription`,
   ],
   finalTitleMain: "Lighter assets. Faster sites.",
-  finalTitleSerif: "Own ImageShrink for $9.99.",
+  finalTitleSerif: `Own ImageShrink for ${IMAGESHRINK_PRICE}.`,
   footerEyebrow: "Optical image compression studio",
   footerStatementMain: "Every screenshot, photo, and web asset",
   footerStatementDim: "— PNG, JPEG, WebP, AVIF —",
   footerStatementTail: "shrunk locally on your Mac.",
-  siblingLinks: [
-    { name: "Images2PDF", slug: "images2pdf", price: "$4.99" },
-    { name: "QRForge", slug: "qrforge", price: "$4.99" },
-    { name: "SpaceEX", slug: "spaceex", price: "$14.99" },
-    { name: "Notchly", slug: "notchly", price: "$9.99" },
-  ],
+  siblingLinks: craftSiblingLinks(['images2pdf', 'qrforge', 'spaceex', 'notchly']),
 };
 
 export default function ImageShrinkSite() {

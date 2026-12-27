@@ -209,7 +209,7 @@ export function LiveToolDemos({ initialTab = "port" }: { initialTab?: DemoTab })
             items: [
               { id: 1, tool: "SpaceEX", price: 14.99, native: true },
               { id: 2, tool: "PortPilot", price: 9.99, native: true },
-              { id: 3, tool: "Notchly", price: 9.99, native: true }
+              { id: 3, tool: "Notchly", price: 15, native: true }
             ]
           },
           null,

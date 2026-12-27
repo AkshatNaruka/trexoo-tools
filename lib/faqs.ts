@@ -1,37 +1,16 @@
+import { NOTARISED, WARNING_FAQ } from "./products";
+
 export interface FAQItem {
   question: string;
   answer: string;
 }
 
+/** Questions about buying. True for every app. */
 export const GENERAL_FAQS: FAQItem[] = [
-  {
-    question: "Will these apps open safely on my Mac?",
-    answer:
-      "Yes. Every app is verified and pre-configured to run smoothly on macOS Sequoia, Sonoma, and Ventura. Just download, open the app, and it is ready to use immediately with zero setup headache.",
-  },
-  {
-    question: "Are these apps really 100% offline and private?",
-    answer:
-      "Yes. Every app runs entirely on your local Mac or iPhone. No data is sent to external servers, no diagnostic tracking is gathered, and your personal files, notes, and photos never leave your device.",
-  },
-  {
-    question: "Can I install my purchased app on multiple personal Macs?",
-    answer:
-      "Yes. Your one-time purchase includes a lifetime personal license. You can use your license key across all your personal MacBooks, iMacs, and Mac Studios without recurring fees or extra charges.",
-  },
-  {
-    question: "How fast do I get my app and license key after checkout?",
-    answer:
-      "Instantly. As soon as you complete your one-time purchase, your license key and direct download link appear immediately on screen, and we also email you a copy. No account creation or password needed.",
-  },
-  {
-    question: "What is your refund policy?",
-    answer:
-      "We offer an unconditional 30-Day Money-Back Guarantee. If any app doesn't meet your expectations or solve your daily needs, simply reply to your receipt email or write to narukaakshat@gmail.com for a full immediate refund.",
-  },
-  {
-    question: "Do I have to pay any monthly subscriptions or hidden fees?",
-    answer:
-      "Never. All Trexoo apps are one-time purchases. You pay once and own the app forever with all future updates and improvements included at no extra cost.",
-  },
+  { question: "Is there a subscription?", answer: "No. Each app has one price that you pay once. Updates are included." },
+  { question: "Can I try an app first?", answer: "Yes. Most apps work fully for 7 days without an account or a card. SpaceEX shows you everything for free and asks for a key when you want it to clean. Every purchase can be refunded within 30 days." },
+  { question: "How do I get my key?", answer: "By email, a moment after you pay. It is also shown on the page you see after paying. Notchly keys are sent by Dodo Payments in an email of their own." },
+  { question: "How do I pay?", answer: "On a secure page run by Dodo Payments. It shows the ways to pay in your country and adds tax where the law requires it." },
+  ...(NOTARISED ? [] : [WARNING_FAQ]),
+  { question: "What if I do not like it?", answer: "Write to us within 30 days of buying and you get all your money back." }
 ];

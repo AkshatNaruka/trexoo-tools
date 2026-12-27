@@ -2,7 +2,10 @@
 
 import React, { useState } from "react";
 import { CraftPageShell, CraftPageConfig } from "./CraftPageShell";
+import { craftProductPrice, craftSiblingLinks } from "@/lib/craft-catalog";
 import { downloadUrlFor } from "@/lib/downloads";
+
+const SUBNETMATE_PRICE = craftProductPrice("subnetmate");
 
 interface CidrPreset {
   prefix: number;
@@ -223,7 +226,7 @@ const CONFIG: CraftPageConfig = {
   slug: "subnetmate",
   name: "SubnetMate",
   glyph: "⊞",
-  price: "$4.99",
+  price: SUBNETMATE_PRICE,
   downloadUrl: downloadUrlFor("subnetmate"),
   defaultTheme: "light",
   themeVars: {
@@ -243,7 +246,7 @@ const CONFIG: CraftPageConfig = {
   heroTitleSerif: "not just the math.",
   heroSub:
     "Design AWS, GCP, and Kubernetes subnets without second-guessing octet boundaries. SubnetMate visualizes all 32 network and host bits live and splits VPC blocks cleanly.",
-  heroNote: "macOS 14+ · Native Swift Network Planner · One-time $4.99 purchase, no subscription",
+  heroNote: `macOS 14+ · Native Swift Network Planner · One-time ${SUBNETMATE_PRICE} purchase, no subscription`,
   menubarLeft: ["CIDR", "VPC Split", "IPv6", "Export IaC"],
   menubarStatus: "IPv4 & IPv6 · RFC 4632",
   windowTitle: "SubnetMate — Visual Bitmask & VPC Studio",
@@ -253,7 +256,7 @@ const CONFIG: CraftPageConfig = {
   statementSerif: "Design your address space visually before you apply.",
   statementDim: "Zero overlap guaranteed.",
   ticker: [
-    "One-time purchase ($4.99)",
+    `One-time purchase (${SUBNETMATE_PRICE})`,
     "Interactive 32-bit binary mask",
     "Visual VPC subdivision",
     "AWS / GCP reserved IP mode",
@@ -399,7 +402,7 @@ const CONFIG: CraftPageConfig = {
     { v: "0", u: "overlaps", l: "Visual binary tree splitter guarantees non-overlapping child subnets." },
     { v: "100", u: "% offline", l: "Your internal VPC topologies and private IP maps never leave your Mac." },
     { v: "14+", u: "macOS", l: "Native Swift application for Apple Silicon and Intel Macs." },
-    { v: "$4.99", u: "once", l: "One-time standalone purchase. No subscriptions, no bundles." },
+    { v: SUBNETMATE_PRICE, u: "once", l: "One-time standalone purchase. No subscriptions, no bundles." },
   ],
   accordion: [
     {
@@ -466,7 +469,7 @@ const CONFIG: CraftPageConfig = {
   faqs: [
     {
       q: "Is SubnetMate a one-time standalone purchase?",
-      a: "Yes. SubnetMate costs $4.99 once for a lifetime standalone license — no subscriptions and no bundle packs.",
+      a: `Yes. SubnetMate costs ${SUBNETMATE_PRICE} once for a lifetime standalone license — no subscriptions and no bundle packs.`,
     },
     {
       q: "Does it support both IPv4 and IPv6?",
@@ -482,7 +485,7 @@ const CONFIG: CraftPageConfig = {
     },
   ],
   priceDesc:
-    "A permanent visual CIDR calculator and VPC subnet planner for macOS. Pay $4.99 once.",
+    `A permanent visual CIDR calculator and VPC subnet planner for macOS. Pay ${SUBNETMATE_PRICE} once.`,
   priceFeats: [
     "Interactive 32-bit binary octet & netmask visualizer",
     "Recursive VPC subnet splitter with zero-overlap guarantee",
@@ -490,7 +493,7 @@ const CONFIG: CraftPageConfig = {
     "CIDR collision & containment verifier",
     "Full IPv6 128-bit prefix & compression support",
     "One-click Terraform, JSON & Markdown table export",
-    "One-time $4.99 standalone purchase — no subscription",
+    `One-time ${SUBNETMATE_PRICE} standalone purchase — no subscription`,
   ],
   finalTitleMain: "Never miscalculate a mask.",
   finalTitleSerif: "Own SubnetMate.",
@@ -498,12 +501,7 @@ const CONFIG: CraftPageConfig = {
   footerStatementMain: "Every CIDR block, netmask, and VPC tier",
   footerStatementDim: "— IPv4, IPv6, cloud-reserved —",
   footerStatementTail: "mapped visually on your Mac.",
-  siblingLinks: [
-    { name: "PortPilot", slug: "portpilot", price: "$9.99" },
-    { name: "HashCheck", slug: "hashcheck", price: "$3.99" },
-    { name: "JSONLens", slug: "jsonlens", price: "$4.99" },
-    { name: "Notchly", slug: "notchly", price: "$9.99" },
-  ],
+  siblingLinks: craftSiblingLinks(['portpilot', 'hashcheck', 'jsonlens', 'notchly']),
 };
 
 export default function SubnetMateSite() {

@@ -2,7 +2,10 @@
 
 import React, { useState } from "react";
 import { CraftPageShell, CraftPageConfig } from "./CraftPageShell";
+import { craftProductPrice, craftSiblingLinks } from "@/lib/craft-catalog";
 import { curlCommandFor, downloadUrlFor, zipUrlFor } from "@/lib/downloads";
+
+const SPACEEX_PRICE = craftProductPrice("spaceex");
 
 interface StorageBlock {
   id: string;
@@ -271,7 +274,7 @@ const CONFIG: CraftPageConfig = {
   slug: "spaceex",
   name: "SpaceEX",
   glyph: "◎",
-  price: "$19",
+  price: SPACEEX_PRICE,
   downloadUrl: downloadUrlFor("spaceex"),
   downloadAltUrl: zipUrlFor("spaceex"),
   terminalCommand: curlCommandFor("spaceex"),
@@ -293,7 +296,7 @@ const CONFIG: CraftPageConfig = {
   heroTitleSerif: "hiding in plain sight.",
   heroSub:
     "macOS calls it ‘System Data’. SpaceEX shows you what it actually is — Xcode DerivedData, stale node_modules, Docker layers, and caches — and reclaims it in seconds.",
-  heroNote: "macOS 14+ · Native APFS Scanner · One-time $19 purchase, no subscription",
+  heroNote: `macOS 14+ · Native APFS Scanner · One-time ${SPACEEX_PRICE} purchase, no subscription`,
   menubarLeft: ["Scan", "Developer Bloat", "Sunburst", "Large Files"],
   menubarStatus: "143.0 GB Reclaimable",
   windowTitle: "SpaceEX — Macintosh HD Visualizer",
@@ -303,7 +306,7 @@ const CONFIG: CraftPageConfig = {
   statementSerif: "It’s full of forgotten build artifacts.",
   statementDim: "See them. Clear them. Move on.",
   ticker: [
-    "One-time purchase ($19)",
+    `One-time purchase (${SPACEEX_PRICE})`,
     "Multi-threaded APFS scan",
     "Xcode DerivedData purge",
     "node_modules hunter",
@@ -450,7 +453,7 @@ const CONFIG: CraftPageConfig = {
     { v: "25+", u: "detectors", l: "Built-in signatures for Xcode, Cargo, Gradle, npm, pnpm, Docker, and Brew." },
     { v: "0", u: "daemons", l: "Runs only when you open it. Zero background monitors eating RAM." },
     { v: "14+", u: "macOS", l: "Native Swift & SwiftUI binary for macOS Sonoma and Sequoia." },
-    { v: "$19", u: "once", l: "One-time standalone license. Replaces $39/year cleaner subscriptions." },
+    { v: SPACEEX_PRICE, u: "once", l: "One-time standalone license. Replaces $39/year cleaner subscriptions." },
   ],
   accordion: [
     {
@@ -517,7 +520,7 @@ const CONFIG: CraftPageConfig = {
   faqs: [
     {
       q: "Is SpaceEX a subscription like CleanMyMac or DaisyDisk?",
-      a: "No. SpaceEX is a one-time standalone purchase of $19. There are no annual renewals, no bundle packs, and no recurring fees.",
+      a: `No. SpaceEX is a one-time standalone purchase of ${SPACEEX_PRICE}. There are no annual renewals, no bundle packs, and no recurring fees.`,
     },
     {
       q: "Will purging Developer Bloat break my codebases?",
@@ -541,7 +544,7 @@ const CONFIG: CraftPageConfig = {
     "Large file (>500 MB) & duplicate archive radar",
     "External SSD & mounted volume support",
     "Zero background daemons or telemetry",
-    "One-time $19 purchase — no subscription ever",
+    `One-time ${SPACEEX_PRICE} purchase — no subscription ever`,
   ],
   finalTitleMain: "Stop rationing disk space.",
   finalTitleSerif: "Reclaim your Mac.",
@@ -549,12 +552,7 @@ const CONFIG: CraftPageConfig = {
   footerStatementMain: "Every gigabyte on your Mac",
   footerStatementDim: "— caches, builds, containers, media —",
   footerStatementTail: "mapped and reclaimable in seconds.",
-  siblingLinks: [
-    { name: "Notchly", slug: "notchly", price: "$9.99" },
-    { name: "PortPilot", slug: "portpilot", price: "$9.99" },
-    { name: "ImageShrink", slug: "imageshrink", price: "$9.99" },
-    { name: "JSONLens", slug: "jsonlens", price: "$4.99" },
-  ],
+  siblingLinks: craftSiblingLinks(['notchly', 'portpilot', 'imageshrink', 'jsonlens']),
 };
 
 export default function SpaceExSite() {

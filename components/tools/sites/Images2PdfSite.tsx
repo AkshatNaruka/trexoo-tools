@@ -2,7 +2,10 @@
 
 import React, { useState } from "react";
 import { CraftPageShell, CraftPageConfig } from "./CraftPageShell";
+import { craftProductPrice, craftSiblingLinks } from "@/lib/craft-catalog";
 import { downloadUrlFor } from "@/lib/downloads";
+
+const IMAGES2PDF_PRICE = craftProductPrice("images2pdf");
 
 interface SheetPage {
   id: string;
@@ -238,7 +241,7 @@ const CONFIG: CraftPageConfig = {
   slug: "images2pdf",
   name: "Images2PDF",
   glyph: "📄",
-  price: "$4.99",
+  price: IMAGES2PDF_PRICE,
   downloadUrl: downloadUrlFor("images2pdf"),
   defaultTheme: "light",
   themeVars: {
@@ -258,7 +261,7 @@ const CONFIG: CraftPageConfig = {
   heroTitleSerif: "into one crisp PDF.",
   heroSub:
     "Drop iPhone HEIC scans, receipts, design boards, or passport photos onto a tactile macOS lighttable. Reorder visually, set clean A4 or Letter margins, and export a single PDF offline.",
-  heroNote: "macOS 14+ · Native Quartz PDFKit Engine · One-time $4.99 purchase, no subscription",
+  heroNote: `macOS 14+ · Native Quartz PDFKit Engine · One-time ${IMAGES2PDF_PRICE} purchase, no subscription`,
   menubarLeft: ["Lighttable", "Paper Size", "Margins", "Security"],
   menubarStatus: "Quartz PDFKit · 100% Offline",
   windowTitle: "Images2PDF — Contact-Sheet Lighttable Studio",
@@ -268,7 +271,7 @@ const CONFIG: CraftPageConfig = {
   statementSerif: "Bind them privately on your Mac.",
   statementDim: "In three seconds.",
   ticker: [
-    "One-time purchase ($4.99)",
+    `One-time purchase (${IMAGES2PDF_PRICE})`,
     "Visual contact-sheet lighttable",
     "HEIC · PNG · JPEG · WebP · TIFF",
     "A4 · US Letter · Fit-to-Image",
@@ -414,7 +417,7 @@ const CONFIG: CraftPageConfig = {
     { v: "256", u: "-bit AES", l: "Optional native PDF password encryption for confidential packets." },
     { v: "0", u: "servers", l: "100% offline execution inside a strict macOS sandbox." },
     { v: "14+", u: "macOS", l: "Universal native Swift app for Apple Silicon and Intel Macs." },
-    { v: "$4.99", u: "once", l: "One-time standalone purchase. No subscriptions, no bundles." },
+    { v: IMAGES2PDF_PRICE, u: "once", l: "One-time standalone purchase. No subscriptions, no bundles." },
   ],
   accordion: [
     {
@@ -481,7 +484,7 @@ const CONFIG: CraftPageConfig = {
   faqs: [
     {
       q: "Is Images2PDF a one-time standalone purchase?",
-      a: "Yes. Images2PDF is $4.99 once for a lifetime standalone license — no subscriptions and no bundle packs.",
+      a: `Yes. Images2PDF is ${IMAGES2PDF_PRICE} once for a lifetime standalone license — no subscriptions and no bundle packs.`,
     },
     {
       q: "Why use Images2PDF instead of macOS Preview?",
@@ -497,7 +500,7 @@ const CONFIG: CraftPageConfig = {
     },
   ],
   priceDesc:
-    "Own a permanent, private contact-sheet and PDF binder for macOS. Pay $4.99 once.",
+    `Own a permanent, private contact-sheet and PDF binder for macOS. Pay ${IMAGES2PDF_PRICE} once.`,
   priceFeats: [
     "Full-window contact-sheet lighttable with drag reordering",
     "Uniform A4, US Letter, Legal & Fit-to-Image page modes",
@@ -505,20 +508,15 @@ const CONFIG: CraftPageConfig = {
     "Direct iPhone HEIC, PNG, JPEG, WebP & TIFF support",
     "Built-in 72 / 150 / 300 DPI file-size optimization",
     "Optional Quartz AES-256 PDF password encryption",
-    "One-time $4.99 standalone purchase — no subscription",
+    `One-time ${IMAGES2PDF_PRICE} standalone purchase — no subscription`,
   ],
   finalTitleMain: "Bind documents privately.",
-  finalTitleSerif: "Own Images2PDF for $4.99.",
+  finalTitleSerif: `Own Images2PDF for ${IMAGES2PDF_PRICE}.`,
   footerEyebrow: "Contact-sheet & PDF binder",
   footerStatementMain: "Every scan, receipt, and design board",
   footerStatementDim: "— normalized and bound —",
   footerStatementTail: "privately on your Mac.",
-  siblingLinks: [
-    { name: "ImageShrink", slug: "imageshrink", price: "$9.99" },
-    { name: "QRForge", slug: "qrforge", price: "$4.99" },
-    { name: "TextDiff", slug: "textdiff", price: "$4.99" },
-    { name: "Notchly", slug: "notchly", price: "$9.99" },
-  ],
+  siblingLinks: craftSiblingLinks(['imageshrink', 'qrforge', 'textdiff', 'notchly']),
 };
 
 export default function Images2PdfSite() {

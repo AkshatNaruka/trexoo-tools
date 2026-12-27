@@ -2,7 +2,10 @@
 
 import React, { useState } from "react";
 import { CraftPageShell, CraftPageConfig } from "./CraftPageShell";
+import { craftProductPrice, craftSiblingLinks } from "@/lib/craft-catalog";
 import { downloadUrlFor } from "@/lib/downloads";
+
+const TEXTDIFF_PRICE = craftProductPrice("textdiff");
 
 interface DiffPreset {
   id: string;
@@ -263,7 +266,7 @@ const CONFIG: CraftPageConfig = {
   slug: "textdiff",
   name: "TextDiff",
   glyph: "⇄",
-  price: "$4.99",
+  price: TEXTDIFF_PRICE,
   downloadUrl: downloadUrlFor("textdiff"),
   defaultTheme: "light",
   themeVars: {
@@ -283,7 +286,7 @@ const CONFIG: CraftPageConfig = {
   heroTitleSerif: "that changed.",
   heroSub:
     "Compare two code snippets, config files, SQL dumps, or contract drafts without staging temporary git commits or pasting private text into a browser.",
-  heroNote: "macOS 14+ · Native Myers O(ND) Engine · One-time $4.99 purchase, no subscription",
+  heroNote: `macOS 14+ · Native Myers O(ND) Engine · One-time ${TEXTDIFF_PRICE} purchase, no subscription`,
   menubarLeft: ["Compare", "View", "Whitespace", "Merge"],
   menubarStatus: "Split & Inline · Token Diff",
   windowTitle: "TextDiff — Side-by-Side Comparison Studio",
@@ -293,7 +296,7 @@ const CONFIG: CraftPageConfig = {
   statementSerif: "Paste left. Paste right. See the truth.",
   statementDim: "Down to the single comma.",
   ticker: [
-    "One-time purchase ($4.99)",
+    `One-time purchase (${TEXTDIFF_PRICE})`,
     "Side-by-side & unified views",
     "Character & word-level diff",
     "Ignore whitespace & case toggle",
@@ -405,7 +408,7 @@ const CONFIG: CraftPageConfig = {
   ambientSub: "Paste. Compare. Merge.",
   ambientPrivacy: "100% local comparison · Safe for .env secrets & contracts",
   aboutIntroMain: "Enterprise diff suites cost $100+ and web diff tools leak your secrets:",
-  aboutIntroSerif: "TextDiff gives you native clarity for $4.99.",
+  aboutIntroSerif: `TextDiff gives you native clarity for ${TEXTDIFF_PRICE}.`,
   aboutIntroTail:
     "Powered by a native Swift implementation of Eugene Myers’ O(ND) diff algorithm for instant, zero-lag comparison.",
   bentoDarkTitle: "Myers O(ND) diff engine:",
@@ -440,7 +443,7 @@ const CONFIG: CraftPageConfig = {
     { v: "120", u: "Hz", l: "Locked side-by-side scrolling with minimap change markers." },
     { v: "0", u: "network", l: "Strictly offline — safe for production .env files, keys, and NDAs." },
     { v: "14+", u: "macOS", l: "Universal native binary for macOS Sonoma and Sequoia." },
-    { v: "$4.99", u: "once", l: "One-time standalone purchase. No subscriptions, no bundles." },
+    { v: TEXTDIFF_PRICE, u: "once", l: "One-time standalone purchase. No subscriptions, no bundles." },
   ],
   accordion: [
     {
@@ -507,7 +510,7 @@ const CONFIG: CraftPageConfig = {
   faqs: [
     {
       q: "Is TextDiff sold separately as a one-time purchase?",
-      a: "Yes. TextDiff is a $4.99 one-time standalone purchase — no subscriptions and no bundle packs.",
+      a: `Yes. TextDiff is a ${TEXTDIFF_PRICE} one-time standalone purchase — no subscriptions and no bundle packs.`,
     },
     {
       q: "Do I have to save files to disk before comparing them?",
@@ -523,7 +526,7 @@ const CONFIG: CraftPageConfig = {
     },
   ],
   priceDesc:
-    "A fast, distraction-free code and prose comparison tool for macOS. Pay $4.99 once.",
+    `A fast, distraction-free code and prose comparison tool for macOS. Pay ${TEXTDIFF_PRICE} once.`,
   priceFeats: [
     "Side-by-side split & unified inline diff views",
     "Character, word & line-level change highlighting",
@@ -531,20 +534,15 @@ const CONFIG: CraftPageConfig = {
     "One-click Ignore Whitespace, Case & CRLF toggles",
     "Interactive hunk-by-hunk merge arrows",
     "Standard unified .patch / .diff export",
-    "One-time $4.99 standalone purchase — no subscription",
+    `One-time ${TEXTDIFF_PRICE} standalone purchase — no subscription`,
   ],
   finalTitleMain: "See every change clearly.",
-  finalTitleSerif: "Own TextDiff for $4.99.",
+  finalTitleSerif: `Own TextDiff for ${TEXTDIFF_PRICE}.`,
   footerEyebrow: "Native macOS comparison studio",
   footerStatementMain: "Every code snippet, config file, and draft",
   footerStatementDim: "— character by character —",
   footerStatementTail: "compared locally on your Mac.",
-  siblingLinks: [
-    { name: "JSONLens", slug: "jsonlens", price: "$4.99" },
-    { name: "HashCheck", slug: "hashcheck", price: "$3.99" },
-    { name: "Notchly", slug: "notchly", price: "$9.99" },
-    { name: "PortPilot", slug: "portpilot", price: "$9.99" },
-  ],
+  siblingLinks: craftSiblingLinks(["jsonlens", "hashcheck", "notchly", "portpilot"]),
 };
 
 export default function TextDiffSite() {

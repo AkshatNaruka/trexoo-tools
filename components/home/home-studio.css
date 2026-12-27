@@ -568,7 +568,7 @@
 
 .tx-catalog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(355px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(355px, 100%), 1fr));
   gap: 18px;
 }
 
@@ -764,7 +764,7 @@
 /* ---------- SPEC MATRIX ---------- */
 .tx-spec-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 16px;
 }
 
@@ -875,4 +875,23 @@
   color: rgba(255, 255, 255, 0.07);
   margin: 48px 0 28px;
   user-select: none;
+}
+
+.tx-root a:focus-visible,
+.tx-root button:focus-visible,
+.tx-root summary:focus-visible,
+.tx-root input:focus-visible {
+  outline: 2px solid var(--brand, #2997ff);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tx-root *,
+  .tx-root *::before,
+  .tx-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -2,6 +2,7 @@
    Interactive behavior is wired in NotchSite.tsx via element ids/data attrs. */
 
 import { downloadUrlFor } from "@/lib/downloads";
+import { NOTCHLY_CHECKOUT_HREF, NOTCHLY_PRICE, PORTPILOT_PRICE } from "./catalog";
 
 const APPLE_DL =
   "M12 3v12M8.5 6.5 12 3l3.5 3.5M7.5 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1.5";
@@ -190,7 +191,7 @@ export function AboutBento() {
           <div className="acard ared reveal">
             <div className="abig">$0</div>
             <h4>A month. Forever.</h4>
-            <p>No subscription. One-time Pro unlock ($9.99) when you want every module &mdash; no bundle packs, no recurring fees.</p>
+            <p>No subscription. One-time Pro unlock ({NOTCHLY_PRICE}) when you want every module &mdash; no bundle packs, no recurring fees.</p>
           </div>
           <div className="acard anum reveal">
             <div className="abig">60</div>
@@ -478,14 +479,14 @@ export function FaqSection() {
           <details>
             <summary>Is Notchly sold as a standalone tool or in a bundle?</summary>
             <div className="a">
-              Strictly standalone. Notchly is sold individually for a one-time payment of $9.99
+              Strictly standalone. Notchly is sold individually for a one-time payment of {NOTCHLY_PRICE}
               with zero bundle packs and zero subscriptions.
             </div>
           </details>
           <details>
             <summary>Is Notchly a subscription?</summary>
             <div className="a">
-              No. Notchly Pro is a one-time purchase of $9.99 with future updates included. Buy
+              No. Notchly Pro is a one-time purchase of {NOTCHLY_PRICE} with future updates included. Buy
               once, and it&rsquo;s yours for good &mdash; no recurring fees, no account
               required to use the app.
             </div>
@@ -544,7 +545,7 @@ export function Pricing() {
           <div className="price-head">
             <span className="price-plan">Lifetime</span>
             <div className="price-line">
-              <span className="price-now">$9.99</span>
+              <span className="price-now">{NOTCHLY_PRICE}</span>
               <span className="price-per">one-time</span>
             </div>
             <p className="price-desc">
@@ -552,7 +553,7 @@ export function Pricing() {
               every update, one standalone payment.
             </p>
             <a className="price-cta" href="/checkout?product=notchly">
-              Get Notchly Pro &mdash; $9.99
+              Get Notchly Pro &mdash; {NOTCHLY_PRICE}
             </a>
           </div>
           <ul className="price-feats">
@@ -583,7 +584,7 @@ export function FinalCta() {
         </h2>
         <div className="cta-row" style={{ marginTop: 30 }}>
           <a className="btn" href="/checkout?product=notchly">
-            Get Notchly Pro &mdash; $9.99
+            Get Notchly Pro &mdash; {NOTCHLY_PRICE}
           </a>
           <a className="btn ghost" href={downloadUrlFor("notchly")} download>
             Download for macOS
@@ -628,15 +629,15 @@ export function SiteFooter() {
                 <li><a href="#features">Features</a></li>
                 <li><a href="#tray">The Tray</a></li>
                 <li><a href="#skins">App skins</a></li>
-                <li><a href="#pricing">Pricing ($9.99)</a></li>
+                <li><a href="#pricing">Pricing ({NOTCHLY_PRICE})</a></li>
                 <li><a href={downloadUrlFor("notchly")} download>Download</a></li>
               </ul>
             </div>
             <div>
               <h4>Sibling Tools</h4>
               <ul>
-                <li><a href="/portpilot">PortPilot ($9.99)</a></li>
-                <li><a href="/spaceex">SpaceEX ($14.99)</a></li>
+                <li><a href="/portpilot">PortPilot ({PORTPILOT_PRICE})</a></li>
+                <li><a href="/spaceex">SpaceEX</a></li>
                 <li><a href="/jsonlens">JSONLens ($4.99)</a></li>
                 <li><a href="/hashcheck">HashCheck ($3.99)</a></li>
               </ul>
@@ -644,7 +645,7 @@ export function SiteFooter() {
             <div>
               <h4>Compare</h4>
               <ul>
-                <li><a href="/alternatives/notchnook-alternative">vs NotchNook</a></li>
+                <li><a href="/support?app=notchly">Support</a></li>
                 <li><a href="/checkout?product=notchly">Buy License</a></li>
                 <li><a href="/products">All 13 Tools</a></li>
               </ul>
@@ -654,8 +655,8 @@ export function SiteFooter() {
         <div className="foot-bottom">
           <span>&copy; {new Date().getFullYear()} Notchly &middot; Trexoo</span>
           <span className="foot-end">
-            <a href="/products">Standalone Policy</a>
-            <a href="/checkout?product=notchly">Buy $9.99</a>
+            <a href="/refund">Refunds</a>
+            <a href={NOTCHLY_CHECKOUT_HREF}>Buy {NOTCHLY_PRICE}</a>
             <a className="foot-x" href="https://x.com/probiex007" target="_blank" rel="noopener noreferrer" aria-label="Follow Notchly on X">
               <svg viewBox="0 0 24 24" width={15} height={15} fill="currentColor" aria-hidden="true">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -744,12 +745,12 @@ export function MobileMenu() {
       <div className="mobile-menu" id="mobileMenu">
         <a href="#features">Features</a>
         <a href="#tray">The Tray</a>
-        <a href="#pricing">Pricing ($9.99)</a>
+        <a href="#pricing">Pricing ({NOTCHLY_PRICE})</a>
         <a className="mm-download" href="/checkout?product=notchly">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ width: 16, height: 16 }}>
             <path d={APPLE_DL} />
           </svg>
-          Buy Notchly Pro ($9.99)
+          Buy Notchly Pro ({NOTCHLY_PRICE})
         </a>
       </div>
     </>

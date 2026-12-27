@@ -1,82 +1,93 @@
 #!/bin/bash
-# ─────────────────────────────────────────────────────────────────────────────
-# install.sh — 1-Line Curl Installer for Trexoo macOS Apps
+# Install Trexoo Mac apps into /Applications.
 #
-# Usage:
-#   curl -fsSL https://raw.githubusercontent.com/AkshatNaruka/trexoo-tools/v2.0.0/install.sh | bash -s <tool-name>
+#   curl -fsSL https://mac.everytools.top/install.sh | bash -s jsonlens
+#   curl -fsSL https://mac.everytools.top/install.sh | bash -s devset
 #
-# Automatically removes Gatekeeper quarantine xattrs so the app opens cleanly.
-# ─────────────────────────────────────────────────────────────────────────────
+# It downloads each app, checks it against the published checksum and copies it to
+# /Applications. It never asks for your password.
+#
+# The apps are not registered with Apple, so macOS cannot vouch for them. A file that a browser
+# downloads gets a "quarantine" mark and macOS then warns about it. This script leaves that mark off.
 
 set -euo pipefail
 
-TOOL_RAW="${1:-}"
-TOOL=$(echo "$TOOL_RAW" | tr '[:upper:]' '[:lower:]')
-
-BASE_URL="${TREXOO_DOWNLOAD_BASE:-https://github.com/AkshatNaruka/trexoo-tools/releases/download/v2.0.0}"
-FALLBACK_BASE="https://mac.everytools.top/downloads"
+# Notchly did not change in v2.1.0, so its file is on the earlier release.
+RELEASES="https://github.com/AkshatNaruka/trexoo-tools/releases/download"
+INSTALL_DIR="${TREXOO_INSTALL_DIR:-/Applications}"
 
 GREEN='\033[0;32m'
 BLUE='\033[0;34m'
-YELLOW='\033[1;33m'
 RED='\033[0;31m'
 NC='\033[0m'
 
 info() { echo -e "${BLUE}[info]${NC} $1"; }
 ok()   { echo -e "${GREEN}[ok]${NC} $1"; }
-warn() { echo -e "${YELLOW}[warn]${NC} $1"; }
 fail() { echo -e "${RED}[error]${NC} $1"; exit 1; }
 
-case "$TOOL" in
-  notchly|macnotch) APP_NAME="Notchly.app";     ASSET="Notchly.zip" ;;
-  portpilot)        APP_NAME="PortPilot.app";   ASSET="PortPilot.zip" ;;
-  spaceex)          APP_NAME="SpaceEX.app";     ASSET="SpaceEX.zip" ;;
-  jsonlens)         APP_NAME="JSONLens.app";    ASSET="JSONLens.zip" ;;
-  hashcheck)        APP_NAME="HashCheck.app";   ASSET="HashCheck.zip" ;;
-  timestamp)        APP_NAME="Timestamp.app";   ASSET="Timestamp.zip" ;;
-  subnetmate)       APP_NAME="SubnetMate.app";  ASSET="SubnetMate.zip" ;;
-  textdiff)         APP_NAME="TextDiff.app";    ASSET="TextDiff.zip" ;;
-  datecalc)         APP_NAME="DateCalc.app";    ASSET="DateCalc.zip" ;;
-  margincalc)       APP_NAME="MarginCalc.app";  ASSET="MarginCalc.zip" ;;
-  qrforge)          APP_NAME="QRForge.app";     ASSET="QRForge.zip" ;;
-  imageshrink)      APP_NAME="ImageShrink.app"; ASSET="ImageShrink.zip" ;;
-  images2pdf)       APP_NAME="Images2PDF.app";  ASSET="Images2PDF.zip" ;;
-  *)
-    fail "Unknown tool: '$TOOL_RAW'. Available: notchly, portpilot, spaceex, jsonlens, hashcheck, timestamp, subnetmate, textdiff, datecalc, margincalc, qrforge, imageshrink, images2pdf"
-    ;;
-esac
+install_one() {
+  local raw="$1" tool name base tmp archive expected actual app dest
+  tool=$(echo "$raw" | tr '[:upper:]' '[:lower:]')
+  case "$tool" in
+    notchly|macnotch) name="Notchly" ;;
+    portpilot)        name="PortPilot" ;;
+    spaceex)          name="SpaceEX" ;;
+    jsonlens)         name="JSONLens" ;;
+    hashcheck)        name="HashCheck" ;;
+    timestamp)        name="Timestamp" ;;
+    subnetmate)       name="SubnetMate" ;;
+    textdiff)         name="TextDiff" ;;
+    datecalc)         name="DateCalc" ;;
+    margincalc)       name="MarginCalc" ;;
+    qrforge)          name="QRForge" ;;
+    imageshrink)      name="ImageShrink" ;;
+    images2pdf)       name="Images2PDF" ;;
+    glowcue)          name="GlowCue" ;;
+    *) fail "Unknown tool: '$raw'. Available: imageshrink, spaceex, notchly, portpilot, jsonlens, hashcheck, timestamp, subnetmate, textdiff, datecalc, margincalc, qrforge, images2pdf, and devset for the six developer tools" ;;
+  esac
+  base="$RELEASES/v2.1.0"
+  [[ "$name" == "Notchly" ]] && base="$RELEASES/v2.0.0"
+  base="${TREXOO_DOWNLOAD_BASE:-$base}"
 
+  tmp=$(mktemp -d "$TMP_DIR/XXXXXX")
+  archive="$tmp/$name.zip"
+  info "Downloading $name..."
+  curl -fsSL -o "$archive" "$base/$name.zip" || fail "Could not download $name.zip. Try again, or get it from https://mac.everytools.top/downloads"
+
+  expected=$(curl -fsSL "$base/SHA256SUMS.txt" | awk -v f="$name.zip" '$2 == f { print $1 }') || expected=""
+  [[ -n "$expected" ]] || fail "Could not get the checksum for $name.zip, so it was not installed."
+  actual=$(shasum -a 256 "$archive" | cut -d' ' -f1)
+  [[ "$actual" == "$expected" ]] || fail "The download does not match its published checksum, so $name was not installed."
+
+  unzip -q -o "$archive" -d "$tmp"
+  app="$tmp/$name.app"
+  [[ -d "$app" ]] || fail "$name.zip does not contain $name.app, so nothing was installed."
+
+  if pgrep -x "$name" &>/dev/null; then
+    info "Closing $name..."
+    killall "$name" 2>/dev/null || true
+    sleep 1
+  fi
+
+  dest="$INSTALL_DIR/$name.app"
+  rm -rf "$dest"
+  ditto "$app" "$dest"
+  xattr -cr "$dest" 2>/dev/null || true
+  # Only repair a broken signature. Signing again would throw away a notarised one.
+  codesign --verify "$dest" 2>/dev/null || codesign --force --deep --sign - "$dest" 2>/dev/null || true
+  ok "$name is in $INSTALL_DIR."
+  LAST="$dest"
+}
+
+[[ $# -gt 0 ]] || fail "Say which app, for example: bash -s jsonlens"
 TMP_DIR=$(mktemp -d /tmp/trexoo_install_XXXXXX)
 trap 'rm -rf "$TMP_DIR"' EXIT
 
-ARCHIVE_FILE="$TMP_DIR/$ASSET"
-info "Downloading $APP_NAME..."
-if ! curl -fsSL -o "$ARCHIVE_FILE" "$BASE_URL/$ASSET"; then
-  warn "Primary download failed; trying GitHub Releases mirror..."
-  curl -fsSL -o "$ARCHIVE_FILE" "$FALLBACK_BASE/$ASSET" || fail "Could not download $ASSET."
-fi
+TOOLS=()
+for t in "$@"; do
+  if [[ "$(echo "$t" | tr '[:upper:]' '[:lower:]')" == "devset" ]]; then TOOLS+=(portpilot jsonlens textdiff timestamp hashcheck subnetmate); else TOOLS+=("$t"); fi
+done
+for t in "${TOOLS[@]}"; do install_one "$t"; done
 
-unzip -q -o "$ARCHIVE_FILE" -d "$TMP_DIR"
-EXTRACTED_APP="$TMP_DIR/$APP_NAME"
-[[ -d "$EXTRACTED_APP" ]] || fail "Expected $APP_NAME inside $ASSET."
-
-TARGET_NAME="${APP_NAME%.app}"
-if pgrep -x "$TARGET_NAME" &>/dev/null; then
-  info "Closing running instance of $TARGET_NAME..."
-  killall "$TARGET_NAME" 2>/dev/null || true
-  sleep 1
-fi
-
-DEST_APP="/Applications/$APP_NAME"
-info "Installing $APP_NAME into /Applications..."
-rm -rf "$DEST_APP"
-cp -R "$EXTRACTED_APP" "/Applications/"
-
-info "Removing Gatekeeper quarantine flags..."
-xattr -cr "$DEST_APP" 2>/dev/null || true
-xattr -dr com.apple.quarantine "$DEST_APP" 2>/dev/null || true
-codesign --force --deep --sign - "$DEST_APP" 2>/dev/null || true
-
-ok "$APP_NAME installed to /Applications."
-info "Launching $TARGET_NAME..."
-open "$DEST_APP"
+# Several windows at once would only be in the way.
+if [[ ${#TOOLS[@]} -eq 1 ]]; then open "$LAST"; else ok "All done. Open them from your Applications folder."; fi

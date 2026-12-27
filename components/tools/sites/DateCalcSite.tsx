@@ -2,7 +2,10 @@
 
 import React, { useState } from "react";
 import { CraftPageShell, CraftPageConfig } from "./CraftPageShell";
+import { craftProductPrice, craftSiblingLinks } from "@/lib/craft-catalog";
 import { downloadUrlFor } from "@/lib/downloads";
+
+const DATECALC_PRICE = craftProductPrice("datecalc");
 
 interface HorizonPreset {
   id: string;
@@ -238,7 +241,7 @@ const CONFIG: CraftPageConfig = {
   slug: "datecalc",
   name: "DateCalc",
   glyph: "📅",
-  price: "$2.99",
+  price: DATECALC_PRICE,
   downloadUrl: downloadUrlFor("datecalc"),
   defaultTheme: "light",
   themeVars: {
@@ -258,7 +261,7 @@ const CONFIG: CraftPageConfig = {
   heroTitleSerif: "not finger knuckles.",
   heroSub:
     "Know exactly how many working days remain before launch, or what date falls 45 business days from today — with weekends and public holidays automatically excluded.",
-  heroNote: "macOS 14+ · Native Calendar Engine · One-time $2.99 purchase, no subscription",
+  heroNote: `macOS 14+ · Native Calendar Engine · One-time ${DATECALC_PRICE} purchase, no subscription`,
   menubarLeft: ["Span", "Offset", "Working Days", "ISO Weeks"],
   menubarStatus: "67 Working Days to Q3",
   windowTitle: "DateCalc — Calendar & Sprint Horizon",
@@ -268,7 +271,7 @@ const CONFIG: CraftPageConfig = {
   statementSerif: "Plan for the days you actually have.",
   statementDim: "Before committing to a deadline.",
   ticker: [
-    "One-time purchase ($2.99)",
+    `One-time purchase (${DATECALC_PRICE})`,
     "Business day span calculator",
     "+/- N working days offset",
     "Weekend & holiday exclusion",
@@ -414,7 +417,7 @@ const CONFIG: CraftPageConfig = {
     { v: "53", u: "ISO weeks", l: "Full ISO-8601 week number, quarter, and day-of-year (1–366) telemetry." },
     { v: "0", u: "telemetry", l: "Runs completely offline on your Mac with zero tracking." },
     { v: "14+", u: "macOS", l: "Native Swift & SwiftUI binary for Apple Silicon and Intel Macs." },
-    { v: "$2.99", u: "once", l: "Standalone lifetime purchase. No subscriptions, no bundles." },
+    { v: DATECALC_PRICE, u: "once", l: "Standalone lifetime purchase. No subscriptions, no bundles." },
   ],
   accordion: [
     {
@@ -481,7 +484,7 @@ const CONFIG: CraftPageConfig = {
   faqs: [
     {
       q: "Is DateCalc a one-time standalone purchase?",
-      a: "Yes. DateCalc is $2.99 once for a lifetime standalone license — no subscriptions and no bundle packs.",
+      a: `Yes. DateCalc is ${DATECALC_PRICE} once for a lifetime standalone license — no subscriptions and no bundle packs.`,
     },
     {
       q: "Can I customize which days are considered the weekend?",
@@ -497,7 +500,7 @@ const CONFIG: CraftPageConfig = {
     },
   ],
   priceDesc:
-    "A permanent, distraction-free business day and deadline calculator for macOS. Just $2.99 once.",
+    `A permanent, distraction-free business day and deadline calculator for macOS. Just ${DATECALC_PRICE} once.`,
   priceFeats: [
     "Exact calendar-day & business-day span calculation",
     "Forward & backward +/- N business day date finder",
@@ -505,20 +508,15 @@ const CONFIG: CraftPageConfig = {
     "ISO-8601 week number, day-of-year & fiscal quarter view",
     "Years, months, weeks, days & working-hours decomposition",
     "100% offline native Swift app for macOS",
-    "One-time $2.99 standalone purchase — no subscription",
+    `One-time ${DATECALC_PRICE} standalone purchase — no subscription`,
   ],
   finalTitleMain: "Plan with real working days.",
-  finalTitleSerif: "Get DateCalc for $2.99.",
+  finalTitleSerif: `Get DateCalc for ${DATECALC_PRICE}.`,
   footerEyebrow: "Calendar & business day planner",
   footerStatementMain: "Every sprint, contract window, and launch date",
   footerStatementDim: "— minus weekends and holidays —",
   footerStatementTail: "calculated cleanly on your Mac.",
-  siblingLinks: [
-    { name: "Timestamp", slug: "timestamp", price: "$2.99" },
-    { name: "MarginCalc", slug: "margincalc", price: "$3.99" },
-    { name: "Notchly", slug: "notchly", price: "$9.99" },
-    { name: "TextDiff", slug: "textdiff", price: "$4.99" },
-  ],
+  siblingLinks: craftSiblingLinks(["timestamp", "margincalc", "notchly", "textdiff"]),
 };
 
 export default function DateCalcSite() {

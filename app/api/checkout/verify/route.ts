@@ -1,50 +1,36 @@
 import { NextRequest, NextResponse } from "next/server";
 import { DodoPaymentsService } from "@/lib/dodo";
-import { signOfflineLicenseKey } from "@/lib/license";
-import { getProductBySlug } from "@/lib/products";
+import { createOrderKeys } from "@/lib/license";
+import { productInPayment } from "@/lib/products";
 
+/** The page after paying asks this for the key. Only what Dodo says was paid for counts, never the address bar. */
 export async function GET(req: NextRequest) {
-  const { searchParams } = new URL(req.url);
-  const paymentId = (searchParams.get("payment_id") || "").trim();
-  const requestedSlug = (searchParams.get("slug") || searchParams.get("product") || "").trim();
-
-  if (!paymentId || paymentId.startsWith("mock_") || paymentId === "pay_demo_success") {
-    return NextResponse.json({ verified: false, demo: true }, { status: 200 });
-  }
+  const paymentId = (req.nextUrl.searchParams.get("payment_id") ?? "").trim();
+  if (!/^[\w-]{6,80}$/.test(paymentId)) return NextResponse.json({ status: "unknown" }, { status: 400 });
 
   try {
     const payment = await DodoPaymentsService.getPayment(paymentId);
-    if (!payment) {
-      return NextResponse.json({ verified: false, error: "Payment not found" }, { status: 404 });
+    if (!payment) return NextResponse.json({ status: "unknown" }, { status: 404 });
+    if (payment.status !== "succeeded") return NextResponse.json({ status: payment.status === "failed" || payment.status === "cancelled" ? "failed" : "waiting" });
+
+    const product = productInPayment(payment);
+    if (!product) return NextResponse.json({ status: "unknown" }, { status: 404 });
+    const email = maskEmail(payment.customer?.email);
+    if (product.keyFromDodo) return NextResponse.json({ status: "paid", slug: product.slug, email });
+    const licenseKey = createOrderKeys(product, payment.payment_id || paymentId);
+    if (!licenseKey) {
+      console.error(`[checkout] Paid order ${paymentId} (${product.slug}) has no key, because license signing does not work.`);
+      return NextResponse.json({ status: "paid", slug: product.slug, email });
     }
-
-    if (payment.status !== "succeeded") {
-      return NextResponse.json(
-        { verified: false, status: payment.status, error: "Payment has not succeeded yet" },
-        { status: 200 }
-      );
-    }
-
-    const purchasedProductId = payment.product_cart?.[0]?.product_id;
-    const matchedProduct =
-      (purchasedProductId ? getProductBySlug(purchasedProductId) : undefined) ||
-      (payment.metadata?.slug ? getProductBySlug(payment.metadata.slug) : undefined) ||
-      (requestedSlug ? getProductBySlug(requestedSlug) : undefined);
-
-    const slug = matchedProduct?.slug || requestedSlug || "spaceex";
-    const signed = signOfflineLicenseKey(slug, payment.payment_id || paymentId, "personal-1mac");
-
-    return NextResponse.json({
-      verified: true,
-      slug,
-      email: payment.customer?.email || null,
-      licenseKey: signed.key,
-      mode: signed.mode
-    });
-  } catch (err) {
-    return NextResponse.json(
-      { verified: false, error: err instanceof Error ? err.message : "Verification failed" },
-      { status: 500 }
-    );
+    return NextResponse.json({ status: "paid", slug: product.slug, licenseKey, email });
+  } catch (error) {
+    console.error("[checkout] Could not check payment:", error);
+    return NextResponse.json({ status: "waiting" }, { status: 502 });
   }
+}
+
+/** "asha@example.com" becomes "a•••@example.com": enough to recognise, not enough to copy. */
+function maskEmail(email?: string): string | undefined {
+  const [name, domain] = (email ?? "").split("@");
+  return name && domain ? `${name[0]}•••@${domain}` : undefined;
 }

@@ -2,7 +2,10 @@
 
 import React, { useState } from "react";
 import { CraftPageShell, CraftPageConfig } from "./CraftPageShell";
+import { craftProductPrice, craftSiblingLinks } from "@/lib/craft-catalog";
 import { downloadUrlFor } from "@/lib/downloads";
+
+const QRFORGE_PRICE = craftProductPrice("qrforge");
 
 const MATRIX_9 = [
   [1, 1, 1, 0, 1, 0, 1, 1, 1],
@@ -193,7 +196,7 @@ const CONFIG: CraftPageConfig = {
   slug: "qrforge",
   name: "QRForge",
   glyph: "▣",
-  price: "$4.99",
+  price: QRFORGE_PRICE,
   downloadUrl: downloadUrlFor("qrforge"),
   defaultTheme: "light",
   themeVars: {
@@ -213,7 +216,7 @@ const CONFIG: CraftPageConfig = {
   heroTitleSerif: "phone home, or blur.",
   heroSub:
     "Online QR generators sneak redirect trackers into your links and lock vector SVG downloads behind $29/month plans. QRForge crafts pure, tracker-free SVG, PDF, and 4K PNG codes offline on your Mac.",
-  heroNote: "macOS 14+ · Native Vector Engine · One-time $4.99 purchase, no subscription",
+  heroNote: `macOS 14+ · Native Vector Engine · One-time ${QRFORGE_PRICE} purchase, no subscription`,
   menubarLeft: ["Payload", "Geometry", "Logo Embed", "Export Vector"],
   menubarStatus: "Level H (30% Recovery)",
   windowTitle: "QRForge — Vector QR & Print Studio",
@@ -223,7 +226,7 @@ const CONFIG: CraftPageConfig = {
   statementSerif: "Encode the raw destination directly.",
   statementDim: "Forever yours.",
   ticker: [
-    "One-time purchase ($4.99)",
+    `One-time purchase (${QRFORGE_PRICE})`,
     "Pure Bezier .SVG & .PDF vector export",
     "Zero redirect wrappers",
     "Wi-Fi · vCard · URL · App Store",
@@ -369,7 +372,7 @@ const CONFIG: CraftPageConfig = {
     { v: "7", u: "schemas", l: "URL, Wi-Fi, vCard 4.0, Email, SMS, Geo Coordinates, and Raw Text." },
     { v: "0", u: "trackers", l: "100% direct encoding — your printed QR codes will never expire." },
     { v: "14+", u: "macOS", l: "Native Swift app built for Apple Silicon and Intel Macs." },
-    { v: "$4.99", u: "once", l: "One-time standalone purchase. Replaces $29/mo QR subscriptions." },
+    { v: QRFORGE_PRICE, u: "once", l: "One-time standalone purchase. Replaces $29/mo QR subscriptions." },
   ],
   accordion: [
     {
@@ -440,7 +443,7 @@ const CONFIG: CraftPageConfig = {
     },
     {
       q: "Is QRForge a one-time standalone purchase?",
-      a: "Yes. QRForge is $4.99 once for a lifetime standalone license — no subscriptions and no bundle packs.",
+      a: `Yes. QRForge is ${QRFORGE_PRICE} once for a lifetime standalone license — no subscriptions and no bundle packs.`,
     },
     {
       q: "Can I paste the output directly into Figma or Adobe Illustrator?",
@@ -452,7 +455,7 @@ const CONFIG: CraftPageConfig = {
     },
   ],
   priceDesc:
-    "A permanent, tracker-free vector QR studio for macOS. Pay $4.99 once and never pay a QR subscription again.",
+    `A permanent, tracker-free vector QR studio for macOS. Pay ${QRFORGE_PRICE} once and never pay a QR subscription again.`,
   priceFeats: [
     "True vector .SVG & .PDF export + 4096px transparent .PNG",
     "Direct, non-expiring encoding with zero redirect trackers",
@@ -460,20 +463,15 @@ const CONFIG: CraftPageConfig = {
     "Custom squircle, dot & finder-eye geometry",
     "Center brand logo overlay with Level H (30%) recovery",
     "Batch CSV-to-SVG folder generator",
-    "One-time $4.99 standalone purchase — no subscription",
+    `One-time ${QRFORGE_PRICE} standalone purchase — no subscription`,
   ],
   finalTitleMain: "Craft permanent QR codes.",
-  finalTitleSerif: "Own QRForge for $4.99.",
+  finalTitleSerif: `Own QRForge for ${QRFORGE_PRICE}.`,
   footerEyebrow: "Vector QR & badge studio",
   footerStatementMain: "Every URL, Wi-Fi network, and contact card",
   footerStatementDim: "— in pure vector SVG & PDF —",
   footerStatementTail: "crafted offline on your Mac.",
-  siblingLinks: [
-    { name: "ImageShrink", slug: "imageshrink", price: "$9.99" },
-    { name: "Images2PDF", slug: "images2pdf", price: "$4.99" },
-    { name: "MarginCalc", slug: "margincalc", price: "$3.99" },
-    { name: "Notchly", slug: "notchly", price: "$9.99" },
-  ],
+  siblingLinks: craftSiblingLinks(['imageshrink', 'images2pdf', 'margincalc', 'notchly']),
 };
 
 export default function QRForgeSite() {

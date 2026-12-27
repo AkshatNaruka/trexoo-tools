@@ -6,7 +6,10 @@
  * Every link here is a direct download URL that works from any host.
  */
 
-export const RELEASE_TAG = "v2.0.0";
+/** The release with the redesigned tools. Upload its files before deploying the site. */
+export const RELEASE_TAG = "v2.1.0";
+/** Notchly did not change, so it stays on the earlier release. */
+const PREVIOUS_RELEASE_TAG = "v2.0.0";
 export const RELEASE_REPO = "AkshatNaruka/trexoo-tools";
 export const RELEASE_PAGE = `https://github.com/${RELEASE_REPO}/releases/tag/${RELEASE_TAG}`;
 export const RELEASE_LATEST = `https://github.com/${RELEASE_REPO}/releases/latest`;
@@ -19,6 +22,9 @@ export interface ReleaseAsset {
   sha256: string;
 }
 
+/** Files that still live on the earlier release. */
+export const ON_PREVIOUS_RELEASE = new Set(["Notchly-1.1.0.dmg", "Notchly.zip"]);
+
 export interface ToolDownload {
   slug: string;
   name: string;
@@ -29,16 +35,21 @@ export interface ToolDownload {
 }
 
 export const DOWNLOADS: Record<string, ToolDownload> = {
+  // Not uploaded yet. Update the checksum if the app is packaged again before release.
+  glowcue: {
+    slug: "glowcue",
+    name: "GlowCue",
+    zip: {
+      file: "GlowCue.zip",
+      sha256: "f6d016f6af448636fd484d3016291bc2ea60a0cb85d1214f9b27d25946aedb6b",
+    },
+  },
   spaceex: {
     slug: "spaceex",
     name: "SpaceEX",
-    dmg: {
-      file: "SpaceEX.dmg",
-      sha256: "ebcfcd17215aca8374acdbd09b99de407f7679c975508422844df9389d749501",
-    },
     zip: {
       file: "SpaceEX.zip",
-      sha256: "4ae8c009939dbbe23a6e4b349ecab02c7a71798d8d7b7949d8f179d5d4cfee4d",
+      sha256: "baab3a3faadd97bed5f549e4f074e5d502c62b902b785e806b2a0b263e696636",
     },
   },
   notchly: {
@@ -58,7 +69,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "PortPilot",
     zip: {
       file: "PortPilot.zip",
-      sha256: "4649d278b25359d2d46aaa9dc73a154da35d2df3694e99d3bc13caf5b6ba7a9c",
+      sha256: "4e2c6816d4dfcf773e8a9a6fc399c51b010ca0e459ddfe5bcfaa7c1314fc283a",
     },
   },
   jsonlens: {
@@ -66,7 +77,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "JSONLens",
     zip: {
       file: "JSONLens.zip",
-      sha256: "b4c296081dffbe4ebdb7edeb05930eb9397afe86b2ba42b9ed4545440431292a",
+      sha256: "fc6e3450c447d429376923e55bf02bae374675d2dfe792cf60ab0c057094c2df",
     },
   },
   hashcheck: {
@@ -74,7 +85,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "HashCheck",
     zip: {
       file: "HashCheck.zip",
-      sha256: "65039b25b04143ee6cfc94a8ecb7389b1ac941ad69034713ccbecfcc651cbf30",
+      sha256: "729207c305df7d0d928f8aafae8d9c30a3623be89f30d593615b59342b683197",
     },
   },
   timestamp: {
@@ -82,7 +93,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "Timestamp",
     zip: {
       file: "Timestamp.zip",
-      sha256: "1e50691f7ffbfce930cb902001afa5248458dffff327e46a6f3bf654e53e109d",
+      sha256: "f9ff048ddea700ca0afd7e2cec94941ab9c0f7d2fd964e2d7f6cba7e10cf38fb",
     },
   },
   subnetmate: {
@@ -90,7 +101,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "SubnetMate",
     zip: {
       file: "SubnetMate.zip",
-      sha256: "9bb326014b1783aa191c731cb1361abf8e89424757eebfc076d0802ba132b3ba",
+      sha256: "0b224c0676fc7e10705352261c4104db605a718562c2121e79b858bba22b2084",
     },
   },
   textdiff: {
@@ -98,7 +109,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "TextDiff",
     zip: {
       file: "TextDiff.zip",
-      sha256: "7c2c83e01e38040e883573367a8da59cb6ddba87ff8490879f3685d0b69214b2",
+      sha256: "5201dd284699238878ef84a2f64dad27cb5dcb761658b12729c45b895150014d",
     },
   },
   datecalc: {
@@ -106,7 +117,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "DateCalc",
     zip: {
       file: "DateCalc.zip",
-      sha256: "3a9748898e81ab25337f260750e9441d1b469282005ab02c6d9d1018c4632e94",
+      sha256: "1b1d4573b61518e00192a956623e3b92174c32e5bf641fc13ebaecfc42997654",
     },
   },
   margincalc: {
@@ -114,7 +125,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "MarginCalc",
     zip: {
       file: "MarginCalc.zip",
-      sha256: "ad1d0719e6db8ffcd054e66238e79c4fc9ddb8687b53598f5d7ddc8f6c1fc7bc",
+      sha256: "33fdcc3def99f202db2c39c609c658f92d607fec03a1b8aca0b635393b62c4ea",
     },
   },
   qrforge: {
@@ -122,7 +133,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "QRForge",
     zip: {
       file: "QRForge.zip",
-      sha256: "8c6fd4031afb357bb43d504479826067380396c4f0385e0ca24a6657f0b64ea3",
+      sha256: "13d87e34722491dd00962089c98ca51684346298602e789b5b7cdb70f1ddcadb",
     },
   },
   imageshrink: {
@@ -130,7 +141,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "ImageShrink",
     zip: {
       file: "ImageShrink.zip",
-      sha256: "a3075eeb7ff5cc47a24ca62f3a986bf80e196b8ced664012504e329b2d77f066",
+      sha256: "9ab8436a848f0069f49b835ccb35aa25718370191949bf4693f8a1e0733322af",
     },
   },
   images2pdf: {
@@ -138,7 +149,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "Images2PDF",
     zip: {
       file: "Images2PDF.zip",
-      sha256: "6df41305cca7b4691e41a5bb54af0716b0a93d47fe8ed62f9dbb02d3bc467137",
+      sha256: "2d09a99648b03b6bfde943152ea649ff9f5cf6be8f496c171ac3405ad720b905",
     },
   },
 };
@@ -147,7 +158,8 @@ export const SHA256SUMS_URL = `${RELEASE_BASE}/SHA256SUMS.txt`;
 
 /** Direct download URL for a release asset. */
 export function assetUrl(file: string): string {
-  return `${RELEASE_BASE}/${file}`;
+  const base = ON_PREVIOUS_RELEASE.has(file) ? RELEASE_BASE.replace(RELEASE_TAG, PREVIOUS_RELEASE_TAG) : RELEASE_BASE;
+  return `${base}/${file}`;
 }
 
 /**
@@ -167,10 +179,17 @@ export function zipUrlFor(slug: string): string {
   return assetUrl(tool.zip.file);
 }
 
-/** The one-line installer command shown on the site. */
+export const INSTALL_SCRIPT_URL = "https://mac.everytools.top/install.sh";
+
+/**
+ * The one line that installs an app. curl does not add the quarantine mark a browser adds,
+ * so macOS opens the app without a warning. The script checks the checksum first.
+ */
 export function curlCommandFor(slug: string): string {
-  return `curl -fsSL https://raw.githubusercontent.com/${RELEASE_REPO}/${RELEASE_TAG}/install.sh | bash -s ${slug}`;
+  return `curl -fsSL ${INSTALL_SCRIPT_URL} | bash -s ${slug}`;
 }
 
-export const INSTALL_SCRIPT_URL = `https://raw.githubusercontent.com/${RELEASE_REPO}/${RELEASE_TAG}/install.sh`;
-export const SITE_INSTALL_SCRIPT_URL = "https://mac.everytools.top/install.sh";
+/** For people who downloaded the file themselves: takes the quarantine mark off one app. */
+export function unblockCommandFor(slug: string): string {
+  return `xattr -dr com.apple.quarantine /Applications/${DOWNLOADS[slug]?.name ?? "App"}.app`;
+}

@@ -2,7 +2,10 @@
 
 import React, { useState } from "react";
 import { CraftPageShell, CraftPageConfig } from "./CraftPageShell";
+import { craftProductPrice, craftSiblingLinks } from "@/lib/craft-catalog";
 import { downloadUrlFor } from "@/lib/downloads";
+
+const PORTPILOT_PRICE = craftProductPrice("portpilot");
 
 interface PortRow {
   port: number;
@@ -219,7 +222,7 @@ const CONFIG: CraftPageConfig = {
   slug: "portpilot",
   name: "PortPilot",
   glyph: "⌘",
-  price: "$9.99",
+  price: PORTPILOT_PRICE,
   downloadUrl: downloadUrlFor("portpilot"),
   defaultTheme: "light",
   themeVars: {
@@ -239,7 +242,7 @@ const CONFIG: CraftPageConfig = {
   heroTitleSerif: "under your thumb.",
   heroSub:
     "Stop typing lsof and kill -9 into a terminal. PortPilot lives quietly in your macOS menu bar and frees stuck localhost ports in one click.",
-  heroNote: "macOS 14+ · Native Swift · One-time $9.99 purchase, no subscription",
+  heroNote: `macOS 14+ · Native Swift · One-time ${PORTPILOT_PRICE} purchase, no subscription`,
   menubarLeft: ["Ports", "Processes", "Docker", "Favorites"],
   menubarStatus: "5 Listening · 0 Conflicts",
   windowTitle: "PortPilot — Menu Bar Radar",
@@ -249,7 +252,7 @@ const CONFIG: CraftPageConfig = {
   statementSerif: "One glance up, one click, and port 3000 is yours again.",
   statementDim: "No terminal tabs required.",
   ticker: [
-    "One-time purchase ($9.99)",
+    `One-time purchase (${PORTPILOT_PRICE})`,
     "Native Swift",
     "Menu bar resident",
     "1-click SIGTERM / SIGKILL",
@@ -462,7 +465,7 @@ const CONFIG: CraftPageConfig = {
   faqs: [
     {
       q: "Is PortPilot sold separately or in a bundle?",
-      a: "Strictly as a standalone utility. PortPilot is a one-time $9.99 purchase — no bundle packs, no subscriptions, and no recurring fees.",
+      a: `Strictly as a standalone utility. PortPilot is a one-time ${PORTPILOT_PRICE} purchase — no bundle packs, no subscriptions, and no recurring fees.`,
     },
     {
       q: "Does PortPilot require root or sudo privileges?",
@@ -494,12 +497,7 @@ const CONFIG: CraftPageConfig = {
   footerStatementMain: "Every listening port on your Mac",
   footerStatementDim: "— Node, Postgres, Docker, Redis —",
   footerStatementTail: "visible and killable from your menu bar.",
-  siblingLinks: [
-    { name: "Notchly", slug: "notchly", price: "$9.99" },
-    { name: "SpaceEX", slug: "spaceex", price: "$14.99" },
-    { name: "JSONLens", slug: "jsonlens", price: "$4.99" },
-    { name: "SubnetMate", slug: "subnetmate", price: "$4.99" },
-  ],
+  siblingLinks: craftSiblingLinks(['notchly', 'spaceex', 'jsonlens', 'subnetmate']),
 };
 
 export default function PortPilotSite() {

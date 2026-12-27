@@ -1,4 +1,5 @@
 import { downloadUrlFor } from "@/lib/downloads";
+import { formatUSD, getProductBySlug } from "@/lib/products";
 
 export interface StudioTool {
   slug: string;
@@ -25,7 +26,7 @@ export interface StudioTool {
   };
 }
 
-export const STUDIO_TOOLS: StudioTool[] = [
+const STUDIO_TOOLS_RAW: StudioTool[] = [
   {
     slug: "notchly",
     name: "Notchly",
@@ -325,7 +326,40 @@ export const STUDIO_TOOLS: StudioTool[] = [
       visualMetric: "68% Margin",
     },
   },
+  {
+    slug: "glowcue",
+    name: "GlowCue",
+    price: "$9.99",
+    priceNum: 9.99,
+    category: "macOS System",
+    categorySlug: "macos-utilities",
+    glyph: "◡",
+    accent: "#22d3ee",
+    glow: "rgba(34, 211, 238, 0.26)",
+    shortHook: "Your Mac's lights show when agents need you.",
+    headline: "Know at a glance. Without a window.",
+    specs: ["4 Real Lights", "12 Effects"],
+    downloadUrl: downloadUrlFor("glowcue"),
+    previewMeta: {
+      processName: "GlowCue.app",
+      memory: "16 MB",
+      framework: "Swift + AppKit",
+      shortcut: "Menu Bar",
+      visualBadge: "Claude Code · Needs you",
+      visualMetric: "Amber",
+    },
+  },
 ];
+
+export const STUDIO_TOOLS: StudioTool[] = STUDIO_TOOLS_RAW.flatMap((tool) => {
+  const product = getProductBySlug(tool.slug);
+  if (!product) return []; // a draft that is not on sale yet
+  return [{
+    ...tool,
+    price: formatUSD(product.priceUSD),
+    priceNum: product.priceUSD,
+  }];
+});
 
 export const STUDIO_CATEGORIES = [
   "All 13",

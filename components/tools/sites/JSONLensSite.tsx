@@ -2,7 +2,10 @@
 
 import React, { useState } from "react";
 import { CraftPageShell, CraftPageConfig } from "./CraftPageShell";
+import { craftProductPrice, craftSiblingLinks } from "@/lib/craft-catalog";
 import { downloadUrlFor } from "@/lib/downloads";
+
+const JSONLENS_PRICE = craftProductPrice("jsonlens");
 
 interface PayloadPreset {
   id: string;
@@ -236,7 +239,7 @@ const CONFIG: CraftPageConfig = {
   slug: "jsonlens",
   name: "JSONLens",
   glyph: "{ }",
-  price: "$4.99",
+  price: JSONLENS_PRICE,
   downloadUrl: downloadUrlFor("jsonlens"),
   defaultTheme: "light",
   themeVars: {
@@ -256,7 +259,7 @@ const CONFIG: CraftPageConfig = {
   heroTitleSerif: "like a book.",
   heroSub:
     "Stop pasting confidential API responses into sketchy web formatters. JSONLens opens massive JSON files at 60fps, queries paths live, and generates Swift Codable structs in one click.",
-  heroNote: "macOS 14+ · SIMD Swift Parser · One-time $4.99 purchase, no subscription",
+  heroNote: `macOS 14+ · SIMD Swift Parser · One-time ${JSONLENS_PRICE} purchase, no subscription`,
   menubarLeft: ["File", "Tree", "JSONPath", "Synthesize"],
   menubarStatus: "SIMD Parser · 60fps",
   windowTitle: "JSONLens — Inspector & Struct Synthesis",
@@ -266,7 +269,7 @@ const CONFIG: CraftPageConfig = {
   statementSerif: "Inspect them locally at native speed.",
   statementDim: "Even when they’re 50 MB.",
   ticker: [
-    "One-time purchase ($4.99)",
+    `One-time purchase (${JSONLENS_PRICE})`,
     "50 MB+ payload support",
     "Instant JSONPath query",
     "Swift Codable synthesis",
@@ -412,7 +415,7 @@ const CONFIG: CraftPageConfig = {
     { v: "0", u: "packets", l: "Sandboxed offline binary — safe for JWTs, PII, and financial webhooks." },
     { v: "100", u: "MB+", l: "Streams and indexes massive .json and .jsonl files without tab crashes." },
     { v: "14+", u: "macOS", l: "Universal Apple Silicon & Intel build for macOS Sonoma and newer." },
-    { v: "$4.99", u: "once", l: "Standalone lifetime license. Less than a single cup of coffee." },
+    { v: JSONLENS_PRICE, u: "once", l: "Standalone lifetime license. Less than a single cup of coffee." },
   ],
   accordion: [
     {
@@ -479,7 +482,7 @@ const CONFIG: CraftPageConfig = {
   faqs: [
     {
       q: "Is JSONLens sold as a one-time standalone tool?",
-      a: "Yes. JSONLens is $4.99 once for a lifetime license. There are no subscriptions and no bundle packs.",
+      a: `Yes. JSONLens is ${JSONLENS_PRICE} once for a lifetime license. There are no subscriptions and no bundle packs.`,
     },
     {
       q: "Can JSONLens handle malformed or escaped JSON strings?",
@@ -495,7 +498,7 @@ const CONFIG: CraftPageConfig = {
     },
   ],
   priceDesc:
-    "A fast, private, native JSON inspector and model generator for macOS. Pay $4.99 once, own it forever.",
+    `A fast, private, native JSON inspector and model generator for macOS. Pay ${JSONLENS_PRICE} once, own it forever.`,
   priceFeats: [
     "60fps virtualized JSON & NDJSON tree inspector",
     "Live JSONPath query & key/value search bar",
@@ -503,7 +506,7 @@ const CONFIG: CraftPageConfig = {
     "One-click log unescaping & minification",
     "Exact syntax error line & character diagnostics",
     "100% offline sandbox — safe for sensitive data",
-    "One-time $4.99 standalone purchase",
+    `One-time ${JSONLENS_PRICE} standalone purchase`,
   ],
   finalTitleMain: "See inside every payload.",
   finalTitleSerif: "Without the browser lag.",
@@ -511,12 +514,7 @@ const CONFIG: CraftPageConfig = {
   footerStatementMain: "Every API response and log payload",
   footerStatementDim: "— formatted, queried, and typed —",
   footerStatementTail: "locally on your Mac.",
-  siblingLinks: [
-    { name: "Notchly", slug: "notchly", price: "$9.99" },
-    { name: "PortPilot", slug: "portpilot", price: "$9.99" },
-    { name: "TextDiff", slug: "textdiff", price: "$4.99" },
-    { name: "HashCheck", slug: "hashcheck", price: "$3.99" },
-  ],
+  siblingLinks: craftSiblingLinks(["textdiff", "hashcheck", "notchly", "portpilot"]),
 };
 
 export default function JSONLensSite() {

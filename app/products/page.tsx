@@ -1,51 +1,26 @@
 import { Metadata } from "next";
+import { Shell } from "@/components/store/Shell";
+import { CategoryFilter, ToolGallery } from "@/components/store/ToolList";
 import { PRODUCTS } from "@/lib/products";
-import { TrexooCatalogPage } from "@/components/home/TrexooCatalogPage";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Catalog — 13 Native macOS Utilities | Trexoo",
-  description:
-    "13 standalone Apple Silicon & Intel native utilities. Zero subscriptions, 100% offline. Pay $2.99–$14.99 once.",
-  alternates: {
-    canonical: "https://mac.everytools.top/products",
-  },
-  openGraph: {
-    title: "Catalog — 13 Native macOS Utilities | Trexoo",
-    description:
-      "13 standalone native Mac utilities. 100% offline, zero subscriptions.",
-    url: "https://mac.everytools.top/products",
-    siteName: "Trexoo",
-    type: "website",
-  },
+  title: "All Mac apps and prices | Trexoo",
+  description: "Every Trexoo Mac app with its price. Each is paid for once and free to try.",
+  alternates: { canonical: `${SITE_URL}/products` }
 };
 
 export default function ProductsPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "Native macOS Utilities",
-    description:
-      "13 standalone native macOS utilities. 100% offline, zero subscriptions.",
-    url: "https://mac.everytools.top/products",
-    mainEntity: {
-      "@type": "ItemList",
-      itemListElement: PRODUCTS.map((p, idx) => ({
-        "@type": "ListItem",
-        position: idx + 1,
-        name: p.name,
-        url: `https://mac.everytools.top/${p.slug}`,
-        description: p.description,
-      })),
-    },
-  };
-
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <TrexooCatalogPage />
-    </>
+    <Shell>
+      <section className="st-in st-hero">
+        <h1>All apps</h1>
+        <p className="st-lead">You pay the price you see, once. Try any app before you buy it.</p>
+      </section>
+      <section className="st-in" style={{ paddingTop: 0 }}>
+        <CategoryFilter />
+        <ToolGallery tools={PRODUCTS} />
+      </section>
+    </Shell>
   );
 }

@@ -2,7 +2,10 @@
 
 import React, { useState, useEffect } from "react";
 import { CraftPageShell, CraftPageConfig } from "./CraftPageShell";
+import { craftProductPrice, craftSiblingLinks } from "@/lib/craft-catalog";
 import { downloadUrlFor } from "@/lib/downloads";
+
+const TIMESTAMP_PRICE = craftProductPrice("timestamp");
 
 function TimestampStage() {
   const [baseSec, setBaseSec] = useState<number>(1763564460);
@@ -203,7 +206,7 @@ const CONFIG: CraftPageConfig = {
   slug: "timestamp",
   name: "Timestamp",
   glyph: "⏱",
-  price: "$2.99",
+  price: TIMESTAMP_PRICE,
   downloadUrl: downloadUrlFor("timestamp"),
   defaultTheme: "light",
   themeVars: {
@@ -223,7 +226,7 @@ const CONFIG: CraftPageConfig = {
   heroTitleSerif: "translated on sight.",
   heroSub:
     "Stop opening a browser tab just to figure out what 1763564460 means. Timestamp auto-detects seconds, milliseconds, and nanoseconds from your clipboard and translates them across every timezone.",
-  heroNote: "macOS 14+ · Native Menu Bar & Window · One-time $2.99 purchase, no subscription",
+  heroNote: `macOS 14+ · Native Menu Bar & Window · One-time ${TIMESTAMP_PRICE} purchase, no subscription`,
   menubarLeft: ["Epoch", "ISO 8601", "Timezones", "JWT exp"],
   menubarStatus: "UTC · Sub-ms Precision",
   windowTitle: "Timestamp — Horological Epoch Studio",
@@ -233,7 +236,7 @@ const CONFIG: CraftPageConfig = {
   statementSerif: "Bridge the gap in a keystroke.",
   statementDim: "Without DST math in your head.",
   ticker: [
-    "One-time purchase ($2.99)",
+    `One-time purchase (${TIMESTAMP_PRICE})`,
     "Auto sec / ms / µs / ns detection",
     "ISO 8601 & RFC 3339",
     "Multi-timezone horizon",
@@ -379,7 +382,7 @@ const CONFIG: CraftPageConfig = {
     { v: "6", u: "formats", l: "ISO 8601, RFC 2822, RFC 3339, SQL UTC, Relative, and custom strftime." },
     { v: "0", u: "cloud", l: "Runs 100% locally — never sends log lines or JWT claims to a web server." },
     { v: "14+", u: "macOS", l: "Lightweight native Swift app for Apple Silicon and Intel Macs." },
-    { v: "$2.99", u: "once", l: "Standalone lifetime purchase. Our most impulse-friendly developer tool." },
+    { v: TIMESTAMP_PRICE, u: "once", l: "Standalone lifetime purchase. Our most impulse-friendly developer tool." },
   ],
   accordion: [
     {
@@ -446,7 +449,7 @@ const CONFIG: CraftPageConfig = {
   faqs: [
     {
       q: "Is Timestamp a one-time standalone purchase?",
-      a: "Yes. Timestamp is $2.99 once for a lifetime standalone license — no subscriptions and no bundle packs.",
+      a: `Yes. Timestamp is ${TIMESTAMP_PRICE} once for a lifetime standalone license — no subscriptions and no bundle packs.`,
     },
     {
       q: "Does it handle 13-digit JavaScript milliseconds and 19-digit Go nanoseconds?",
@@ -462,7 +465,7 @@ const CONFIG: CraftPageConfig = {
     },
   ],
   priceDesc:
-    "A permanent, horologically clean Unix epoch & timezone converter for macOS. Just $2.99 once.",
+    `A permanent, horologically clean Unix epoch & timezone converter for macOS. Just ${TIMESTAMP_PRICE} once.`,
   priceFeats: [
     "Automatic s / ms / µs / ns epoch scale detection",
     "Bidirectional Unix integer <-> human date conversion",
@@ -470,7 +473,7 @@ const CONFIG: CraftPageConfig = {
     "Pinned multi-timezone world clock comparison",
     "One-click start/end of day & week SQL epoch presets",
     "Menu bar live epoch clock & instant popover",
-    "One-time $2.99 standalone purchase — no subscription",
+    `One-time ${TIMESTAMP_PRICE} standalone purchase — no subscription`,
   ],
   finalTitleMain: "Master every timezone.",
   finalTitleSerif: "For less than a coffee.",
@@ -478,12 +481,7 @@ const CONFIG: CraftPageConfig = {
   footerStatementMain: "Every Unix epoch and ISO timestamp",
   footerStatementDim: "— seconds, milliseconds, nanoseconds —",
   footerStatementTail: "translated across every timezone.",
-  siblingLinks: [
-    { name: "DateCalc", slug: "datecalc", price: "$2.99" },
-    { name: "Notchly", slug: "notchly", price: "$9.99" },
-    { name: "JSONLens", slug: "jsonlens", price: "$4.99" },
-    { name: "PortPilot", slug: "portpilot", price: "$9.99" },
-  ],
+  siblingLinks: craftSiblingLinks(['datecalc', 'notchly', 'jsonlens', 'portpilot']),
 };
 
 export default function TimestampSite() {

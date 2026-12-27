@@ -2,7 +2,10 @@
 
 import React, { useState } from "react";
 import { CraftPageShell, CraftPageConfig } from "./CraftPageShell";
+import { craftProductPrice, craftSiblingLinks } from "@/lib/craft-catalog";
 import { downloadUrlFor } from "@/lib/downloads";
+
+const HASHCHECK_PRICE = craftProductPrice("hashcheck");
 
 interface ArtifactItem {
   id: string;
@@ -237,7 +240,7 @@ const CONFIG: CraftPageConfig = {
   slug: "hashcheck",
   name: "HashCheck",
   glyph: "#",
-  price: "$3.99",
+  price: HASHCHECK_PRICE,
   downloadUrl: downloadUrlFor("hashcheck"),
   defaultTheme: "light",
   themeVars: {
@@ -257,7 +260,7 @@ const CONFIG: CraftPageConfig = {
   heroTitleSerif: "Verify the byte.",
   heroSub:
     "Drop any installer, ISO, or firmware archive onto HashCheck. Powered by Apple CryptoKit, it computes SHA-256, SHA-512, BLAKE3, and MD5 simultaneously and matches clipboard digests automatically.",
-  heroNote: "macOS 14+ · Apple Silicon CryptoKit · One-time $3.99 purchase, no subscription",
+  heroNote: `macOS 14+ · Apple Silicon CryptoKit · One-time ${HASHCHECK_PRICE} purchase, no subscription`,
   menubarLeft: ["Verify", "Algorithms", "HMAC", "Manifest"],
   menubarStatus: "CryptoKit · 4.8 GB/s",
   windowTitle: "HashCheck — Cryptographic Integrity Vault",
@@ -267,7 +270,7 @@ const CONFIG: CraftPageConfig = {
   statementSerif: "Know for sure in three seconds.",
   statementDim: "Without comparing 64 hex characters by eye.",
   ticker: [
-    "One-time purchase ($3.99)",
+    `One-time purchase (${HASHCHECK_PRICE})`,
     "SHA-256 · SHA-512 · BLAKE3 · MD5",
     "Auto-clipboard match",
     "4.8 GB/s Apple Silicon speed",
@@ -413,7 +416,7 @@ const CONFIG: CraftPageConfig = {
     { v: "64", u: "KB RAM", l: "Constant memory footprint whether hashing a 4 KB key or a 50 GB backup." },
     { v: "0", u: "network", l: "Completely offline sandbox — your files and keys never leave your disk." },
     { v: "14+", u: "macOS", l: "Native Swift & CryptoKit app built for macOS Sonoma and Sequoia." },
-    { v: "$3.99", u: "once", l: "Standalone lifetime purchase. No subscriptions, no bundles." },
+    { v: HASHCHECK_PRICE, u: "once", l: "Standalone lifetime purchase. No subscriptions, no bundles." },
   ],
   accordion: [
     {
@@ -480,7 +483,7 @@ const CONFIG: CraftPageConfig = {
   faqs: [
     {
       q: "Is HashCheck a one-time standalone purchase?",
-      a: "Yes. HashCheck is $3.99 once for a lifetime license — sold individually with no bundle packs and no subscriptions.",
+      a: `Yes. HashCheck is ${HASHCHECK_PRICE} once for a lifetime license — sold individually with no bundle packs and no subscriptions.`,
     },
     {
       q: "Can it hash huge 50 GB virtual machine images?",
@@ -496,7 +499,7 @@ const CONFIG: CraftPageConfig = {
     },
   ],
   priceDesc:
-    "Instant, hardware-accelerated file verification for macOS. Pay $3.99 once and own it for life.",
+    `Instant, hardware-accelerated file verification for macOS. Pay ${HASHCHECK_PRICE} once and own it for life.`,
   priceFeats: [
     "Apple CryptoKit hardware-accelerated SHA-256 & SHA-512",
     "High-speed SIMD BLAKE3, MD5 & CRC32 engines",
@@ -504,7 +507,7 @@ const CONFIG: CraftPageConfig = {
     "Batch folder hashing & SHA256SUMS manifest export",
     "HMAC-SHA256 / SHA512 keyed signature generator",
     "Constant-memory streaming for 50 GB+ files",
-    "One-time $3.99 standalone purchase — no subscription",
+    `One-time ${HASHCHECK_PRICE} standalone purchase — no subscription`,
   ],
   finalTitleMain: "Verify before you run.",
   finalTitleSerif: "In a single drop.",
@@ -512,12 +515,7 @@ const CONFIG: CraftPageConfig = {
   footerStatementMain: "Every installer, image, and release archive",
   footerStatementDim: "— SHA-256, SHA-512, BLAKE3 —",
   footerStatementTail: "verified at hardware speed on your Mac.",
-  siblingLinks: [
-    { name: "Notchly", slug: "notchly", price: "$9.99" },
-    { name: "PortPilot", slug: "portpilot", price: "$9.99" },
-    { name: "JSONLens", slug: "jsonlens", price: "$4.99" },
-    { name: "SubnetMate", slug: "subnetmate", price: "$4.99" },
-  ],
+  siblingLinks: craftSiblingLinks(["jsonlens", "textdiff", "notchly", "subnetmate"]),
 };
 
 export default function HashCheckSite() {

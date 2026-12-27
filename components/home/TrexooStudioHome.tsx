@@ -3,15 +3,24 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import "./home-studio.css";
-import { STUDIO_CATEGORIES, STUDIO_TOOLS } from "./studio-data";
+import { STUDIO_CATEGORIES, STUDIO_TOOLS, StudioTool } from "./studio-data";
 import { StudioToolCard } from "./StudioToolCard";
 
 export function TrexooStudioHome() {
+  const [activeSlug, setActiveSlug] = useState<string>("notchly");
   const [selectedCategory, setSelectedCategory] = useState<string>("All 13");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [bentoToggle, setBentoToggle] = useState<boolean>(true);
 
+  // Interactive mini-states inside the macOS Desktop Stage
+  const [notchTab, setNotchTab] = useState<"media" | "shelf" | "timer">("media");
+  const [killedPorts, setKilledPorts] = useState<number[]>([]);
+  const [purgedCache, setPurgedCache] = useState<boolean>(false);
 
+  const activeTool = useMemo(
+    () => STUDIO_TOOLS.find((t) => t.slug === activeSlug) ?? STUDIO_TOOLS[0],
+    [activeSlug]
+  );
 
   const filteredTools = useMemo(() => {
     return STUDIO_TOOLS.filter((tool) => {
@@ -28,12 +37,260 @@ export function TrexooStudioHome() {
     });
   }, [selectedCategory, searchQuery]);
 
+  const renderInteractiveStagePreview = (tool: StudioTool) => {
+    switch (tool.slug) {
+      case "notchly":
+        return (
+          <div style={{ padding: "18px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px", flexWrap: "wrap", gap: "8px" }}>
+              <div style={{ display: "flex", gap: "6px" }}>
+                {(["media", "shelf", "timer"] as const).map((tab) => (
+                  <button
+                    key={tab}
+                    type="button"
+                    onClick={() => setNotchTab(tab)}
+                    style={{
+                      padding: "5px 12px",
+                      borderRadius: "999px",
+                      border: "1px solid rgba(255,255,255,0.14)",
+                      background: notchTab === tab ? tool.accent : "rgba(255,255,255,0.05)",
+                      color: "#fff",
+                      fontSize: "11.5px",
+                      fontWeight: 600,
+                      cursor: "pointer",
+                    }}
+                  >
+                    {tab === "media" ? "Now Playing" : tab === "shelf" ? "AirDrop Shelf" : "Focus Timer"}
+                  </button>
+                ))}
+              </div>
+              <span style={{ fontFamily: "var(--mono)", fontSize: "11px", color: "#38bdf8" }}>
+                120Hz ProMotion
+              </span>
+            </div>
+
+            <div
+              style={{
+                padding: "20px",
+                borderRadius: "16px",
+                background: "#050507",
+                border: "1px solid rgba(255,255,255,0.12)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "16px",
+                flexWrap: "wrap",
+              }}
+            >
+              {notchTab === "media" && (
+                <>
+                  <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+                    <div
+                      style={{
+                        width: "44px",
+                        height: "44px",
+                        borderRadius: "11px",
+                        background: "linear-gradient(135deg, #0071e3, #6366f1)",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontSize: "18px",
+                      }}
+                    >
+                      ♫
+                    </div>
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: "14.5px" }}>Veridis Quo — Daft Punk</div>
+                      <div style={{ fontSize: "11.5px", color: "rgba(255,255,255,0.5)" }}>
+                        Lossless 24-bit / 96kHz
+                      </div>
+                    </div>
+                  </div>
+                  <span style={{ padding: "5px 11px", borderRadius: "999px", background: "rgba(56,189,248,0.15)", color: "#38bdf8", fontFamily: "var(--mono)", fontSize: "11.5px" }}>
+                    ❚❚ 02:14
+                  </span>
+                </>
+              )}
+              {notchTab === "shelf" && (
+                <>
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: "14.5px" }}>3 Files Pinned in Notch</div>
+                    <div style={{ fontSize: "11.5px", color: "rgba(255,255,255,0.5)", fontFamily: "var(--mono)" }}>
+                      Hero.png · Deck.pdf · Config.json
+                    </div>
+                  </div>
+                  <span style={{ padding: "6px 12px", borderRadius: "8px", background: "rgba(0,113,227,0.22)", color: "#60a5fa", fontSize: "11.5px", fontWeight: 600 }}>
+                    AirDrop ↗
+                  </span>
+                </>
+              )}
+              {notchTab === "timer" && (
+                <>
+                  <div style={{ fontWeight: 700, fontSize: "14.5px" }}>Deep Work Sprint</div>
+                  <div style={{ fontFamily: "var(--mono)", fontSize: "22px", fontWeight: 700, color: "#10b981" }}>
+                    21:48
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+        );
+
+      case "portpilot":
+        return (
+          <div style={{ padding: "16px 18px", display: "grid", gap: "8px" }}>
+            {[
+              { port: 3000, proc: "next-server", pid: 48210 },
+              { port: 5432, proc: "postgres", pid: 12094 },
+              { port: 8080, proc: "docker-proxy", pid: 61902 },
+            ].map((row) => {
+              const dead = killedPorts.includes(row.port);
+              return (
+                <div
+                  key={row.port}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    padding: "10px 14px",
+                    borderRadius: "10px",
+                    background: dead ? "rgba(255,255,255,0.02)" : "rgba(255,255,255,0.05)",
+                    border: "1px solid rgba(255,255,255,0.08)",
+                    opacity: dead ? 0.45 : 1,
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                    <span style={{ fontFamily: "var(--mono)", fontWeight: 700, color: dead ? "#71717a" : "#10b981" }}>
+                      :{row.port}
+                    </span>
+                    <span style={{ fontSize: "13px", fontWeight: 600 }}>{row.proc}</span>
+                    <span style={{ fontFamily: "var(--mono)", fontSize: "11px", color: "rgba(255,255,255,0.45)" }}>
+                      PID {row.pid}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setKilledPorts((prev) =>
+                        prev.includes(row.port) ? prev.filter((p) => p !== row.port) : [...prev, row.port]
+                      )
+                    }
+                    style={{
+                      padding: "4px 11px",
+                      borderRadius: "7px",
+                      border: "1px solid rgba(244,63,94,0.35)",
+                      background: dead ? "rgba(255,255,255,0.08)" : "rgba(244,63,94,0.16)",
+                      color: dead ? "#fff" : "#fda4af",
+                      fontSize: "11px",
+                      fontFamily: "var(--mono)",
+                      fontWeight: 600,
+                      cursor: "pointer",
+                    }}
+                  >
+                    {dead ? "Respawn" : "Kill"}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        );
+
+      case "spaceex":
+        return (
+          <div style={{ padding: "18px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "10px" }}>
+              <span style={{ fontSize: "13px", color: "rgba(255,255,255,0.65)" }}>
+                Developer Cache Radar
+              </span>
+              <span style={{ fontFamily: "var(--mono)", fontSize: "19px", fontWeight: 700, color: purgedCache ? "#10b981" : "#f97316" }}>
+                {purgedCache ? "131.1 GB Freed" : "131.1 GB Found"}
+              </span>
+            </div>
+            <div style={{ display: "flex", height: "14px", borderRadius: "8px", overflow: "hidden", gap: "3px", marginBottom: "14px", background: "rgba(255,255,255,0.06)" }}>
+              <div style={{ width: purgedCache ? "8%" : "48%", background: "#f97316", transition: "width 0.3s ease" }} />
+              <div style={{ width: purgedCache ? "5%" : "34%", background: "#8b5cf6", transition: "width 0.3s ease" }} />
+              <div style={{ width: purgedCache ? "4%" : "18%", background: "#10b981", transition: "width 0.3s ease" }} />
+            </div>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px" }}>
+              <span style={{ fontFamily: "var(--mono)", fontSize: "11.5px", color: "rgba(255,255,255,0.6)" }}>
+                DerivedData · Docker.raw · node_modules
+              </span>
+              <button
+                type="button"
+                onClick={() => setPurgedCache((v) => !v)}
+                style={{
+                  padding: "6px 14px",
+                  borderRadius: "8px",
+                  border: "none",
+                  background: purgedCache ? "rgba(255,255,255,0.12)" : "#f97316",
+                  color: "#fff",
+                  fontSize: "12px",
+                  fontWeight: 650,
+                  cursor: "pointer",
+                }}
+              >
+                {purgedCache ? "Reset" : "Purge 131 GB"}
+              </button>
+            </div>
+          </div>
+        );
+
+      default:
+        return (
+          <div style={{ padding: "18px" }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "16px",
+                flexWrap: "wrap",
+                padding: "18px",
+                borderRadius: "14px",
+                background: "rgba(0,0,0,0.34)",
+                border: "1px solid rgba(255,255,255,0.08)",
+              }}
+            >
+              <div>
+                <div style={{ fontFamily: "var(--mono)", fontSize: "11px", color: tool.accent, marginBottom: "4px" }}>
+                  {tool.previewMeta.framework.toUpperCase()} · {tool.previewMeta.visualMetric}
+                </div>
+                <div style={{ fontSize: "16px", fontWeight: 700, marginBottom: "4px" }}>
+                  {tool.headline}
+                </div>
+                <div style={{ fontFamily: "var(--mono)", fontSize: "12px", color: "rgba(255,255,255,0.65)" }}>
+                  {tool.previewMeta.visualBadge}
+                </div>
+              </div>
+
+              <div style={{ display: "flex", gap: "8px" }}>
+                {tool.specs.map((s) => (
+                  <span
+                    key={s}
+                    style={{
+                      padding: "6px 11px",
+                      borderRadius: "8px",
+                      background: "rgba(255,255,255,0.06)",
+                      fontFamily: "var(--mono)",
+                      fontSize: "11px",
+                    }}
+                  >
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        );
+    }
+  };
+
   return (
     <div className="tx-root" data-theme="light">
       {/* FLOATING TOP CENTER PILL NAV */}
       <nav className="tx-nav" aria-label="Trexoo Studio Navigation">
         <Link href="/" className="tx-brand">
-          <span className="tx-brand-glyph"><img src="/trexoo-mark-black.svg" alt="" width={14} height={14} /></span>
+          <span className="tx-brand-glyph">▲</span>
           <span>Trexoo</span>
         </Link>
 
@@ -57,8 +314,22 @@ export function TrexooStudioHome() {
             </span>
           </h1>
 
-          <p className="tx-hero-sub" style={{ maxWidth: "520px", marginBottom: "28px" }}>
+          <p className="tx-hero-sub" style={{ maxWidth: "520px", marginBottom: "12px" }}>
             13 native Swift utilities for macOS. Pay once. Zero subscriptions.
+          </p>
+
+          <p
+            className="tx-hero-sub"
+            style={{
+              maxWidth: "520px",
+              marginBottom: "28px",
+              fontFamily: "var(--mono)",
+              fontSize: "12px",
+              letterSpacing: "0.02em",
+              color: "var(--ink-2)",
+            }}
+          >
+            Native Swift · 100% offline · Up to 3 Mac activations per license
           </p>
 
           <div className="tx-hero-actions">
@@ -69,6 +340,139 @@ export function TrexooStudioHome() {
           </div>
         </div>
 
+        {/* LIVE INTERACTIVE MACOS STUDIO DESKTOP STAGE */}
+        <div className="tx-stage-outer">
+          <div className="tx-macos-frame">
+            <div
+              className="tx-macos-screen"
+              style={{ ["--active-glow" as string]: activeTool.glow }}
+            >
+              {/* macOS Menu Bar + Hardware Notch */}
+              <div className="tx-menubar">
+                <div className="tx-menubar-left">
+                  <span style={{ fontWeight: 700 }}></span>
+                  <span style={{ fontWeight: 700, color: "#fff" }}>{activeTool.name}</span>
+                  <span style={{ opacity: 0.6 }}>File</span>
+                  <span style={{ opacity: 0.6 }}>Window</span>
+                </div>
+
+                <div className="tx-hardware-notch">
+                  <span
+                    style={{
+                      width: "6px",
+                      height: "6px",
+                      borderRadius: "50%",
+                      background: activeTool.accent,
+                    }}
+                  />
+                  <span>/{activeTool.slug}</span>
+                </div>
+
+                <div className="tx-menubar-right" style={{ fontFamily: "var(--mono)", fontSize: "11px" }}>
+                  <span style={{ color: "#10b981" }}>● OFFLINE</span>
+                  <span>{activeTool.previewMeta.memory}</span>
+                  <span>{activeTool.price}</span>
+                </div>
+              </div>
+
+              {/* Desktop Body: Left 13-Tool Switcher + Main Active App Window */}
+              <div className="tx-desktop-body">
+                <aside className="tx-sidebar" aria-label="13 Standalone Tools Switcher">
+                  <div className="tx-sidebar-label">13 Apps</div>
+                  {STUDIO_TOOLS.map((tool) => {
+                    const active = tool.slug === activeTool.slug;
+                    return (
+                      <button
+                        key={tool.slug}
+                        type="button"
+                        onClick={() => setActiveSlug(tool.slug)}
+                        className={`tx-tool-tab ${active ? "is-active" : ""}`}
+                      >
+                        <span className="tx-tool-tab-left">
+                          <span
+                            className="tx-tool-tab-glyph"
+                            style={{
+                              background: active ? tool.accent : "rgba(255,255,255,0.08)",
+                              color: "#fff",
+                            }}
+                          >
+                            {tool.glyph}
+                          </span>
+                          <span>{tool.name}</span>
+                        </span>
+                        <span className="tx-tool-tab-price">{tool.price}</span>
+                      </button>
+                    );
+                  })}
+                </aside>
+
+                <div className="tx-stage-main">
+                  <div className="tx-app-window">
+                    <div className="tx-app-titlebar">
+                      <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                        <div className="tx-lights">
+                          <span />
+                          <span />
+                          <span />
+                        </div>
+                        <span style={{ fontWeight: 700, fontSize: "13px" }}>
+                          {activeTool.previewMeta.processName}
+                        </span>
+                        <span
+                          style={{
+                            padding: "2px 8px",
+                            borderRadius: "999px",
+                            background: "rgba(255,255,255,0.07)",
+                            fontFamily: "var(--mono)",
+                            fontSize: "10.5px",
+                            color: "rgba(255,255,255,0.7)",
+                          }}
+                        >
+                          {activeTool.category}
+                        </span>
+                      </div>
+                      <div style={{ fontFamily: "var(--mono)", fontSize: "11px", color: "rgba(255,255,255,0.55)" }}>
+                        {activeTool.previewMeta.shortcut}
+                      </div>
+                    </div>
+
+                    {renderInteractiveStagePreview(activeTool)}
+                  </div>
+
+                  {/* Compact Bottom Action Bar inside Stage */}
+                  <div className="tx-app-footerbar">
+                    <div>
+                      <div style={{ fontSize: "11.5px", color: "rgba(255,255,255,0.48)", fontFamily: "var(--mono)" }}>
+                        mac.everytools.top/{activeTool.slug}
+                      </div>
+                      <div style={{ fontSize: "14px", fontWeight: 600, color: "#fff" }}>
+                        {activeTool.shortHook}
+                      </div>
+                    </div>
+
+                    <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                      <Link
+                        href={`/checkout?product=${activeTool.slug}`}
+                        style={{
+                          padding: "9px 16px",
+                          borderRadius: "999px",
+                          background: "rgba(255,255,255,0.14)",
+                          border: "1px solid rgba(255,255,255,0.22)",
+                          color: "#fff",
+                          fontSize: "12.5px",
+                          fontWeight: 650,
+                          textDecoration: "none",
+                        }}
+                      >
+                        Buy {activeTool.price}
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* 2. DARK STATEMENT INTERLUDE */}
@@ -313,7 +717,7 @@ export function TrexooStudioHome() {
           >
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: "9px", marginBottom: "10px", fontWeight: 700 }}>
-                <span className="tx-brand-glyph"><img src="/trexoo-mark-black.svg" alt="" width={14} height={14} /></span>
+                <span className="tx-brand-glyph">▲</span>
                 <span>Trexoo Studio</span>
               </div>
               <p style={{ fontSize: "13px", color: "rgba(255,255,255,0.5)", margin: 0 }}>
@@ -368,6 +772,18 @@ export function TrexooStudioHome() {
                 </Link>
                 <Link href="/llms.txt" style={{ color: "rgba(255,255,255,0.78)", textDecoration: "none" }}>
                   /llms.txt
+                </Link>
+                <a
+                  href="mailto:narukaakshat@gmail.com"
+                  style={{ color: "rgba(255,255,255,0.78)", textDecoration: "none" }}
+                >
+                  Support
+                </a>
+                <Link href="/#faq" style={{ color: "rgba(255,255,255,0.78)", textDecoration: "none" }}>
+                  Refund policy (30-day)
+                </Link>
+                <Link href="/content" style={{ color: "rgba(255,255,255,0.78)", textDecoration: "none" }}>
+                  Legal &amp; policies
                 </Link>
               </div>
             </div>

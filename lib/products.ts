@@ -1,9 +1,15 @@
 import { curlCommandFor, downloadUrlFor } from "@/lib/downloads";
+import { TOOL_COPY, type ToolCopy } from "@/lib/tool-copy";
 
+/**
+ * The catalogue. Names, prices and Dodo products live here; the words on each page live in tool-copy.ts.
+ */
 export interface Product {
   slug: string;
   name: string;
   tagline: string;
+  /** The job in one line, for lists. */
+  line: string;
   category: "Developer Tools" | "Calculators" | "Media & Privacy" | "File & Documents" | "macOS Utilities";
   platform: "macOS";
   priceUSD: number;
@@ -20,15 +26,61 @@ export interface Product {
   appStoreUrl?: string;
   terminalCommand: string;
   image?: string;
+  /** Not on sale yet: hidden everywhere unless NEXT_PUBLIC_SHOW_DRAFTS=1. */
+  draft?: boolean;
+  /** The app opens only with a trial or a genuine key. */
+  requiresKey?: boolean;
+  /** Dodo makes and emails the key itself, because the app checks keys with Dodo. */
+  keyFromDodo?: boolean;
+  /** Shown on the checkout page instead of the form. Nobody can pay while this is set. */
+  paused?: string;
+  /** A set: the slugs of the apps in it. The buyer gets one key for each. */
+  includes?: string[];
+  /** Set for every tool that uses the shared product page. Notchly has its own. */
+  copy?: ToolCopy;
 }
 
+export interface ProductFAQ {
+  question: string;
+  answer: string;
+}
 
+function tool(slug: string, name: string, category: Product["category"], priceUSD: number, dodoProductId: string, icon: string): Product {
+  const copy = TOOL_COPY[slug];
+  return {
+    slug,
+    name,
+    tagline: copy.headline,
+    line: copy.headline,
+    category,
+    platform: "macOS",
+    priceUSD,
+    dodoProductId,
+    hostedCheckoutUrl: `https://checkout.dodopayments.com/buy/${dodoProductId}?quantity=1`,
+    icon,
+    heroBadge: category,
+    description: copy.lead,
+    problemStatement: "",
+    solutionStatement: copy.lead,
+    keyFeatures: copy.features.map((f) => `${f.title}: ${f.text}`),
+    techStack: "macOS",
+    downloadUrl: downloadUrlFor(slug),
+    terminalCommand: curlCommandFor(slug),
+    image: `/images/shots/${slug}.webp`,
+    requiresKey: true,
+    copy
+  };
+}
 
-export const PRODUCTS: Product[] = [
+/** In the order the shop shows them. */
+const ALL_PRODUCTS: Product[] = [
+  tool("imageshrink", "ImageShrink", "Media & Privacy", 9.99, "pdt_0NtaFopNYIV1pLDEKKrZK", "file-image"),
+  tool("spaceex", "SpaceEX", "macOS Utilities", 9.99, "pdt_0NtaFo50zyGzOP3XTRr9T", "hard-drive"),
   {
     slug: "notchly",
     name: "Notchly",
     tagline: "Turn your MacBook notch into a helpful hub for music, quick file drops, and widgets.",
+    line: "Put music, files and your calendar in the notch",
     category: "macOS Utilities",
     platform: "macOS",
     priceUSD: 15,
@@ -50,342 +102,94 @@ export const PRODUCTS: Product[] = [
     techStack: "Native Swift & AppKit for macOS",
     downloadUrl: downloadUrlFor("notchly"),
     terminalCommand: curlCommandFor("notchly"),
-    image: "/images/tools/notchly.webp"
+    image: "/images/tools/notchly.webp",
+    keyFromDodo: true,
+    // Notchly 1.2.0 opens everything for everybody and looks for Dodo at an address that does not exist
+    // (api.dodopayments.com in LicenseManager.swift). Remove this line once a fixed version is released
+    // and the Dodo product sends license keys.
+    paused: "Everything in Notchly is open to everybody for now, so there is nothing to pay for. Download it and use it."
   },
+  tool("portpilot", "PortPilot", "macOS Utilities", 9.99, "pdt_0NtaFoAh2iOwljEebFUcv", "network"),
   {
-    slug: "portpilot",
-    name: "PortPilot",
-    tagline: "See and close stuck background apps and network ports right from your Mac menu bar.",
-    category: "macOS Utilities",
-    platform: "macOS",
-    priceUSD: 9.99,
-    dodoProductId: "pdt_0NtaFoAh2iOwljEebFUcv",
-    hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtaFoAh2iOwljEebFUcv?quantity=1",
-    icon: "network",
-    heroBadge: "Menu Bar Utility",
-    description: "Never wonder why an app won't start or why port 3000 is blocked. PortPilot lives in your menu bar, shows running apps, and lets you close frozen servers in one click.",
-    problemStatement: "Frozen background servers and node processes often lock network connections silently, throwing EADDRINUSE errors and forcing awkward terminal lsof/kill commands.",
-    solutionStatement: "A clean menu bar icon that monitors active listening ports and lets you terminate any stuck background process with a single click.",
-    keyFeatures: [
-      "Real-time list of all active network listening connections and background processes",
-      "One-click button to safely terminate stuck background development servers (3000, 8080, 5432...)",
-      "Instant search and filter by process name, PID, or port number",
-      "Always available in your macOS menu bar with instant sub-millisecond response",
-      "Completely private and offline with zero background telemetry or battery drain",
-      "Integrated in-app License tab for seamless lifetime key verification"
-    ],
-    techStack: "Native Swift & AppKit for macOS",
-    downloadUrl: downloadUrlFor("portpilot"),
-    terminalCommand: curlCommandFor("portpilot"),
-    image: "/images/tools/portpilot.webp"
+    ...tool("devset", "Developer set", "Developer Tools", 14.99, "pdt_0Nv0varQnCYN2iaK3jDYU", "package"),
+    includes: ["portpilot", "jsonlens", "textdiff", "timestamp", "hashcheck", "subnetmate"],
+    image: undefined,
+    downloadUrl: "https://mac.everytools.top/devset#install"
   },
+  tool("jsonlens", "JSONLens", "Developer Tools", 4.99, "pdt_0NtaFoFYUOplvjF3Y1hJj", "code"),
+  tool("hashcheck", "HashCheck", "Developer Tools", 3.99, "pdt_0NtaFoJCLm0YAm4OEyFTv", "shield-check"),
+  tool("timestamp", "Timestamp", "Developer Tools", 3.99, "pdt_0NtaFoN5O0tsTgchdPKH6", "clock"),
+  tool("subnetmate", "SubnetMate", "Developer Tools", 6.99, "pdt_0NtaFoS3ZmrhFNoA1MdgP", "network"),
+  tool("textdiff", "TextDiff", "Developer Tools", 5.99, "pdt_0NtaFoVv461O5vOisvg2b", "git-compare"),
+  tool("datecalc", "DateCalc", "Calculators", 2.99, "pdt_0NtaFoa9zxoQAhfTlvYpY", "calendar"),
+  tool("margincalc", "MarginCalc", "Calculators", 4.99, "pdt_0NtaFofHIkJEBA3xWOgbL", "percent"),
+  tool("qrforge", "QRForge", "Media & Privacy", 4.99, "pdt_0NtaFokp1RcidSeF1ESit", "qr-code"),
+  tool("images2pdf", "Images2PDF", "File & Documents", 4.99, "pdt_0NtaFotiXAsfmtxrcJolu", "file-text"),
   {
-    slug: "spaceex",
-    name: "SpaceEX",
-    tagline: "See what takes up your Mac storage in 8 visual ways and safely delete useless files.",
-    category: "macOS Utilities",
-    platform: "macOS",
-    priceUSD: 19,
-    dodoProductId: "pdt_0NtaFo50zyGzOP3XTRr9T",
-    hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtaFo50zyGzOP3XTRr9T?quantity=1",
-    icon: "hard-drive",
-    heroBadge: "Native Swift Disk Manager",
-    description: "SpaceEX is a native Swift macOS storage analyzer and Trash-first disk cleaner (~3 MB Universal binary, zero Node.js dependency). Explore folders with accurate APFS sizing, switch across 8 visualizers, sweep dev and AI caches, uninstall apps with hidden ~/Library leftovers, and remove SHA-256 duplicates.",
-    problemStatement: "Reclaiming storage shouldn't be guesswork. Build targets, temporary npx binaries, AI model weights, and auto-updater staging silently consume tens of gigabytes, while typical cleaners delete files blindly without your review.",
-    solutionStatement: "SpaceEX scans all useless caches and build targets, visualizes your storage in 8 ways, and gives you a transparent review queue asking to confirm before deleting anything.",
-    keyFeatures: [
-      "8 Visual Views: Sunburst radar, Folders, Bubbles, Mind Map, Age Map, Treemap, Top Sizes, and Live Recovery Gauge",
-      "Deep Useless File Scanner: detects NPM/NPX binaries, Cargo targets, AI weights, Pip/UV caches, and updater staging",
-      "Ask-Before-Delete Guarantee: review exact file paths, sizes, and regenerable notes before confirming cleanup",
-      "Complete App Uninstaller: removes apps and sweeps hidden leftover ~/Library caches, preferences, and HTTPStorages",
-      "Exact Duplicate Finder: SHA-256 byte-for-byte duplicate scanner for forgotten copies and downloads",
-      "Live Storage Monitor: watch your disk space free up in real time with zero cloud telemetry",
-      "Scan History & Diff: compare drive snapshots to catch silent gigabyte bloat early",
-      "100% Private & Offline: runs entirely locally on your Mac with zero cloud servers and in-app License tab"
-    ],
-    techStack: "Native Swift & AppKit for macOS",
-    downloadUrl: downloadUrlFor("spaceex"),
-    terminalCommand: curlCommandFor("spaceex"),
-    image: "/images/tools/spaceex.webp"
-  },
-  {
-    slug: "jsonlens",
-    name: "JSONLens",
-    tagline: "Format, validate, and inspect JSON files locally on your Mac and iPhone.",
-    category: "Developer Tools",
-    platform: "macOS",
-    priceUSD: 4.99,
-    dodoProductId: "pdt_0NtaFoFYUOplvjF3Y1hJj",
-    hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtaFoFYUOplvjF3Y1hJj?quantity=1",
-    icon: "code",
-    heroBadge: "Private File Viewer",
-    description: "A blistering-fast, private viewer and editor for JSON data. Clean up messy files with one click, spot formatting errors instantly, and explore large files without uploading them online.",
-    problemStatement: "Pasting customer records, API tokens, or business documents into online web formatters risks leaking private credentials and data to third parties.",
-    solutionStatement: "Everything is parsed and formatted directly in-memory on your device. Your data never touches the internet or third-party servers.",
-    keyFeatures: [
-      "One-click formatting with neat 2-space, 4-space, or compact minified views",
-      "Instant error checker that highlights exact lines and columns with syntax issues",
-      "Interactive tree view to collapse and expand large data sections with node counters",
-      "Live search and filtering across keys and nested payload structures",
-      "Quick statistics: key counts, character/byte size, and hierarchy depth",
-      "Persistent session state saving your work automatically across relaunches",
-      "100% offline with zero network connection needed and in-app License tab"
-    ],
-    techStack: "Native Swift & SwiftUI for macOS",
-    downloadUrl: downloadUrlFor("jsonlens"),
-    terminalCommand: curlCommandFor("jsonlens"),
-    image: "/images/tools/jsonlens.webp"
-  },
-  {
-    slug: "hashcheck",
-    name: "HashCheck",
-    tagline: "Verify downloaded files and check file integrity instantly with zero command line.",
-    category: "Developer Tools",
-    platform: "macOS",
-    priceUSD: 3.99,
-    dodoProductId: "pdt_0NtaFoJCLm0YAm4OEyFTv",
-    hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtaFoJCLm0YAm4OEyFTv?quantity=1",
-    icon: "shield-check",
-    heroBadge: "File Integrity",
-    description: "Easily verify whether downloaded files, disk images, and software installers are genuine and uncorrupted. Drag any file in to compare checksums with a clear green match badge.",
-    problemStatement: "Checking file checksums in the terminal is awkward, slow for large multi-gigabyte downloads, and easy to misread by hand.",
-    solutionStatement: "Just drag and drop your file or paste a hash. HashCheck streams large files in 64KB chunks to hash multi-GB files without memory bloat and displays instant match badges.",
-    keyFeatures: [
-      "Streaming 64KB chunked file hashing for multi-gigabyte disk images (.dmg, .iso, .pkg) with zero RAM bloat",
-      "Simultaneous calculation of SHA-256, SHA-512, SHA-384, and MD5 checksums",
-      "Automatic comparison: shows a bright green checkmark when checksums match and red on mismatch",
-      "Super fast hardware acceleration powered by Apple CryptoKit",
-      "One-click copy for any calculated hash string and input persistence across relaunches",
-      "Runs 100% offline on your device with complete privacy and in-app License tab"
-    ],
-    techStack: "Native Swift & CryptoKit for macOS",
-    downloadUrl: downloadUrlFor("hashcheck"),
-    terminalCommand: curlCommandFor("hashcheck"),
-    image: "/images/tools/hashcheck.webp"
-  },
-  {
-    slug: "timestamp",
-    name: "Timestamp",
-    tagline: "Convert timestamps, dates, and time zones instantly on your Mac and iPhone.",
-    category: "Developer Tools",
-    platform: "macOS",
-    priceUSD: 3.99,
-    dodoProductId: "pdt_0NtaFoN5O0tsTgchdPKH6",
-    hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtaFoN5O0tsTgchdPKH6?quantity=1",
-    icon: "clock",
-    heroBadge: "Time & Date Utility",
-    description: "Easily turn Unix timestamps into human-readable dates and local times. Works both ways, with a live ticking clock, reverse converter, and one-click copy.",
-    problemStatement: "Deciphering timestamps like '1725624120' in database exports or logs usually means searching web converters multiple times a day.",
-    solutionStatement: "A clean, private converter that instantly translates any date or timestamp into your local timezone, UTC, and relative intervals with bidirectional parsing.",
-    keyFeatures: [
-      "Bidirectional conversion: converts Unix epochs to dates and reverse-parses ISO 8601 strings back to epoch",
-      "Automatically detects seconds, milliseconds, and microseconds with invalid-epoch warning badges",
-      "Shows your local timezone, UTC, and standardized dates side-by-side",
-      "Friendly relative intervals (e.g., 'Just now', '12 minutes ago', 'in 3 days')",
-      "Live ticking current timestamp with one-tap copy and input persistence across restarts",
-      "100% private and offline on your device with in-app License tab"
-    ],
-    techStack: "Native Swift & SwiftUI for macOS",
-    downloadUrl: downloadUrlFor("timestamp"),
-    terminalCommand: curlCommandFor("timestamp"),
-    image: "/images/tools/timestamp.webp"
-  },
-  {
-    slug: "subnetmate",
-    name: "SubnetMate",
-    tagline: "Network IP and subnet calculator for easy IP address and range planning.",
-    category: "Developer Tools",
-    platform: "macOS",
-    priceUSD: 6.99,
-    dodoProductId: "pdt_0NtaFoS3ZmrhFNoA1MdgP",
-    hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtaFoS3ZmrhFNoA1MdgP?quantity=1",
-    icon: "network",
-    heroBadge: "Network Planner",
-    description: "Plan network ranges without the mental math. See usable IP ranges, broadcast addresses, subnet masks, and binary bit layouts instantly with a clean visual slider.",
-    problemStatement: "Calculating network ranges, broadcast addresses, and usable host limits in your head or on cluttered websites is slow and error-prone.",
-    solutionStatement: "Move the prefix slider or type any IP address to instantly see host counts, network boundaries, binary bit breakdowns, and mask details with recents history.",
-    keyFeatures: [
-      "Instant calculations for any IPv4 network prefix (/0 to /32) with visual slider",
-      "Visual binary bit breakdown of both IP address and Subnet Mask octets",
-      "Saved recents history list in UserDefaults for 1-click recall of past subnets",
-      "Clearly displays first usable IP, last usable IP, broadcast address, and wildcard mask",
-      "Shows total and usable device counts with automatic RFC1918 private network detection (Class A/B/C/Loopback)",
-      "Clean, modern interface with input persistence and in-app License tab"
-    ],
-    techStack: "Native Swift & SwiftUI for macOS",
-    downloadUrl: downloadUrlFor("subnetmate"),
-    terminalCommand: curlCommandFor("subnetmate"),
-    image: "/images/tools/subnetmate.webp"
-  },
-  {
-    slug: "textdiff",
-    name: "TextDiff",
-    tagline: "Compare two texts or files side-by-side to highlight differences instantly.",
-    category: "Developer Tools",
-    platform: "macOS",
-    priceUSD: 5.99,
-    dodoProductId: "pdt_0NtaFoVv461O5vOisvg2b",
-    hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtaFoVv461O5vOisvg2b?quantity=1",
-    icon: "git-compare",
-    heroBadge: "Text Comparison",
-    description: "Find differences between two text documents, code files, or contracts in seconds. Highlights additions, deletions, and percentage similarity with total privacy.",
-    problemStatement: "Uploading private contracts, code, or sensitive client notes to online diff checkers risks exposing your confidential information to third-party servers.",
-    solutionStatement: "Compare files right on your Mac with zero internet needed. Native Myers diffing highlights additions and deletions with an instant similarity percentage.",
-    keyFeatures: [
-      "Side-by-side and unified views with clear green addition and red deletion line highlighting",
-      "Native Myers diffing algorithm for optimal longest common subsequence edit scripts",
-      "Instant similarity percentage score and exact line modification statistics",
-      "Direct editing mode so you can tweak, merge, and adjust text on the fly",
-      "Automatic input persistence across sessions so you never lose comparison drafts",
-      "100% private and offline on your computer with in-app License tab"
-    ],
-    techStack: "Native Swift & SwiftUI for macOS",
-    downloadUrl: downloadUrlFor("textdiff"),
-    terminalCommand: curlCommandFor("textdiff"),
-    image: "/images/tools/textdiff.webp"
-  },
-  {
-    slug: "datecalc",
-    name: "DateCalc",
-    tagline: "Calculate business days, countdowns, and project deadlines with zero ads.",
-    category: "Calculators",
-    platform: "macOS",
-    priceUSD: 2.99,
-    dodoProductId: "pdt_0NtaFoa9zxoQAhfTlvYpY",
-    hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtaFoa9zxoQAhfTlvYpY?quantity=1",
-    icon: "calendar",
-    heroBadge: "Date Calculator",
-    description: "Find the exact working days (excluding weekends) or calendar days between any two dates. Plan project deadlines with quick presets and zero clutter.",
-    problemStatement: "Calculating working days between dates means manually counting on a calendar or using ad-heavy, tracking-laden calculator websites.",
-    solutionStatement: "Pick your start and end dates or use quick presets to get working day totals, calendar duration, and week breakdowns instantly with bi-directional offsets.",
-    keyFeatures: [
-      "Accurate business days calculation that automatically excludes weekends (Saturdays & Sundays)",
-      "Full duration breakdown into exact years, months, weeks, and total calendar days",
-      "Quick milestone presets: +5, +10, +20, +60 business days and +7, +30, +60, +90 calendar days, +1 year",
-      "Add or subtract days easily to calculate future or past milestone dates",
-      "One-click summary copy ready to paste into emails, invoices, or project plans",
-      "Input persistence across relaunches and in-app License tab"
-    ],
-    techStack: "Native Swift & SwiftUI for macOS",
-    downloadUrl: downloadUrlFor("datecalc"),
-    terminalCommand: curlCommandFor("datecalc"),
-    image: "/images/tools/datecalc.webp"
-  },
-  {
-    slug: "margincalc",
-    name: "MarginCalc",
-    tagline: "Calculate profit margins, markup, and break-even sales for your business.",
-    category: "Calculators",
-    platform: "macOS",
-    priceUSD: 4.99,
-    dodoProductId: "pdt_0NtaFofHIkJEBA3xWOgbL",
-    hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtaFofHIkJEBA3xWOgbL?quantity=1",
-    icon: "percent",
-    heroBadge: "Business Calculator",
-    description: "Price your products with complete confidence. Easily calculate profit margins, markup percentages, and break-even sales volume without spreadsheet confusion.",
-    problemStatement: "Confusing markup with profit margin causes business owners and sellers to misprice items and accidentally sell at a loss.",
-    solutionStatement: "Enter your product cost and target price to see real-time profit margin, markup percentage, net profit, and break-even units with 3 specialized solvers.",
-    keyFeatures: [
-      "3 Mathematical Solvers: 1) Solve Margin & Markup from Cost & Price, 2) Solve Selling Price from Cost & Target Margin, 3) Solve Max Cost from Price & Target Margin",
-      "Break-even analysis: computes break-even sales volume (units) and break-even revenue given fixed operating costs",
-      "Clear visual comparison showing the difference between Profit Margin % and Markup %",
-      "Input persistence and non-numeric validation hints to prevent formula calculation errors",
-      "Instant copyable summary for client quotes, wholesale pricing, and pitch sheets",
-      "100% offline financial accuracy with in-app License tab"
-    ],
-    techStack: "Native Swift & SwiftUI for macOS",
-    downloadUrl: downloadUrlFor("margincalc"),
-    terminalCommand: curlCommandFor("margincalc"),
-    image: "/images/tools/margincalc.webp"
-  },
-  {
-    slug: "qrforge",
-    name: "QRForge",
-    tagline: "Create custom QR codes for websites, Wi-Fi networks, and contact cards.",
-    category: "Media & Privacy",
-    platform: "macOS",
-    priceUSD: 4.99,
-    dodoProductId: "pdt_0NtaFokp1RcidSeF1ESit",
-    hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtaFokp1RcidSeF1ESit?quantity=1",
-    icon: "qr-code",
-    heroBadge: "Private QR Generator",
-    description: "Make clean, high-resolution QR codes that never expire and never track your visitors. Generate QR codes for website links, instant Wi-Fi login, and vCard contact cards.",
-    problemStatement: "Most free online QR generators route scans through third-party tracking links and eventually deactivate your codes unless you pay monthly.",
-    solutionStatement: "QRForge generates direct, permanent QR codes offline on your device with zero tracking links, direct NSSavePanel PNG file export, and full vCard/Wi-Fi presets.",
-    keyFeatures: [
-      "Permanent direct QR codes that never expire and cannot be redirected or tracked",
-      "Wi-Fi network preset: guests scan to join your Wi-Fi (WPA2/WPA3/WEP/Open) with hidden SSID and password escaping",
-      "vCard contact card preset: scans directly save Name, Phone, Email, Company, Title, and URL into address books",
-      "Direct disk file export: saves crisp high-resolution PNG images directly to your Mac via native save panel",
-      "One-click copy directly to your clipboard as high-res image and persistent input fields",
-      "Zero network requests, runs 100% locally with in-app License tab"
-    ],
-    techStack: "Native Swift & CoreImage for macOS",
-    downloadUrl: downloadUrlFor("qrforge"),
-    terminalCommand: curlCommandFor("qrforge"),
-    image: "/images/tools/qrforge.webp"
-  },
-  {
-    slug: "imageshrink",
-    name: "ImageShrink",
-    tagline: "Shrink image file sizes and remove private location data from photos.",
-    category: "Media & Privacy",
-    platform: "macOS",
-    priceUSD: 6.99,
-    dodoProductId: "pdt_0NtaFopNYIV1pLDEKKrZK",
-    hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtaFopNYIV1pLDEKKrZK?quantity=1",
-    icon: "file-image",
-    heroBadge: "Photo Optimizer",
-    description: "Reduce photo file sizes by up to 80% without noticeable quality loss. Automatically strips sensitive GPS locations and camera details before sharing.",
-    problemStatement: "Uploading heavy photos with embedded home GPS coordinates wastes storage, slows email sends, and compromises your personal privacy.",
-    solutionStatement: "ImageShrink compresses JPEG, PNG, and HEIC photos locally on your Mac and removes private location tags in one quick step.",
-    keyFeatures: [
-      "Compress JPEG, PNG, and HEIC photos with instant before/after size savings calculation",
-      "Automatic privacy cleaner: removes hidden GPS location coordinates, camera lens tags, and timestamps",
-      "Resize image dimensions while preserving perfect aspect ratios",
-      "Adjustable quality slider so you stay in total control of visual fidelity and file size",
-      "Compression failure recovery and input persistence across app sessions",
-      "100% private: all compression happens offline directly in Apple CoreGraphics and ImageIO"
-    ],
-    techStack: "Native Swift & CoreGraphics for macOS",
-    downloadUrl: downloadUrlFor("imageshrink"),
-    terminalCommand: curlCommandFor("imageshrink"),
-    image: "/images/tools/imageshrink.webp"
-  },
-  {
-    slug: "images2pdf",
-    name: "Images2PDF",
-    tagline: "Convert photos, receipts, and scans into a clean multi-page PDF.",
-    category: "File & Documents",
-    platform: "macOS",
-    priceUSD: 4.99,
-    dodoProductId: "pdt_0NtaFotiXAsfmtxrcJolu",
-    hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NtaFotiXAsfmtxrcJolu?quantity=1",
-    icon: "file-text",
-    heroBadge: "PDF Converter",
-    description: "Turn photos of receipts, tax documents, sketches, and notes into a neat, standardized PDF document ready to email or store.",
-    problemStatement: "Sending loose image files for receipts and forms looks unprofessional, while online PDF tools upload your private papers to third-party cloud servers.",
-    solutionStatement: "Images2PDF combines your pictures into a standardized A4 or Letter PDF document locally with margin controls and zero cloud upload.",
-    keyFeatures: [
-      "Combine unlimited photos into a single multi-page PDF document in Apple PDFKit",
-      "Standard A4 and US Letter page sizes with adjustable document margins (None 0pt, Small 20pt, Normal 40pt)",
-      "Maintains original photo clarity with automatic center fitting and aspect ratio preservation",
-      "Easy drag-and-drop to reorder pages before saving with empty-list safety checks",
-      "Direct save to your Mac folders or iPhone Files app with input persistence",
-      "100% offline, zero network access required, with in-app License tab"
-    ],
-    techStack: "Native Swift & PDFKit for macOS",
-    downloadUrl: downloadUrlFor("images2pdf"),
-    terminalCommand: curlCommandFor("images2pdf"),
-    image: "/images/tools/images2pdf.webp"
+    // Replace the Dodo product with a real one before removing draft.
+    ...tool("glowcue", "GlowCue", "macOS Utilities", 9.99, "glowcue-has-no-dodo-product-yet", "lightbulb"),
+    hostedCheckoutUrl: "",
+    draft: true
   }
 ];
+
+/** What the site shows and sells. */
+export const PRODUCTS: Product[] = ALL_PRODUCTS.filter((p) => !p.draft || process.env.NEXT_PUBLIC_SHOW_DRAFTS === "1");
 
 export function getProductBySlug(slug: string): Product | undefined {
   const byDodoId = PRODUCTS.find(p => p.dodoProductId === slug);
   if (byDodoId) return byDodoId;
   const normalized = slug.toLowerCase().replace(/[^a-z0-9]/g, "");
   return PRODUCTS.find(p => p.slug.toLowerCase().replace(/[^a-z0-9]/g, "") === normalized);
+}
+
+/**
+ * The app's product in Dodo. Dodo keeps test and live products apart, so in test mode the ids come from
+ * DODO_TEST_PRODUCTS (made by scripts/dodo_test_products.mjs). A shop without that list cannot sell in
+ * test mode, which also stops anyone from getting a real key with a test card. Server only.
+ */
+export function dodoIdFor(product: Product): string | undefined {
+  if (process.env.DODO_PAYMENTS_ENVIRONMENT === "live_mode") return product.dodoProductId;
+  try {
+    return JSON.parse(process.env.DODO_TEST_PRODUCTS || "{}")[product.slug];
+  } catch {
+    return undefined;
+  }
+}
+
+/** The app somebody paid for, judged only by the Dodo product ids in the payment itself. */
+export function productInPayment(payment: { product_cart?: Array<{ product_id?: string }> | null }): Product | undefined {
+  const ids = new Set((payment.product_cart ?? []).map((item) => item.product_id));
+  return PRODUCTS.find((p) => ids.has(dodoIdFor(p)) && dodoIdFor(p));
+}
+
+/** Each app somebody bought with its key. A set stores one key on each line. */
+export function keysOf(product: Product, stored: string): { app: Product; key: string }[] {
+  const keys = stored.split("\n");
+  return (product.includes ?? [product.slug]).flatMap((slug, i) => {
+    const app = getProductBySlug(slug);
+    return app && keys[i] ? [{ app, key: keys[i] }] : [];
+  });
+}
+
+/** What the apps in a set cost one by one. */
+export function priceApart(product: Product): number {
+  return (product.includes ?? []).reduce((sum, slug) => sum + Math.round((getProductBySlug(slug)?.priceUSD ?? 0) * 100), 0) / 100;
+}
+
+/** How somebody can try it, in a few words. */
+export function tryLabel({ copy }: Product): string {
+  return !copy ? "free to download" : copy.trial ? "7 days free" : "free to look, a key to clean";
+}
+
+/** Display price for marketing UI (matches Dodo / checkout). */
+export function formatUSD(priceUSD: number): string {
+  return Number.isInteger(priceUSD) ? `$${priceUSD}` : `$${priceUSD.toFixed(2)}`;
+}
+
+export function priceLabelForSlug(slug: string): string {
+  const p = getProductBySlug(slug);
+  return p ? formatUSD(p.priceUSD) : "";
 }
 
 export function getCategories(): Array<Product["category"]> {
@@ -398,28 +202,33 @@ export function getCategories(): Array<Product["category"]> {
   ];
 }
 
-export interface ProductFAQ {
-  question: string;
-  answer: string;
+export function getProductFaqs(product: Product): ProductFAQ[] {
+  const { name, copy } = product;
+  const price = formatUSD(product.priceUSD), set = product.includes;
+  const faqs: ProductFAQ[] = [...(copy?.faqs ?? [])];
+  faqs.push({
+    question: "Is it a subscription?",
+    answer: `No. You pay ${price} once and keep ${set ? "all six apps, with their updates," : `${name}, with its updates,`} on every Mac you own. Dodo Payments handles the sale and adds tax where your country requires it.`
+  });
+  if (copy) {
+    faqs.push(
+      copy.trial
+        ? { question: "Can I try it first?", answer: `Yes. ${set ? "Every app in the set" : `Install ${name} and everything`} works for 7 days, with no account and no card. After that it asks for a key.` }
+        : { question: "Can I try it first?", answer: `Yes. Scanning and looking around is free for as long as you like. You need a key when you want ${name} to move things to the Trash for you.` },
+      { question: "Which Macs does it run on?", answer: `${copy.os}.` },
+      { question: "Does it send anything over the internet?", answer: `No. ${set ? "The apps do their work on your Mac and have" : `${name} does its work on your Mac and has`} no account and no tracking. Your key is checked on your Mac too.` }
+    );
+  }
+  if (!NOTARISED) faqs.push(WARNING_FAQ);
+  faqs.push({ question: "What if I do not like it?", answer: "Write to us within 30 days of buying and you get all your money back." });
+  return faqs;
 }
 
-export function getProductFaqs(product: Product): ProductFAQ[] {
-  return [
-    {
-      question: `How does ${product.name} protect my data compared to free online tools?`,
-      answer: `${product.name} is built from the ground up as a 100% offline native application for macOS. Unlike cloud-based alternatives and online converters that upload your data, private files, or source code to remote third-party servers, ${product.name} performs all operations directly in memory on your Mac using native Apple frameworks. It requires zero network access, emits zero background telemetry, and keeps your proprietary information completely private. Your data never leaves your device.`
-    },
-    {
-      question: `Is ${product.name} really a one-time purchase with zero recurring subscriptions?`,
-      answer: `Yes. Trexoo strictly enforces a transparent anti-subscription policy: buy once, own forever. For a single one-time payment of $${product.priceUSD.toFixed(2)}, you receive a permanent lifetime license with zero monthly or annual recurring fees. Your license includes free future bug fixes, performance improvements, and ongoing macOS updates across all your personal Mac computers.`
-    },
-    {
-      question: `What macOS versions and hardware architectures are supported?`,
-      answer: `${product.name} is compiled natively as a universal binary for Apple Silicon (M1, M2, M3, M4) and Intel x86_64 processors. It supports macOS 12.0 Monterey, macOS 13 Ventura, macOS 14 Sonoma, and macOS 15 Sequoia+. Built using pure Swift, SwiftUI, and AppKit with zero Electron or webview bloat, ${product.name} launches in under 0.1 seconds and consumes negligible CPU and RAM.`
-    },
-    {
-      question: `How do I install and activate ${product.name} on my Mac?`,
-      answer: `Installation is instant. You can download the signed universal macOS .zip archive directly from Trexoo and double-click to run, or install via terminal using: \`${product.terminalCommand}\`. Every download is pre-sanitized for macOS Gatekeeper. Once opened, the app is fully functional out-of-the-box, with an optional in-app License tab to activate your lifetime key.`
-    }
-  ];
-}
+/** Set to true once the builds are signed with an Apple Developer ID and notarised. Removes the help about warnings. */
+export const NOTARISED = false;
+
+/** Said the same way everywhere, because it is the first thing a careful person asks. */
+export const WARNING_FAQ: ProductFAQ = {
+  question: "Why does macOS warn me if I download it in a browser?",
+  answer: "Apple checks apps for makers who pay for its yearly program. We are not in it yet, so macOS cannot vouch for our apps and stops them when they come from a browser. The one-line install avoids this, and it compares the file with our published checksum before it installs anything. If you downloaded the file yourself, open System Settings, choose Privacy & Security, scroll down and click Open Anyway. You only do this once."
+};

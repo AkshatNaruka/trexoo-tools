@@ -1513,3 +1513,49 @@
 .tc-footer .tc-dl-alt a {
   color: #fff;
 }
+
+/* ---------- Keyboard Focus & Mobile 390px & Reduced Motion (W4/W6/W7) ---------- */
+.tc-root a:focus-visible,
+.tc-root button:focus-visible,
+.tc-root summary:focus-visible,
+.tc-root [tabindex="0"]:focus-visible {
+  outline: 2px solid var(--brand, #2997ff);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .tc-wrap {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .tc-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tc-cta-row .tc-btn {
+    width: 100%;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  .tc-spec-grid {
+    grid-template-columns: 1fr;
+  }
+  .tc-foot-cols {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tc-root *,
+  .tc-root *::before,
+  .tc-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .tc-ticker-track {
+    animation: none !important;
+  }
+}

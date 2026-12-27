@@ -1,53 +1,38 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getProductBySlug } from "@/lib/products";
 import { DodoPaymentsService } from "@/lib/dodo";
+import { dodoIdFor, getProductBySlug } from "@/lib/products";
+import { storeReadiness } from "@/lib/readiness";
+import { SITE_URL } from "@/lib/site";
 
 export async function POST(req: NextRequest) {
+  const body = await req.json().catch(() => null);
+  const email = String(body?.email ?? "").trim();
+  const product = getProductBySlug(String(body?.slug ?? ""));
+
+  if (!product || product.draft) return NextResponse.json({ error: "We do not sell an app with that name." }, { status: 404 });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+    return NextResponse.json({ error: "Please check your email address. Your key is sent there." }, { status: 400 });
+  }
+
+  if (product.paused) return NextResponse.json({ error: product.paused }, { status: 409 });
+
+  const { ready, parts } = storeReadiness();
+  const productId = dodoIdFor(product);
+  if (!ready || !productId) {
+    console.error("[checkout] Refused a sale because the shop cannot deliver. Missing:", Object.entries(parts).filter(([, ok]) => !ok).map(([name]) => name).join(", "));
+    return NextResponse.json({ error: "Buying is paused for a moment. You have not been charged. You can use the free download until it is back." }, { status: 503 });
+  }
+
+  const origin = process.env.NODE_ENV === "production" ? SITE_URL : req.nextUrl.origin;
+  const returnUrl = `${origin}/checkout/success?slug=${product.slug}`;
   try {
-    const body = await req.json();
-    const slug = body.slug || body.productId || "notchly";
-    const email = body.email || body.customer?.email;
-    const name = body.name || body.customer?.name;
-    const returnUrl = body.returnUrl;
-
-    if (!email) {
-      return NextResponse.json(
-        { error: "Missing required field: email is required." },
-        { status: 400 }
-      );
-    }
-
-    const product = getProductBySlug(slug);
-    if (!product) {
-      return NextResponse.json(
-        { error: `Product with slug '${slug}' was not found.` },
-        { status: 404 }
-      );
-    }
-
-    // Determine host return URL (respecting Coolify/Traefik forwarded headers)
-    const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || "mac.everytools.top";
-    const protocol = req.headers.get("x-forwarded-proto") || (host.includes("localhost") ? "http" : "https");
-    const resolvedReturnUrl =
-      returnUrl || `${protocol}://${host}/checkout/success?slug=${product.slug}&email=${encodeURIComponent(email)}`;
-
-    const session = await DodoPaymentsService.createCheckoutSession({
-      productId: product.dodoProductId,
-      slug: product.slug,
-      email: String(email).trim(),
-      name: name ? String(name).trim() : undefined,
-      returnUrl: resolvedReturnUrl
-    });
-
-    return NextResponse.json({
-      checkout_url: session.checkout_url,
-      session_id: session.session_id
-    });
-  } catch (error: any) {
-    console.error("Checkout route error:", error);
-    return NextResponse.json(
-      { error: error.message || "Internal server error during checkout initiation." },
-      { status: 500 }
-    );
+    const session = await DodoPaymentsService.createCheckoutSession({ productId, slug: product.slug, email, returnUrl });
+    return NextResponse.json({ checkout_url: session.checkout_url });
+  } catch (error) {
+    // Dodo's hosted page sells the same product and sends the same webhook, so the buyer still gets a key.
+    console.error("[checkout] Could not create a session, using the hosted page instead:", error);
+    const host = DodoPaymentsService.getEnvironment() === "live_mode" ? "checkout.dodopayments.com" : "test.checkout.dodopayments.com";
+    const query = new URLSearchParams({ quantity: "1", email, redirect_url: returnUrl });
+    return NextResponse.json({ checkout_url: `https://${host}/buy/${productId}?${query}` });
   }
 }

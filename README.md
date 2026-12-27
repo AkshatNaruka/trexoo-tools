@@ -1,38 +1,21 @@
-# Trexoo — free macOS downloads
+# Trexoo Mac apps
 
-Public downloads and the website for the Trexoo macOS tools (SpaceEX, Notchly,
-PortPilot, JSONLens, HashCheck, Timestamp, SubnetMate, TextDiff, DateCalc,
-MarginCalc, QRForge, ImageShrink, Images2PDF).
+The shop at <https://mac.everytools.top> and the downloads behind it.
 
-Free installers live on the [latest release](https://github.com/AkshatNaruka/trexoo-tools/releases/latest):
+Each app does one job, runs on your Mac and is paid for once. Try any of them for free first.
 
-| Tool | Download |
-| :--- | :--- |
-| SpaceEX | [SpaceEX.dmg](https://github.com/AkshatNaruka/trexoo-tools/releases/download/v2.0.0/SpaceEX.dmg) |
-| Notchly | [Notchly-1.1.0.dmg](https://github.com/AkshatNaruka/trexoo-tools/releases/download/v2.0.0/Notchly-1.1.0.dmg) |
-| All 13 apps | [Release assets](https://github.com/AkshatNaruka/trexoo-tools/releases/tag/v2.0.0) |
+- Apps and prices: <https://mac.everytools.top/products>
+- Free tools and guides: <https://mac.everytools.top/free>
+- All files and checksums: [latest release](https://github.com/AkshatNaruka/trexoo-tools/releases/latest). Notchly is on [v2.0.0](https://github.com/AkshatNaruka/trexoo-tools/releases/tag/v2.0.0).
 
-## One-line install
+## Install with one line
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/AkshatNaruka/trexoo-tools/v2.0.0/install.sh | bash -s spaceex
+curl -fsSL https://mac.everytools.top/install.sh | bash -s imageshrink
 ```
 
-Replace `spaceex` with any of `notchly portpilot jsonlens hashcheck timestamp
-subnetmate textdiff datecalc margincalc qrforge imageshrink images2pdf`.
-The installer downloads the zipped `.app`, copies it to `/Applications`, and
-strips the Gatekeeper quarantine flag.
+Use the name of the app you want, or `devset` for the six developer tools. The script checks each download
+against its published checksum, puts the app in your Applications folder and never asks for your password.
 
-## Checksums
-
-[SHA256SUMS.txt](https://github.com/AkshatNaruka/trexoo-tools/releases/download/v2.0.0/SHA256SUMS.txt)
-
-## Website
-
-Next.js 15 app in this repo. Routes: `/` studio, `/products` catalog, each tool
-at `/<slug>`, `/downloads` free download index.
-
-```bash
-pnpm install && pnpm dev      # http://localhost:3000
-pnpm build && pnpm start
-```
+The apps are not registered with Apple yet. If you download one in a browser, macOS says it cannot check it.
+The product pages explain what to do.

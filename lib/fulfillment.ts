@@ -1,15 +1,9 @@
-import type { Product } from "./products";
-import { curlCommandFor, downloadUrlFor, zipUrlFor } from "./downloads";
+import { KEY_FROM_DODO } from "./commerce";
+import { curlCommandFor, downloadUrlFor, unblockCommandFor } from "./downloads";
+import { keysOf, NOTARISED, type Product } from "./products";
+import { SITE_URL, SUPPORT_EMAIL } from "./site";
 
-/**
- * Purchase fulfilment: composes and sends the delivery email that carries the
- * license key, the DMG/ZIP download link and the one-line installer command.
- *
- * Uses Resend over plain fetch (no dependency). When RESEND_API_KEY is absent
- * the message is logged instead of sent, so local/dev and pre-launch builds
- * never fail a paid order.
- */
-
+/** Sends the email with the key and the download. Uses Resend over plain fetch. */
 export interface DeliveryPayload {
   product: Product;
   licenseKey: string;
@@ -19,131 +13,103 @@ export interface DeliveryPayload {
 
 export interface DeliveryResult {
   delivered: boolean;
-  transport: "resend" | "logged";
   reason?: string;
 }
 
 const FROM_ADDRESS = process.env.FULFILLMENT_FROM || "Trexoo <licenses@everytools.top>";
-const REPLY_TO = process.env.FULFILLMENT_REPLY_TO || "narukaakshat@gmail.com";
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mac.everytools.top";
+const REPLY_TO = process.env.FULFILLMENT_REPLY_TO || SUPPORT_EMAIL;
 
 function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-export function buildDeliveryEmail(payload: DeliveryPayload): {
-  subject: string;
-  html: string;
-  text: string;
-} {
-  const { product, licenseKey, email } = payload;
-  const dmgOrZip = downloadUrlFor(product.slug);
-  const extension = dmgOrZip.endsWith(".dmg") ? "DMG" : "ZIP";
-  const installCommand = curlCommandFor(product.slug);
-  const libraryUrl = `${SITE_URL}/checkout/success?slug=${encodeURIComponent(product.slug)}&email=${encodeURIComponent(email)}`;
+export function buildDeliveryEmail({ product, licenseKey, orderId }: DeliveryPayload): { subject: string; html: string; text: string } {
+  const { name, includes } = product;
+  const keys = licenseKey === KEY_FROM_DODO ? [] : keysOf(product, licenseKey);
+  const hasKey = keys.length > 0;
+  const support = `${SITE_URL}/support?app=${product.slug}`;
+  const command = curlCommandFor(product.slug), [it, app] = includes ? ["them", "the apps"] : ["it", name];
 
-  const subject = `Your ${product.name} license and download`;
+  const intro = !hasKey
+    ? `Thank you for buying ${name}. Your key comes in a separate email from Dodo Payments, who handled the payment.`
+    : includes ? `Thank you for buying the ${name}. Here are your keys, one for each app.` : `Thank you for buying ${name}. Here is your key.`;
+  const steps = [
+    `If you do not have ${app} yet, open Terminal, paste the line below and press Return. It puts ${it} in your Applications folder.`,
+    product.copy ? `Open the ${includes ? "app's" : name} menu, choose License and paste the key.` : `Paste the key when ${name} asks for it.`
+  ];
+  const unblock = NOTARISED || includes ? "" : `If you download it in a browser, macOS says it cannot check the app, because we are not in Apple's paid program yet. This line tells your Mac that you trust it: ${unblockCommandFor(product.slug)}`;
+  const downloads = (includes ? keys.map((k) => k.app) : [product]).map((p) => ({ name: p.name, url: downloadUrlFor(p.slug) }));
+  const keep = `${keys.length > 1 ? "The keys do not expire and work" : "The key does not expire and works"} on every Mac you own. Keep this email.`;
+  const refund = "Not what you hoped for? Reply within 30 days and you get all your money back.";
 
   const text = [
-    `Thanks for buying ${product.name}.`,
-    ``,
-    `License key:`,
-    licenseKey,
-    ``,
-    `Download (${extension}):`,
-    dmgOrZip,
-    ``,
-    `Scriptable install (installs to /Applications):`,
-    installCommand,
-    ``,
-    `ZIP build if you prefer a manual copy:`,
-    zipUrlFor(product.slug),
-    ``,
-    `No activation required: drag ${product.name} to Applications and it runs fully. The key is your receipt, not a lock. If you want the app to show your copy as licensed, paste it in the License tab; it is checked offline and never expires.`,
-    ``,
-    `The key covers every personal Mac you own.`,
-    ``,
-    `Re-download any time: ${libraryUrl}`,
-    ``,
-    `Questions: just reply to this email.`,
-    ``,
-    `Trexoo`,
-    SITE_URL,
-    ``,
-    `Order reference: ${payload.orderId}`
+    intro,
+    ...keys.flatMap(({ app, key }) => (includes ? ["", app.name, key] : ["", key])),
+    "",
+    ...steps.map((step, i) => `${i + 1}. ${step}`),
+    "",
+    command,
+    "",
+    ...downloads.map((d) => `${includes ? `Download ${d.name}` : "Download"}: ${d.url}`),
+    ...(unblock ? ["", unblock] : []),
+    "",
+    hasKey ? `${keep} If you lose it, we can send it again: ${support}` : `If the key has not arrived after ten minutes, reply to this email.`,
+    "",
+    refund,
+    "",
+    "Trexoo",
+    `Order ${orderId}`
   ].join("\n");
 
+  const p = (content: string) => `<p style="margin:0 0 20px;font-size:16px;line-height:1.55;color:#1d1d1f">${content}</p>`;
+  const code = (content: string) => `<p style="margin:0 0 24px;padding:16px;background:#f5f5f7;border-radius:10px;font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.5;word-break:break-all;color:#1d1d1f">${escapeHtml(content)}</p>`;
+  const link = (url: string, words: string) => `<a href="${escapeHtml(url)}" style="color:#1d1d1f">${escapeHtml(words)}</a>`;
   const html = `<!doctype html>
-<html><body style="margin:0;padding:0;background:#0b0b0c;color:#f2f2f3;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
-  <div style="max-width:560px;margin:0 auto;padding:40px 24px">
-    <p style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8a8a90;margin:0 0 18px">Trexoo · Purchase confirmed</p>
-    <h1 style="font-size:26px;line-height:1.25;margin:0 0 10px;font-weight:600">Your ${escapeHtml(product.name)} license</h1>
-    <p style="color:#a8a8ae;margin:0 0 28px;font-size:15px;line-height:1.6">Thanks for buying. Everything you need is below.</p>
+<html lang="en"><body style="margin:0;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+<div style="max-width:540px;margin:0 auto;padding:40px 24px">
+${p(escapeHtml(intro))}
+${keys.map(({ app, key }) => (includes ? `<p style="margin:0 0 8px;font-size:16px;font-weight:600;color:#1d1d1f">${escapeHtml(app.name)}</p>` : "") + code(key)).join("\n")}
+<ol style="margin:0 0 16px;padding-left:22px;font-size:16px;line-height:1.55;color:#1d1d1f">${steps.map((step) => `<li style="margin:0 0 8px">${escapeHtml(step)}</li>`).join("")}</ol>
+${code(command)}
+${includes
+    ? p(`Or download them one by one: ${downloads.map((d) => link(d.url, d.name)).join(", ")}.`)
+    : `<p style="margin:0 0 28px"><a href="${escapeHtml(downloads[0].url)}" style="display:inline-block;padding:12px 20px;border-radius:10px;background:${product.copy?.accent ?? "#1d1d1f"};color:#ffffff;font-size:16px;font-weight:600;text-decoration:none">Download ${escapeHtml(name)}</a></p>`}
+${unblock ? p(escapeHtml(unblock)) : ""}
+${p(hasKey ? `${keep} If you lose it, ${link(support, "we can send it again")}.` : "If the key has not arrived after ten minutes, reply to this email.")}
+${p(refund)}
+<p style="margin:0;font-size:13px;color:#6e6e73">Trexoo. Order ${escapeHtml(orderId)}</p>
+</div></body></html>`;
 
-    <p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a8a90;margin:0 0 8px">License key</p>
-    <div style="background:#17171a;border:1px solid #26262b;border-radius:10px;padding:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word-break:break-all;color:#ffffff;margin:0 0 28px">${escapeHtml(licenseKey)}</div>
-
-    <p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a8a90;margin:0 0 8px">Download · ${extension}</p>
-    <p style="margin:0 0 28px"><a href="${escapeHtml(dmgOrZip)}" style="display:inline-block;background:#ffffff;color:#0b0b0c;text-decoration:none;font-weight:600;font-size:14px;padding:12px 20px;border-radius:8px">Download ${escapeHtml(product.name)}.${extension.toLowerCase()}</a></p>
-
-    <p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a8a90;margin:0 0 8px">Or install from Terminal</p>
-    <div style="background:#17171a;border:1px solid #26262b;border-radius:10px;padding:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word-break:break-all;color:#ffffff;margin:0 0 28px">${escapeHtml(installCommand)}</div>
-
-    <p style="color:#a8a8ae;font-size:14px;line-height:1.7;margin:0 0 16px">No activation required. Drag ${escapeHtml(product.name)} to Applications and it runs fully. The key is your receipt, not a lock.</p>
-    <p style="color:#a8a8ae;font-size:14px;line-height:1.7;margin:0 0 16px">Want the app to show your copy as licensed? Paste the key in the License tab. Offline check, never expires, covers every personal Mac you own.</p>
-    <p style="color:#a8a8ae;font-size:14px;line-height:1.7;margin:0 0 28px"><a href="${escapeHtml(libraryUrl)}" style="color:#ffffff">Re-download any time</a> · <a href="${escapeHtml(zipUrlFor(product.slug))}" style="color:#ffffff">ZIP build</a></p>
-
-    <p style="color:#6f6f76;font-size:12px;line-height:1.6;margin:0">Order ${escapeHtml(payload.orderId)} · Reply to this email for support.</p>
-  </div>
-</body></html>`;
-
-  return { subject, html, text };
+  return { subject: hasKey ? `Your ${name} ${includes ? "keys" : "key"}` : `Your ${name} download`, html, text };
 }
 
 export async function sendDeliveryEmail(payload: DeliveryPayload): Promise<DeliveryResult> {
   const apiKey = process.env.RESEND_API_KEY;
-  const message = buildDeliveryEmail(payload);
-
+  const { subject, html, text } = buildDeliveryEmail(payload);
   if (!apiKey) {
-    console.log(
-      `[fulfillment] No RESEND_API_KEY. Delivery email for ${payload.email} (${payload.product.slug}) not sent.\n` +
-        `[fulfillment] License: ${payload.licenseKey}\n[fulfillment] Download: ${downloadUrlFor(payload.product.slug)}`
-    );
-    return { delivered: false, transport: "logged", reason: "RESEND_API_KEY not configured" };
+    console.error(`[fulfillment] RESEND_API_KEY is not set. Order ${payload.orderId} was not emailed.`);
+    return { delivered: false, reason: "RESEND_API_KEY not configured" };
   }
 
+  // The local checkout test reads the email from a stand-in. Ignored in production.
+  const api = (process.env.NODE_ENV !== "production" && process.env.RESEND_TEST_BASE_URL) || "https://api.resend.com";
   try {
-    const res = await fetch("https://api.resend.com/emails", {
+    const res = await fetch(`${api}/emails`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({
-        from: FROM_ADDRESS,
-        to: [payload.email],
-        reply_to: REPLY_TO,
-        subject: message.subject,
-        html: message.html,
-        text: message.text
-      })
+      body: JSON.stringify({ from: FROM_ADDRESS, to: [payload.email], reply_to: REPLY_TO, subject, html, text })
     });
-
     if (!res.ok) {
-      const detail = await res.text();
-      console.error(`[fulfillment] Resend rejected delivery (${res.status}): ${detail}`);
-      return { delivered: false, transport: "resend", reason: `resend ${res.status}` };
+      console.error(`[fulfillment] Resend refused order ${payload.orderId} (${res.status}): ${await res.text()}`);
+      return { delivered: false, reason: `resend ${res.status}` };
     }
-
-    console.log(`[fulfillment] Delivered ${payload.product.slug} to ${payload.email} (order ${payload.orderId})`);
-    return { delivered: true, transport: "resend" };
+    return { delivered: true };
   } catch (error) {
     const reason = error instanceof Error ? error.message : "unknown error";
-    console.error(`[fulfillment] Delivery failed: ${reason}`);
-    return { delivered: false, transport: "resend", reason };
+    console.error(`[fulfillment] Order ${payload.orderId} was not emailed: ${reason}`);
+    return { delivered: false, reason };
   }
 }

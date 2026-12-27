@@ -1,60 +1,72 @@
 import { Metadata } from "next";
-import { TrexooStudioHome } from "@/components/home/TrexooStudioHome";
+import { Faq, JsonLd, Shell } from "@/components/store/Shell";
+import { CategoryFilter, ToolGallery } from "@/components/store/ToolList";
+import { GENERAL_FAQS } from "@/lib/faqs";
+import { FREE_TOOLS } from "@/lib/free-tools";
+import { formatUSD, getProductBySlug, PRODUCTS } from "@/lib/products";
+import { SHOTS } from "@/lib/shots";
+import { SITE_URL } from "@/lib/site";
+
+const prices = PRODUCTS.filter((p) => !p.draft).map((p) => p.priceUSD);
+const lead = `Each one does a single job well. Try any of them for free. If you like it, pay once, from ${formatUSD(Math.min(...prices))} to ${formatUSD(Math.max(...prices))}.`;
 
 export const metadata: Metadata = {
-  title: "Trexoo — 13 Native macOS Utilities · Owned Forever",
-  description:
-    "Independent macOS software studio. Thirteen single-purpose native Swift utilities sold individually ($2.99–$14.99 once). Zero subscriptions, 100% offline.",
-  alternates: {
-    canonical: "https://mac.everytools.top",
-  },
-  openGraph: {
-    title: "Trexoo — 13 Native macOS Utilities · Owned Forever",
-    description:
-      "Thirteen standalone native Mac utilities. Zero subscriptions, 100% offline execution.",
-    url: "https://mac.everytools.top",
-    siteName: "Trexoo",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Trexoo — 13 Native macOS Utilities · Owned Forever",
-    description:
-      "Small, sharp macOS tools written in Swift. Pay $2.99 to $14.99 once and own forever.",
-  },
+  title: "Small Mac apps you buy once | Trexoo",
+  description: lead,
+  alternates: { canonical: SITE_URL }
 };
 
+/** The two apps at the top. The list below shows the others. */
+const LEAD = ["imageshrink", "spaceex"];
+
 export default function HomePage() {
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Trexoo",
-    url: "https://mac.everytools.top",
-    description:
-      "Independent technology studio crafting standalone native macOS utilities with zero subscriptions.",
-    logo: "https://mac.everytools.top/icon.png",
-    sameAs: ["https://x.com/trexooai"],
-  };
-
-  const websiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Trexoo",
-    url: "https://mac.everytools.top",
-    description: "13 standalone native macOS utilities sold individually for life.",
-  };
-
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-      />
-      <TrexooStudioHome />
-    </>
+    <Shell>
+      <section className="st-in st-hero">
+        <h1>Small Mac apps you buy once</h1>
+        <p className="st-lead">{lead}</p>
+        <div className="st-row"><a className="st-btn" href="#apps">See the apps</a></div>
+        <div className="st-lead2">
+          {LEAD.map((slug, i) => {
+            const p = getProductBySlug(slug)!;
+            return (
+              <a key={slug} href={`/${slug}`} style={{ "--tint": p.copy!.accent } as React.CSSProperties}>
+                <img src={`/images/shots/${slug}.webp`} alt={p.copy!.pictureAlt} width={SHOTS[slug][0] / 2} height={SHOTS[slug][1] / 2} fetchPriority={i ? undefined : "high"} />
+                <strong>{p.name}</strong>
+                <span>{p.line}. {formatUSD(p.priceUSD)} once.</span>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="st-in" id="apps">
+        <h2>More apps</h2>
+        <CategoryFilter />
+        <ToolGallery tools={PRODUCTS.filter((p) => !LEAD.includes(p.slug))} />
+      </section>
+
+      <section className="st-in">
+        <h2>Need it only once?</h2>
+        <p className="st-soft" style={{ margin: "-14px 0 20px" }}>These are free and run in your browser. Nothing is uploaded.</p>
+        <div className="st-filter">{FREE_TOOLS.map((t) => <a key={t.slug} href={`/free/${t.slug}`}>{t.name}</a>)}</div>
+      </section>
+
+      <section className="st-in">
+        <h2>The same with every app</h2>
+        <div className="st-features four">
+          <div><h3>One price</h3><p>No subscription and no upgrade fees. Updates are included.</p></div>
+          <div><h3>Your files stay with you</h3><p>The apps do their work on your Mac. There are no accounts and no uploads.</p></div>
+          <div><h3>30 days to change your mind</h3><p>Send one email and you get all your money back.</p></div>
+          <div><h3>A person answers</h3><p>The maker of the apps reads every message.</p></div>
+        </div>
+      </section>
+
+      <section className="st-in">
+        <h2>Questions</h2>
+        <Faq items={GENERAL_FAQS} />
+      </section>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "ItemList", itemListElement: PRODUCTS.filter((p) => !p.draft).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/${p.slug}` })) }} />
+    </Shell>
   );
 }

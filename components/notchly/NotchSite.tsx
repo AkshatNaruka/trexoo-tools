@@ -1,6 +1,7 @@
 "use client";
 
 import { downloadUrlFor } from "@/lib/downloads";
+import { NOTCHLY_CHECKOUT_HREF, NOTCHLY_PRICE } from "./catalog";
 import { useEffect, useRef } from "react";
 import "./island.css";
 import {
@@ -72,7 +73,7 @@ export default function NotchSite() {
               <rect width="26" height="14" rx="7" />
               <circle cx="13" cy="7" r="2.4" fill="#fff" opacity=".9" />
             </svg>
-            A Dynamic Island for your Mac • $9.99 Standalone
+            A Dynamic Island for your Mac • {NOTCHLY_PRICE} Standalone
           </span>
           <h1 className="reveal">
             Your Mac&rsquo;s smallest part,
@@ -85,8 +86,8 @@ export default function NotchSite() {
             focus sessions and more. <strong>Nothing leaves your Mac.</strong>
           </p>
           <div className="cta-row reveal">
-            <a className="btn" href="/checkout?product=notchly">
-              Get Notchly Pro — $9.99
+            <a className="btn" href={NOTCHLY_CHECKOUT_HREF}>
+              Get Notchly Pro — {NOTCHLY_PRICE}
             </a>
             <a className="btn ghost" href={downloadUrlFor("notchly")} download>
               Download macOS .zip
