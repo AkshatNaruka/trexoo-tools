@@ -220,12 +220,17 @@ export function getProductFaqs(product: Product): ProductFAQ[] {
     );
   }
   if (!NOTARISED) faqs.push(WARNING_FAQ);
-  faqs.push({ question: "What if I do not like it?", answer: "Write to us within 30 days of buying and you get all your money back." });
+  faqs.push(REFUND_FAQ);
   return faqs;
 }
 
 /** Set to true once the builds are signed with an Apple Developer ID and notarised. Removes the help about warnings. */
 export const NOTARISED = false;
+
+export const REFUND_FAQ: ProductFAQ = {
+  question: "Can I get a refund?",
+  answer: "No. All sales are final, so please try it for free first. If your key does not arrive, you are charged twice or the app does not do what its page says, write to us and we will put it right."
+};
 
 /** Said the same way everywhere, because it is the first thing a careful person asks. */
 export const WARNING_FAQ: ProductFAQ = {

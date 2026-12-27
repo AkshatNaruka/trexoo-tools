@@ -68,7 +68,7 @@ export function ToolPage({ product }: { product: Product }) {
           <div className="st-buy">
             <div>
               <h2 className="price">{formatUSD(product.priceUSD)} <small>once</small></h2>
-              <p style={{ marginTop: 14 }}>{set ? `One by one the six apps cost ${formatUSD(priceApart(product))}. You get a key for each. They work on every Mac you own, with updates.` : "One key for every Mac you own, with updates."} Your money back within 30 days if it is not for you.</p>
+              <p style={{ marginTop: 14 }}>{set ? `One by one the six apps cost ${formatUSD(priceApart(product))}. You get a key for each. They work on every Mac you own, with updates.` : "One key for every Mac you own, with updates."} All sales are final, so try it first.</p>
               <Actions product={product} />
             </div>
             <div>

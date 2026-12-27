@@ -661,7 +661,7 @@ export function DedicatedToolSite({ product }: DedicatedToolSiteProps) {
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "0.88rem", color: "#ffffff" }}>
               <CheckCircle2 size={16} color="var(--accent-emerald)" />
-              <span>14-day 100% money-back guarantee, no questions asked</span>
+              <span>Try it before you pay. All sales are final</span>
             </div>
           </div>
 

@@ -7,7 +7,7 @@ import { SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Support | Trexoo",
-  description: "Get help with a Trexoo app, find a lost key or ask for a refund.",
+  description: "Get help with a Trexoo app or find a lost key.",
   alternates: { canonical: `${SITE_URL}/support` }
 };
 

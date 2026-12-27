@@ -4,7 +4,7 @@ import { SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Refunds | Trexoo",
-  description: "All your money back within 30 days of buying.",
+  description: "All sales are final. Try an app for free before you buy it.",
   alternates: { canonical: `${SITE_URL}/refund` }
 };
 
@@ -14,13 +14,13 @@ export default function RefundPage() {
       <section className="st-in st-hero">
         <div className="st-doc">
           <h1>Refunds</h1>
-          <p className="st-lead">If an app is not right for you, write to us within 30 days of buying and you get all your money back.</p>
-          <h2>How to ask</h2>
-          <p>Reply to the email with your key, or write to <a className="st-link" href={`mailto:${SUPPORT_EMAIL}?subject=Refund`}>{SUPPORT_EMAIL}</a> from the address you bought with. You do not have to give a reason, but telling us what was missing helps us improve the app.</p>
-          <h2>What happens next</h2>
-          <p>We ask Dodo Payments, who handled your payment, to return it to the card or account you paid with. Your bank decides how many days it takes to appear. Please stop using the key after that.</p>
-          <h2>After 30 days</h2>
-          <p>If an app stops working for you because of a fault of ours, write to us anyway. We will fix it or find a fair answer. Nothing here limits the rights you have under the law where you live.</p>
+          <p className="st-lead">All sales are final. We do not give money back if you change your mind, so please try an app first.</p>
+          <h2>Try before you buy</h2>
+          <p>Most apps work fully for 7 days, with no account and no card. SpaceEX scans your Mac and shows you everything for free, and asks for a key only when you want it to clean. That is enough time to see if an app is right for you.</p>
+          <h2>If something is wrong</h2>
+          <p>Write to <a className="st-link" href={`mailto:${SUPPORT_EMAIL}?subject=Problem with my order`}>{SUPPORT_EMAIL}</a> if your key did not arrive, you were charged twice, or an app does not do what its page says. We will put it right.</p>
+          <h2>Your rights</h2>
+          <p>Dodo Payments sells you the app and handles the payment, so its buyer terms apply too. Nothing here limits the rights you have under the law where you live.</p>
         </div>
       </section>
     </Shell>

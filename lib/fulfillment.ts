@@ -40,7 +40,7 @@ export function buildDeliveryEmail({ product, licenseKey, orderId }: DeliveryPay
   const unblock = NOTARISED || includes ? "" : `If you download it in a browser, macOS says it cannot check the app, because we are not in Apple's paid program yet. This line tells your Mac that you trust it: ${unblockCommandFor(product.slug)}`;
   const downloads = (includes ? keys.map((k) => k.app) : [product]).map((p) => ({ name: p.name, url: downloadUrlFor(p.slug) }));
   const keep = `${keys.length > 1 ? "The keys do not expire and work" : "The key does not expire and works"} on every Mac you own. Keep this email.`;
-  const refund = "Not what you hoped for? Reply within 30 days and you get all your money back.";
+  const help = "If something does not work, reply to this email and we will put it right.";
 
   const text = [
     intro,
@@ -55,7 +55,7 @@ export function buildDeliveryEmail({ product, licenseKey, orderId }: DeliveryPay
     "",
     hasKey ? `${keep} If you lose it, we can send it again: ${support}` : `If the key has not arrived after ten minutes, reply to this email.`,
     "",
-    refund,
+    help,
     "",
     "Trexoo",
     `Order ${orderId}`
@@ -76,7 +76,7 @@ ${includes
     : `<p style="margin:0 0 28px"><a href="${escapeHtml(downloads[0].url)}" style="display:inline-block;padding:12px 20px;border-radius:10px;background:${product.copy?.accent ?? "#1d1d1f"};color:#ffffff;font-size:16px;font-weight:600;text-decoration:none">Download ${escapeHtml(name)}</a></p>`}
 ${unblock ? p(escapeHtml(unblock)) : ""}
 ${p(hasKey ? `${keep} If you lose it, ${link(support, "we can send it again")}.` : "If the key has not arrived after ten minutes, reply to this email.")}
-${p(refund)}
+${p(help)}
 <p style="margin:0;font-size:13px;color:#6e6e73">Trexoo. Order ${escapeHtml(orderId)}</p>
 </div></body></html>`;
 

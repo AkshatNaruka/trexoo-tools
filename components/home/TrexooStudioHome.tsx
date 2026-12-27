@@ -780,7 +780,7 @@ export function TrexooStudioHome() {
                   Support
                 </a>
                 <Link href="/#faq" style={{ color: "rgba(255,255,255,0.78)", textDecoration: "none" }}>
-                  Refund policy (30-day)
+                  Refund policy
                 </Link>
                 <Link href="/content" style={{ color: "rgba(255,255,255,0.78)", textDecoration: "none" }}>
                   Legal &amp; policies

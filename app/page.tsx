@@ -57,7 +57,7 @@ export default function HomePage() {
         <div className="st-features four">
           <div><h3>One price</h3><p>No subscription and no upgrade fees. Updates are included.</p></div>
           <div><h3>Your files stay with you</h3><p>The apps do their work on your Mac. There are no accounts and no uploads.</p></div>
-          <div><h3>30 days to change your mind</h3><p>Send one email and you get all your money back.</p></div>
+          <div><h3>Try it before you pay</h3><p>Use an app for free first, with no account and no card. All sales are final.</p></div>
           <div><h3>A person answers</h3><p>The maker of the apps reads every message.</p></div>
         </div>
       </section>

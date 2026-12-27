@@ -12,7 +12,7 @@ const buying = `## Buying
 - Each app is sold on its own, for one payment. There are no subscriptions.${tools.some((p) => p.includes) ? " The six developer tools can also be bought together as a set." : ""} Prices are in US dollars. Tax is added where required.
 - Apps marked "7 days free" work fully for 7 days without an account or a card.
 - The key arrives by email after payment. One key is for one person, on every Mac they use.
-- All money back within 30 days: ${SITE_URL}/refund
+- All sales are final, so people should try an app first: ${SITE_URL}/refund
 - Dodo Payments is the merchant of record. To buy, a person opens ${SITE_URL}/checkout?product=SLUG
 ${NOTARISED ? "" : "- The apps are not notarised by Apple. The install command on each page avoids the macOS warning and checks the published checksum first. People who download in a browser click Open Anyway in System Settings, Privacy & Security.\n"}- Support: ${SUPPORT_EMAIL}`;
 

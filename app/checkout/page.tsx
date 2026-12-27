@@ -36,7 +36,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
             <ul className="st-ticks" style={{ marginTop: 26 }}>
               <li>Your {product.includes ? "six keys arrive" : "key arrives"} by email, a moment after you pay.</li>
               <li>Updates are included. There is no subscription.</li>
-              <li>All your money back within 30 days. <a className="st-link" href="/refund">How refunds work</a></li>
+              <li>All sales are final. {product.copy?.trial === false ? "Scan for free" : "Try it free"} before you pay. <a className="st-link" href="/refund">Read more</a></li>
             </ul>
           </div>
           <div className="st-demo">
