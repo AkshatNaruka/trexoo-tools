@@ -1,3 +1,4 @@
+import UmamiTracker from "./UmamiTracker";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { JsonLd } from "@/components/store/Shell";
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <JsonLd data={organization} />
         {children}
+        <UmamiTracker />
       </body>
     </html>
   );
