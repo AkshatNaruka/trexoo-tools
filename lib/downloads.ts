@@ -6,8 +6,8 @@
  * Every link here is a direct download URL that works from any host.
  */
 
-/** The release with the redesigned tools. Upload its files before deploying the site. */
-export const RELEASE_TAG = "v2.1.0";
+/** The release with the current apps. Upload its files before deploying the site. */
+export const RELEASE_TAG = "v2.2.0";
 /** Notchly did not change, so it stays on the earlier release. */
 const PREVIOUS_RELEASE_TAG = "v2.0.0";
 export const RELEASE_REPO = "AkshatNaruka/trexoo-tools";
@@ -44,12 +44,20 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
       sha256: "f6d016f6af448636fd484d3016291bc2ea60a0cb85d1214f9b27d25946aedb6b",
     },
   },
+  captionwala: {
+    slug: "captionwala",
+    name: "CaptionWala",
+    zip: {
+      file: "CaptionWala.zip",
+      sha256: "4ad16d5974b1a00da8bd43fba4d5831dbd29a0c41dc9305df102e5dcf5ccec4d",
+    },
+  },
   spaceex: {
     slug: "spaceex",
     name: "SpaceEX",
     zip: {
       file: "SpaceEX.zip",
-      sha256: "baab3a3faadd97bed5f549e4f074e5d502c62b902b785e806b2a0b263e696636",
+      sha256: "bb4c4793c845c2cfaade2eff642d1e16db66b77eb456bc8fc81ed2c14e80ec8e",
     },
   },
   notchly: {
@@ -69,7 +77,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "PortPilot",
     zip: {
       file: "PortPilot.zip",
-      sha256: "4e2c6816d4dfcf773e8a9a6fc399c51b010ca0e459ddfe5bcfaa7c1314fc283a",
+      sha256: "438b8eb180919f19578eb54c9518affc8624ab6013852439cb4501b1b057f054",
     },
   },
   jsonlens: {
@@ -77,7 +85,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "JSONLens",
     zip: {
       file: "JSONLens.zip",
-      sha256: "fc6e3450c447d429376923e55bf02bae374675d2dfe792cf60ab0c057094c2df",
+      sha256: "1cfb953dddb2364aed02c5d0fd09c7136b62f9c51eb1f74b51e9b73904c8b10a",
     },
   },
   hashcheck: {
@@ -85,7 +93,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "HashCheck",
     zip: {
       file: "HashCheck.zip",
-      sha256: "729207c305df7d0d928f8aafae8d9c30a3623be89f30d593615b59342b683197",
+      sha256: "0253c48a137ad34206bf8d37895038676e58dfcb31bbf431e46dfe47f2466bd8",
     },
   },
   timestamp: {
@@ -93,7 +101,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "Timestamp",
     zip: {
       file: "Timestamp.zip",
-      sha256: "f9ff048ddea700ca0afd7e2cec94941ab9c0f7d2fd964e2d7f6cba7e10cf38fb",
+      sha256: "a68f86d375275c67c6c2de8e28168fa9f6dd3dbf70257fc34c88771ce2d116da",
     },
   },
   subnetmate: {
@@ -101,7 +109,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "SubnetMate",
     zip: {
       file: "SubnetMate.zip",
-      sha256: "0b224c0676fc7e10705352261c4104db605a718562c2121e79b858bba22b2084",
+      sha256: "2543d5fd9d6a6db6064e5310428ece51aed9539ef1e6fc70c2d575603fbc9b44",
     },
   },
   textdiff: {
@@ -109,7 +117,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "TextDiff",
     zip: {
       file: "TextDiff.zip",
-      sha256: "5201dd284699238878ef84a2f64dad27cb5dcb761658b12729c45b895150014d",
+      sha256: "114299938636a1bae81fef9046979f646e73b734ba64d57c01d7138682250f33",
     },
   },
   datecalc: {
@@ -117,7 +125,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "DateCalc",
     zip: {
       file: "DateCalc.zip",
-      sha256: "1b1d4573b61518e00192a956623e3b92174c32e5bf641fc13ebaecfc42997654",
+      sha256: "722a575c388c8a9df06baa5778e4ce73279b914c35b95a61ddf3f28d8664bc90",
     },
   },
   margincalc: {
@@ -125,7 +133,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "MarginCalc",
     zip: {
       file: "MarginCalc.zip",
-      sha256: "33fdcc3def99f202db2c39c609c658f92d607fec03a1b8aca0b635393b62c4ea",
+      sha256: "d92d96b6acf1a34c9d2b67d88d608ced202c03e96bf46bb5a5a2597d7c962261",
     },
   },
   qrforge: {
@@ -133,7 +141,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "QRForge",
     zip: {
       file: "QRForge.zip",
-      sha256: "13d87e34722491dd00962089c98ca51684346298602e789b5b7cdb70f1ddcadb",
+      sha256: "5d27ecf9cb0ad9b297eccf8c383146f5f05aead3435c4e6ae3615493b4aeec9e",
     },
   },
   imageshrink: {
@@ -141,7 +149,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "ImageShrink",
     zip: {
       file: "ImageShrink.zip",
-      sha256: "9ab8436a848f0069f49b835ccb35aa25718370191949bf4693f8a1e0733322af",
+      sha256: "70a144eeff393de22dd0d6dec4374f0f1cddc6578b2b80905baa878336cdef6d",
     },
   },
   images2pdf: {
@@ -149,7 +157,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "Images2PDF",
     zip: {
       file: "Images2PDF.zip",
-      sha256: "2d09a99648b03b6bfde943152ea649ff9f5cf6be8f496c171ac3405ad720b905",
+      sha256: "32bf033155736bc3f6f05b66f0e097ffada6ce919f12f0769d3ad88ff251a8ca",
     },
   },
 };

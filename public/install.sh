@@ -12,7 +12,7 @@
 
 set -euo pipefail
 
-# Notchly did not change in v2.1.0, so its file is on the earlier release.
+# Notchly did not change, so its file is on the earlier release.
 RELEASES="https://github.com/AkshatNaruka/trexoo-tools/releases/download"
 INSTALL_DIR="${TREXOO_INSTALL_DIR:-/Applications}"
 
@@ -42,10 +42,14 @@ install_one() {
     qrforge)          name="QRForge" ;;
     imageshrink)      name="ImageShrink" ;;
     images2pdf)       name="Images2PDF" ;;
+    captionwala)      name="CaptionWala" ;;
     glowcue)          name="GlowCue" ;;
-    *) fail "Unknown tool: '$raw'. Available: imageshrink, spaceex, notchly, portpilot, jsonlens, hashcheck, timestamp, subnetmate, textdiff, datecalc, margincalc, qrforge, images2pdf, and devset for the six developer tools" ;;
+    *) fail "Unknown tool: '$raw'. Available: imageshrink, spaceex, captionwala, notchly, portpilot, jsonlens, hashcheck, timestamp, subnetmate, textdiff, datecalc, margincalc, qrforge, images2pdf, and devset for the six developer tools" ;;
   esac
-  base="$RELEASES/v2.1.0"
+  if [[ "$name" == "CaptionWala" ]]; then
+    [[ "$(uname -m)" == "arm64" && "$(sw_vers -productVersion | cut -d. -f1)" -ge 26 ]] || fail "CaptionWala needs macOS 26 or later on a Mac with Apple silicon, so it was not installed."
+  fi
+  base="$RELEASES/v2.2.0"
   [[ "$name" == "Notchly" ]] && base="$RELEASES/v2.0.0"
   base="${TREXOO_DOWNLOAD_BASE:-$base}"
 

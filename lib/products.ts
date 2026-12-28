@@ -76,6 +76,7 @@ function tool(slug: string, name: string, category: Product["category"], priceUS
 const ALL_PRODUCTS: Product[] = [
   tool("imageshrink", "ImageShrink", "Media & Privacy", 9.99, "pdt_0NtaFopNYIV1pLDEKKrZK", "file-image"),
   tool("spaceex", "SpaceEX", "macOS Utilities", 9.99, "pdt_0NtaFo50zyGzOP3XTRr9T", "hard-drive"),
+  tool("captionwala", "CaptionWala", "Media & Privacy", 9.99, "pdt_0Nv350h9B78v9iRbmAKnz", "captions"),
   {
     slug: "notchly",
     name: "Notchly",

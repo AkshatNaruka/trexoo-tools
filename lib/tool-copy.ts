@@ -254,6 +254,34 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
     ],
     limits: ["It does not recognise text in scans.", "It makes PDFs. It does not edit or join existing ones."]
   },
+  captionwala: {
+    trial: true,
+    version: "1.0.0",
+    os: "macOS 26 or later, Apple silicon",
+    headline: "Hinglish captions for your videos",
+    lead: "Speak the way you normally do. CaptionWala writes it as “photo ko yahan dalo”, in English letters, and puts it on the video. Your video never leaves your Mac.",
+    accent: "#b83263",
+    pictureAlt: "CaptionWala with an upright video, its Hinglish captions in a list and on a timeline, and choices for the look.",
+    features: [
+      { title: "Hindi and English in one sentence", text: "English words stay English. Hindi is written the way people type it." },
+      { title: "Each word lights up as you say it", text: "Fifteen looks to start from. Change the font, color, size and place, and save your own." },
+      { title: "Fix a word by typing", text: "Click a caption and correct it. Teach the dictionary your name or brand once." },
+      { title: "Move, split and time them", text: "Drag captions on a timeline, or move them away from a face for part of the video." },
+      { title: "Several videos at once", text: "Drop in a week of reels, give them the same look and export them together." },
+      { title: "For your editor too", text: "Save an SRT, VTT or text file, or the captions alone on a clear background." }
+    ],
+    limits: [
+      "It does not write full stops or commas in Hinglish.",
+      "It gets most words right, not all. Loud music, noise and very fast talk lead to more mistakes, so read the captions before you post.",
+      "It adds captions. It does not cut or join videos."
+    ],
+    faqs: [
+      { question: "How accurate is it?", answer: "We tried it on 58 public recordings of people teaching in Hinglish. It got about 93 of every 100 words right. Your own voice, microphone and topic will differ, so try it on your videos during the free week." },
+      { question: "Does it need the internet?", answer: "Only once, when macOS downloads Apple's speech files for your language. After that it works offline. Your video is not uploaded." },
+      { question: "Can it do other languages?", answer: "Yes, every language Apple's speech recognition offers on your Mac, English included. We have only measured Hinglish." },
+      { question: "Is it built on open source?", answer: "Yes. It grew from Captioner, a free and open source app by Stephen Robles. We added Hinglish as the starting point, a cleaner spelling of common Hindi words and our support. The MIT licence of Captioner comes with the app." }
+    ]
+  },
   glowcue: {
     trial: true,
     version: "1.0.0",

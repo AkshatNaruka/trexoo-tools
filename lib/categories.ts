@@ -31,10 +31,10 @@ export const CATEGORIES: CategoryMeta[] = [
   },
   {
     slug: "media-privacy",
-    name: "Photos and QR codes",
-    tagline: "Tools for photos and QR codes",
-    description: "Make photos smaller, remove the location hidden inside them, and create QR codes that never expire.",
-    productSlugs: ["imageshrink", "qrforge", "images2pdf"]
+    name: "Photos, video and QR codes",
+    tagline: "Tools for photos, video and QR codes",
+    description: "Put Hinglish captions on videos, make photos smaller, remove the location hidden inside them, and create QR codes that never expire.",
+    productSlugs: ["captionwala", "imageshrink", "qrforge", "images2pdf"]
   },
   {
     slug: "file-documents",

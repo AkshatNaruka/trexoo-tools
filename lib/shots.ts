@@ -1,5 +1,6 @@
 /** Pixel size of each picture in public/images/shots. They are twice the size they are shown at. */
 export const SHOTS: Record<string, [number, number]> = {
+  captionwala: [2160, 1342],
   datecalc: [1720, 1400],
   glowcue: [1720, 1424],
   hashcheck: [1520, 1280],
