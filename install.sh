@@ -25,6 +25,9 @@ info() { echo -e "${BLUE}[info]${NC} $1"; }
 ok()   { echo -e "${GREEN}[ok]${NC} $1"; }
 fail() { echo -e "${RED}[error]${NC} $1"; exit 1; }
 
+# Gives up on a connection that has frozen and tries again, instead of waiting for ever.
+fetch() { curl -fsSL --connect-timeout 15 --speed-time 15 --speed-limit 500 --retry 4 --retry-all-errors "$@"; }
+
 install_one() {
   local raw="$1" tool name base tmp archive expected actual app dest
   tool=$(echo "$raw" | tr '[:upper:]' '[:lower:]')
@@ -56,9 +59,9 @@ install_one() {
   tmp=$(mktemp -d "$TMP_DIR/XXXXXX")
   archive="$tmp/$name.zip"
   info "Downloading $name..."
-  curl -fsSL -o "$archive" "$base/$name.zip" || fail "Could not download $name.zip. Try again, or get it from https://mac.everytools.top/downloads"
+  fetch -o "$archive" "$base/$name.zip" || fail "Could not download $name.zip. Try again, or get it from https://mac.everytools.top/downloads"
 
-  expected=$(curl -fsSL "$base/SHA256SUMS.txt" | awk -v f="$name.zip" '$2 == f { print $1 }') || expected=""
+  expected=$(fetch "$base/SHA256SUMS.txt" | awk -v f="$name.zip" '$2 == f { print $1 }') || expected=""
   [[ -n "$expected" ]] || fail "Could not get the checksum for $name.zip, so it was not installed."
   actual=$(shasum -a 256 "$archive" | cut -d' ' -f1)
   [[ "$actual" == "$expected" ]] || fail "The download does not match its published checksum, so $name was not installed."
