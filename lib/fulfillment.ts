@@ -1,4 +1,5 @@
 import { KEY_FROM_DODO } from "./commerce";
+import { createDownloadToken } from "./download-token";
 import { curlCommandFor, downloadUrlFor, unblockHelpFor } from "./downloads";
 import { keysOf, NOTARISED, type Product } from "./products";
 import { SITE_URL, SUPPORT_EMAIL } from "./site";
@@ -9,6 +10,7 @@ export interface DeliveryPayload {
   licenseKey: string;
   email: string;
   orderId: string;
+  downloadToken?: string;
 }
 
 export interface DeliveryResult {
@@ -23,22 +25,40 @@ function escapeHtml(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-export function buildDeliveryEmail({ product, licenseKey, orderId }: DeliveryPayload): { subject: string; html: string; text: string } {
+export function buildDeliveryEmail({ product, licenseKey, orderId, downloadToken }: DeliveryPayload): { subject: string; html: string; text: string } {
   const { name, includes } = product;
   const keys = licenseKey === KEY_FROM_DODO ? [] : keysOf(product, licenseKey);
   const hasKey = keys.length > 0;
-  const support = `${SITE_URL}/support?app=${product.slug}`;
-  const command = curlCommandFor(product.slug), [it, app] = includes ? ["them", "the apps"] : ["it", name];
+  const support = `${SITE_URL}/support?app=${product.slug}#lost-key`;
+  const isPaidOnly = product.accessModel === "paid-only";
+  const token = isPaidOnly ? (downloadToken ?? createDownloadToken(product.slug, orderId) ?? undefined) : undefined;
+  const command = isPaidOnly && token
+    ? `curl -fsSL "${SITE_URL}/api/install?token=${encodeURIComponent(token)}" | bash`
+    : curlCommandFor(product.slug);
+  const [it, app] = includes ? ["them", "the apps"] : ["it", name];
 
   const intro = !hasKey
     ? `Thank you for buying ${name}. Your key comes in a separate email from Dodo Payments, who handled the payment.`
     : includes ? `Thank you for buying the ${name}. Here are your keys, one for each app.` : `Thank you for buying ${name}. Here is your key.`;
   const steps = [
     `If you do not have ${app} yet, open Terminal, paste the line below and press Return. It puts ${it} in your Applications folder.`,
-    product.copy ? `Open the ${includes ? "app's" : name} menu, choose License and paste the key.` : `Paste the key when ${name} asks for it.`
+    product.slug === "notchly"
+      ? "Open Notchly, go to Settings > License and paste your key."
+      : product.copy ? `Open the ${includes ? "app's" : name} menu, choose License and paste the key.` : `Paste the key when ${name} asks for it.`
   ];
   const unblock = NOTARISED || includes ? "" : `If you download it in a browser, macOS says it cannot check the app, because we are not in Apple's paid program yet. ${unblockHelpFor(product.slug)}`;
-  const downloads = (includes ? keys.map((k) => k.app) : [product]).map((p) => ({ name: p.name, url: downloadUrlFor(p.slug) }));
+  const downloads = (includes ? keys.map((k) => k.app) : [product]).map((p) => {
+    if (isPaidOnly && token) {
+      const qs = includes
+        ? `token=${encodeURIComponent(token)}&app=${encodeURIComponent(p.slug)}`
+        : `token=${encodeURIComponent(token)}`;
+      return { name: p.name, url: `${SITE_URL}/api/download?${qs}` };
+    }
+    return { name: p.name, url: downloadUrlFor(p.slug) };
+  });
+  const linkExpiryNote = isPaidOnly && token
+    ? `Your personal download links stay active for 7 days. Need a fresh link later? Visit ${support}.`
+    : "";
   const keep = `${keys.length > 1 ? "The keys do not expire and work" : "The key does not expire and works"} on every Mac you own. Keep this email.`;
   const help = "If something does not work, reply to this email and we will put it right.";
 
@@ -51,6 +71,7 @@ export function buildDeliveryEmail({ product, licenseKey, orderId }: DeliveryPay
     command,
     "",
     ...downloads.map((d) => `${includes ? `Download ${d.name}` : "Download"}: ${d.url}`),
+    ...(linkExpiryNote ? ["", linkExpiryNote] : []),
     ...(unblock ? ["", unblock] : []),
     "",
     hasKey ? `${keep} If you lose it, we can send it again: ${support}` : `If the key has not arrived after ten minutes, reply to this email.`,
@@ -74,6 +95,7 @@ ${code(command)}
 ${includes
     ? p(`Or download them one by one: ${downloads.map((d) => link(d.url, d.name)).join(", ")}.`)
     : `<p style="margin:0 0 28px"><a href="${escapeHtml(downloads[0].url)}" style="display:inline-block;padding:12px 20px;border-radius:10px;background:${product.copy?.accent ?? "#1d1d1f"};color:#ffffff;font-size:16px;font-weight:600;text-decoration:none">Download ${escapeHtml(name)}</a></p>`}
+${linkExpiryNote ? p(escapeHtml(linkExpiryNote)) : ""}
 ${unblock ? p(escapeHtml(unblock)) : ""}
 ${p(hasKey ? `${keep} If you lose it, ${link(support, "we can send it again")}.` : "If the key has not arrived after ten minutes, reply to this email.")}
 ${p(help)}

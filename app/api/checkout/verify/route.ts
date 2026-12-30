@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { DodoPaymentsService } from "@/lib/dodo";
+import { createDownloadToken } from "@/lib/download-token";
 import { createOrderKeys } from "@/lib/license";
 import { productInPayment } from "@/lib/products";
 
@@ -16,13 +17,14 @@ export async function GET(req: NextRequest) {
     const product = productInPayment(payment);
     if (!product) return NextResponse.json({ status: "unknown" }, { status: 404 });
     const email = maskEmail(payment.customer?.email);
-    if (product.keyFromDodo) return NextResponse.json({ status: "paid", slug: product.slug, email });
-    const licenseKey = createOrderKeys(product, payment.payment_id || paymentId);
+    const resolvedId = payment.payment_id || paymentId;
+    const downloadToken = createDownloadToken(product.slug, resolvedId) ?? undefined;
+    const licenseKey = createOrderKeys(product, resolvedId);
     if (!licenseKey) {
       console.error(`[checkout] Paid order ${paymentId} (${product.slug}) has no key, because license signing does not work.`);
-      return NextResponse.json({ status: "paid", slug: product.slug, email });
+      return NextResponse.json({ status: "paid", slug: product.slug, email, downloadToken });
     }
-    return NextResponse.json({ status: "paid", slug: product.slug, licenseKey, email });
+    return NextResponse.json({ status: "paid", slug: product.slug, licenseKey, email, downloadToken });
   } catch (error) {
     console.error("[checkout] Could not check payment:", error);
     return NextResponse.json({ status: "waiting" }, { status: 502 });

@@ -44,10 +44,10 @@ export default async function ProductPage({ params }: PageProps) {
         description: product.description,
         applicationCategory: product.category === "Developer Tools" ? "DeveloperApplication" : "UtilitiesApplication",
         publisher: { "@type": "Organization", name: "Trexoo", url: SITE_URL },
-        operatingSystem: product.copy?.os ?? "macOS 14 or later",
-        softwareVersion: product.copy?.version || undefined,
+        operatingSystem: product.copy?.os ?? "macOS 13 or later, Apple silicon or Intel",
+        softwareVersion: product.copy?.version || (product.slug === "notchly" ? "1.3.0" : undefined),
         url: `${SITE_URL}/${product.slug}`,
-        downloadUrl: product.draft || product.includes ? undefined : product.downloadUrl,
+        downloadUrl: product.draft || product.accessModel !== "free-pro" ? undefined : product.downloadUrl,
         screenshot: product.image && `${SITE_URL}${product.image}`,
         offers: product.draft || product.paused ? undefined : { "@type": "Offer", price: product.priceUSD.toFixed(2), priceCurrency: "USD", availability: "https://schema.org/InStock" }
       }} />

@@ -1,7 +1,7 @@
 "use client";
 
 import { downloadUrlFor } from "@/lib/downloads";
-import { NOTCHLY_PRICE } from "./catalog";
+import { NOTCHLY_CHECKOUT_HREF, NOTCHLY_PRICE } from "./catalog";
 import { useEffect, useRef } from "react";
 import "./island.css";
 import {
@@ -73,7 +73,7 @@ export default function NotchSite() {
               <rect width="26" height="14" rx="7" />
               <circle cx="13" cy="7" r="2.4" fill="#fff" opacity=".9" />
             </svg>
-            A Dynamic Island for your Mac • {NOTCHLY_PRICE} Standalone
+            A Dynamic Island for your Mac • Free + Pro ({NOTCHLY_PRICE} once)
           </span>
           <h1 className="reveal">
             Your Mac&rsquo;s smallest part,
@@ -81,16 +81,16 @@ export default function NotchSite() {
             <span className="serif">now does the most.</span>
           </h1>
           <p className="sub reveal">
-            Notchly turns the notch into a <strong>Dynamic Island-style hub</strong>: live
-            activities for music, calendar and AirPods, a clipboard Tray for everything you copy,
-            focus sessions and more. <strong>Nothing leaves your Mac.</strong>
+            Notchly turns the notch into a <strong>Dynamic Island-style hub</strong>: music, a
+            file shelf, clipboard history, calendar and widgets. On Macs without a notch it runs as
+            a floating bar at the top. <strong>Free essentials forever, or {NOTCHLY_PRICE} once for Pro.</strong>
           </p>
           <div className="cta-row reveal">
-            <a className="btn" href="#pricing">
-              See what is included
+            <a className="btn" href={downloadUrlFor("notchly")} download>
+              Download Free
             </a>
-            <a className="btn ghost" href={downloadUrlFor("notchly")} download>
-              Download for macOS
+            <a className="btn ghost" href={NOTCHLY_CHECKOUT_HREF}>
+              Buy Pro ({NOTCHLY_PRICE} once)
             </a>
           </div>
         </div>
@@ -99,7 +99,7 @@ export default function NotchSite() {
         <div className="hero-shot reveal">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/tools/notchly.webp"
+            src="/images/shots/notchly.webp"
             alt="Notchly macOS app screenshot"
             width={1600}
             height={1000}

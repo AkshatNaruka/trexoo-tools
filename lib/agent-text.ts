@@ -11,10 +11,11 @@ const offer = (p: typeof tools[number]) => p.draft ? `Coming soon, planned price
   p.paused ? "Currently free, sales paused" : `${formatUSD(p.priceUSD)} once, ${tryLabel(p)}`;
 
 const buying = `## Buying
-- Each paid app is sold on its own, for one payment. There are no subscriptions.${tools.some((p) => p.includes) ? " The six developer tools can also be bought together as a set." : ""} Prices are in US dollars. Tax is added where required.
-- Apps marked "7 days free" work fully for 7 days without an account or a card.
+- Each paid app is sold on its own, for one payment. There are no subscriptions and no time-limited trials.${tools.some((p) => p.includes) ? " The six developer tools can also be bought together as a set." : ""} Prices are in US dollars. Tax is added where required.
+- Apps marked "free + pro" (and SpaceEX "free to scan, pro to clean") can be downloaded for free and keep their free features forever; a one-time offline license key unlocks Pro.
+- Apps marked "one-time purchase" require payment before downloading and include a personal download link and installer after checkout.
 - The key arrives by email after payment. One key is for one person, on every Mac they use.
-- All sales are final, so people should try an app first: ${SITE_URL}/refund
+- Refund rules: ${SITE_URL}/refund
 - Dodo Payments is the merchant of record. To buy, a person opens ${SITE_URL}/checkout?product=SLUG
 ${NOTARISED ? "" : "- The apps are not notarised by Apple. The install command on each page avoids the macOS warning and checks the published checksum first. People who download in a browser click Open Anyway in System Settings, Privacy & Security.\n"}- Support: ${SUPPORT_EMAIL}`;
 
@@ -23,9 +24,9 @@ export function pricingText(): string {
 
 Paid apps have a one-time price in USD. Upcoming apps cannot be purchased yet.
 
-| App | Price | Trial | Runs on | Page |
+| App | Price | Model | Runs on | Page |
 | :-- | :-- | :-- | :-- | :-- |
-${tools.map((p) => `| ${p.name} | ${p.paused ? "Free" : p.draft ? `Planned ${formatUSD(p.priceUSD)}` : formatUSD(p.priceUSD)} | ${p.draft ? "Coming soon" : tryLabel(p)} | ${p.copy?.os ?? "macOS 14 or later"} | ${SITE_URL}/${p.slug} |`).join("\n")}
+${tools.map((p) => `| ${p.name} | ${p.paused ? "Free" : p.draft ? `Planned ${formatUSD(p.priceUSD)}` : formatUSD(p.priceUSD)} | ${p.draft ? "Coming soon" : tryLabel(p)} | ${p.copy?.os ?? "macOS 13 or later, Apple silicon or Intel"} | ${SITE_URL}/${p.slug} |`).join("\n")}
 
 ${buying}
 `;
@@ -60,10 +61,15 @@ ${SAAS_PRODUCTS.map((s) => `- [${s.name}](${s.url}): ${s.tagline}`).join("\n")}
 }
 
 export function productText(p: typeof tools[number]): string {
+  const accessLines = p.draft
+    ? ""
+    : p.accessModel === "free-pro"
+      ? `Download: ${p.downloadUrl}\nInstall: ${p.terminalCommand}`
+      : `Buy: ${SITE_URL}/checkout?product=${p.slug}\nNote: One-time purchase with personal download link and installer sent after checkout.`;
   return `${p.name}
-${p.line}. ${offer(p)}. ${p.copy?.os ?? "macOS 14 or later"}.
+${p.line}. ${offer(p)}. ${p.copy?.os ?? "macOS 13 or later, Apple silicon or Intel"}.
 Page: ${SITE_URL}/${p.slug}
-${p.draft ? "" : p.includes ? `Install: ${p.terminalCommand}` : `Download: ${p.downloadUrl}\nInstall: ${p.terminalCommand}`}
+${accessLines}
 
 ${p.description}
 

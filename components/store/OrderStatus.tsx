@@ -1,11 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getProductBySlug, keysOf } from "@/lib/products";
+import { getProductBySlug, keysOf, NOTARISED } from "@/lib/products";
+import { unblockHelpFor } from "@/lib/downloads";
 import { SUPPORT_EMAIL } from "@/lib/site";
 import { CopyLine, Install } from "./Install";
 
-type Order = { status: "checking" | "waiting" | "late" | "paid" | "failed" | "unknown"; slug?: string; licenseKey?: string; email?: string };
+type Order = {
+  status: "checking" | "waiting" | "late" | "paid" | "failed" | "unknown";
+  slug?: string;
+  licenseKey?: string;
+  email?: string;
+  downloadToken?: string;
+};
 const TRIES = 20;
 
 export function OrderStatus({ paymentId }: { paymentId: string }) {
@@ -45,6 +52,12 @@ export function OrderStatus({ paymentId }: { paymentId: string }) {
 
   const { name, slug, copy, includes } = product;
   const keys = order.licenseKey ? keysOf(product, order.licenseKey) : [];
+  const isPaidOnly = product.accessModel === "paid-only";
+  const origin = typeof window !== "undefined" ? window.location.origin : "https://mac.everytools.top";
+  const encodedToken = order.downloadToken ? encodeURIComponent(order.downloadToken) : "";
+  const paidInstallCmd = encodedToken ? `curl -fsSL "${origin}/api/install?token=${encodedToken}" | bash` : "";
+  const paidApps = includes ? includes.flatMap((s) => { const a = getProductBySlug(s); return a ? [a] : []; }) : [product];
+
   return (
     <div style={{ maxWidth: 720, "--tint": copy?.accent ?? "#1d1d1f" } as React.CSSProperties}>
       <p className="st-name">{!includes && <img src={`/images/app-icons/${slug}.webp`} alt="" width={52} height={52} />}{name}</p>
@@ -62,15 +75,42 @@ export function OrderStatus({ paymentId }: { paymentId: string }) {
           </ul>
         </>
       ) : (
-        <p className="st-lead">{product.keyFromDodo ? "Dodo Payments, who handled your payment, is sending your key in an email of its own." : `Your key is on its way${order.email ? ` to ${order.email}` : " by email"}.`}</p>
+        <p className="st-lead">{`Your key is on its way${order.email ? ` to ${order.email}` : " by email"}.`}</p>
       )}
       <h2 style={{ margin: "44px 0 16px" }}>What to do now</h2>
       <ol className="st-steps">
         <li>If you do not have {includes ? "the apps" : name} yet, install {includes ? "them" : "it"} as shown below.</li>
-        <li>{copy ? `Open the ${includes ? "app’s" : name} menu, choose License and paste the key.` : `Paste the key when ${name} asks for it.`}</li>
+        <li>{slug === "notchly" ? "Open Notchly, go to Settings > License and paste the key." : copy ? `Open the ${includes ? "app’s" : name} menu, choose License and paste the key.` : `Paste the key when ${name} asks for it.`}</li>
       </ol>
       <h2 style={{ margin: "44px 0 16px" }}>Install {includes ? "all six" : name}</h2>
-      <Install product={product} />
+      {isPaidOnly && encodedToken ? (
+        <div className="st-install">
+          <div>
+            <h3>The easy way</h3>
+            <p className="st-soft">Open Terminal (press ⌘ and the space bar, type Terminal, press Return). Paste your personal install line and press Return.</p>
+            <CopyLine text={paidInstallCmd} />
+            <p className="st-small">Your personal download links stay active for 7 days. Need them again later? Visit <a className="st-link" href="/support#lost-key">/support#lost-key</a>.</p>
+          </div>
+          <div>
+            <h3>Or download directly</h3>
+            <ul className="st-ticks" style={{ marginTop: 8 }}>
+              {paidApps.map((app) => {
+                const qs = includes ? `token=${encodedToken}&app=${encodeURIComponent(app.slug)}` : `token=${encodedToken}`;
+                return (
+                  <li key={app.slug}>
+                    <a className="st-link" href={`/api/download?${qs}`}>Download {app.name} ZIP</a>
+                  </li>
+                );
+              })}
+            </ul>
+            {!NOTARISED && !includes && (
+              <p className="st-soft" style={{ marginTop: 10 }}>macOS will say it cannot check the app because we are not in Apple’s paid program yet. {unblockHelpFor(slug)}</p>
+            )}
+          </div>
+        </div>
+      ) : (
+        <Install product={product} />
+      )}
       {help}
     </div>
   );

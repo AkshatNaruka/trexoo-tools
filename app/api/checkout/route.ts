@@ -20,7 +20,11 @@ export async function POST(req: NextRequest) {
   const productId = dodoIdFor(product);
   if (!ready || !productId) {
     console.error("[checkout] Refused a sale because the shop cannot deliver. Missing:", Object.entries(parts).filter(([, ok]) => !ok).map(([name]) => name).join(", "));
-    return NextResponse.json({ error: "Buying is paused for a moment. You have not been charged. You can use the free download until it is back." }, { status: 503 });
+    return NextResponse.json({
+      error: product.accessModel === "free-pro"
+        ? "Buying is paused for a moment. You have not been charged. You can use the free download until it is back."
+        : "Buying is paused for a moment. You have not been charged. Please try again soon."
+    }, { status: 503 });
   }
 
   const cents = await DodoPaymentsService.getPriceInCents(productId);

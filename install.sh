@@ -1,8 +1,12 @@
 #!/bin/bash
-# Install Trexoo Mac apps into /Applications.
+# Install Trexoo's free-tier Mac apps into /Applications.
 #
 #   curl -fsSL https://mac.everytools.top/install.sh | bash -s jsonlens
-#   curl -fsSL https://mac.everytools.top/install.sh | bash -s devset
+#   curl -fsSL https://mac.everytools.top/install.sh | bash -s notchly
+#
+# One-time purchase apps (CaptionWala, PortPilot, SubnetMate, HashCheck, Timestamp,
+# Images2PDF, DateCalc, MarginCalc and the Developer set) use the personal install
+# command shown after checkout and in your receipt email.
 #
 # It downloads each app, checks it against the published checksum and copies it to
 # /Applications. It never asks for your password.
@@ -15,7 +19,6 @@
 
 set -euo pipefail
 
-# Notchly did not change, so its file is on the earlier release.
 RELEASES="https://github.com/AkshatNaruka/trexoo-tools/releases/download"
 INSTALL_DIR="${TREXOO_INSTALL_DIR:-/Applications}"
 
@@ -56,27 +59,18 @@ install_one() {
   tool=$(echo "$raw" | tr '[:upper:]' '[:lower:]')
   case "$tool" in
     notchly|macnotch) name="Notchly" ;;
-    portpilot)        name="PortPilot" ;;
     spaceex)          name="SpaceEX" ;;
-    jsonlens)         name="JSONLens" ;;
-    hashcheck)        name="HashCheck" ;;
-    timestamp)        name="Timestamp" ;;
-    subnetmate)       name="SubnetMate" ;;
-    textdiff)         name="TextDiff" ;;
-    datecalc)         name="DateCalc" ;;
-    margincalc)       name="MarginCalc" ;;
-    qrforge)          name="QRForge" ;;
     imageshrink)      name="ImageShrink" ;;
-    images2pdf)       name="Images2PDF" ;;
-    captionwala)      name="CaptionWala" ;;
+    qrforge)          name="QRForge" ;;
+    jsonlens)         name="JSONLens" ;;
+    textdiff)         name="TextDiff" ;;
+    captionwala|portpilot|subnetmate|hashcheck|timestamp|images2pdf|datecalc|margincalc|devset)
+      fail "$raw is a one-time purchase with no free download. Buy it at https://mac.everytools.top/$tool or resend your install link at https://mac.everytools.top/support#lost-key"
+      ;;
     glowcue)          fail "GlowCue is not released yet" ;;
-    *) fail "Unknown tool: '$raw'. Available: imageshrink, spaceex, captionwala, notchly, portpilot, jsonlens, hashcheck, timestamp, subnetmate, textdiff, datecalc, margincalc, qrforge, images2pdf, and devset for the six developer tools" ;;
+    *) fail "Unknown free-tier tool: '$raw'. Available: notchly, spaceex, imageshrink, qrforge, jsonlens, textdiff" ;;
   esac
-  if [[ "$name" == "CaptionWala" ]]; then
-    [[ "$(host_arch)" == "arm64" ]] && version_ge "$(sw_vers -productVersion)" "26.0" || fail "CaptionWala needs macOS 26 or later on a Mac with Apple silicon, so it was not installed."
-  fi
-  base="$RELEASES/v2.2.0"
-  [[ "$name" == "Notchly" ]] && base="$RELEASES/v2.0.0"
+  base="$RELEASES/v2.3.0"
   base="${TREXOO_DOWNLOAD_BASE:-$base}"
 
   tmp=$(mktemp -d "$TMP_DIR/XXXXXX")
@@ -147,14 +141,10 @@ install_one() {
 TMP_DIR=$(mktemp -d /tmp/trexoo_install_XXXXXX)
 trap 'rm -rf "$TMP_DIR"' EXIT
 
-TOOLS=()
-for t in "$@"; do
-  if [[ "$(echo "$t" | tr '[:upper:]' '[:lower:]')" == "devset" ]]; then TOOLS+=(portpilot jsonlens textdiff timestamp hashcheck subnetmate); else TOOLS+=("$t"); fi
-done
-for t in "${TOOLS[@]}"; do install_one "$t"; done
+for t in "$@"; do install_one "$t"; done
 
 # Several windows at once would only be in the way.
-if [[ ${#TOOLS[@]} -eq 1 ]]; then
+if [[ $# -eq 1 ]]; then
   [[ -n "${TREXOO_NO_OPEN:-}" ]] || open "$LAST"
 else
   ok "All done. Open them from your Applications folder."

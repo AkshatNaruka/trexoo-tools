@@ -25,7 +25,7 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
         <p className="st-small">{SUPPORT_EMAIL}</p>
       </section>
       <section className="st-in" id="lost-key">
-        <h2>Lost your key?</h2>
+        <h2>Lost your key or download link?</h2>
         <LostKey />
       </section>
       <section className="st-in">

@@ -28,7 +28,9 @@ export interface Product {
   image?: string;
   /** Public preview only. No checkout, install or download until released. */
   draft?: boolean;
-  /** The app opens only with a trial or a genuine key. */
+  /** Free tier with offline Pro key upgrade, or one-time purchase with no free download. */
+  accessModel: "free-pro" | "paid-only";
+  /** The app checks an offline Ed25519 license key. */
   requiresKey?: boolean;
   /** Dodo makes and emails the key itself, because the app checks keys with Dodo. */
   keyFromDodo?: boolean;
@@ -64,9 +66,10 @@ function tool(slug: string, name: string, category: Product["category"], priceUS
     solutionStatement: copy.lead,
     keyFeatures: copy.features.map((f) => `${f.title}: ${f.text}`),
     techStack: "macOS",
-    downloadUrl: downloadUrlFor(slug),
-    terminalCommand: curlCommandFor(slug),
+    downloadUrl: copy.accessModel === "free-pro" ? downloadUrlFor(slug) : `https://mac.everytools.top/${slug}#buy`,
+    terminalCommand: copy.accessModel === "free-pro" ? curlCommandFor(slug) : "",
     image: `/images/shots/${slug}.webp`,
+    accessModel: copy.accessModel,
     requiresKey: true,
     copy
   };
@@ -89,32 +92,31 @@ export const PRODUCTS: Product[] = [
     hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0Nc8R7mvSea8Krzqc0TW5?quantity=1",
     icon: "laptop",
     heroBadge: "MacBook Essential",
-    description: "Notchly transforms the empty black space around your MacBook screen notch into a quick drop zone for files, music controller, and battery status center. On Macs without a notch it runs as a floating bar at the top of the screen.",
+    description: "Notchly turns the space around your MacBook notch into a hub for music, a quick file shelf, clipboard history, calendar, and status widgets. On Macs without a notch it runs as a floating bar at the top of the screen. Download Free for the essentials, or unlock Pro once for $15 with an offline license key.",
     problemStatement: "The MacBook notch sits on your screen taking up space without doing anything useful while your desktop stays cluttered with loose files and background windows.",
-    solutionStatement: "Just hover over or drag files into your notch to quickly hold files, control music playback with album art, and check your device battery at a glance.",
+    solutionStatement: "Hover over or drag files into your notch to hold files, control music playback with live album art, and check battery, storage, and calendar at a glance.",
     keyFeatures: [
-      "Hover over your notch to open a sleek mini dashboard",
-      "Drag and drop shelf to easily hold files while multitasking across apps",
-      "Quick music controls with live album art, track details, and playback buttons",
-      "Battery health, time, and calendar peek right from your notch bezel",
-      "Use the current release without a paid upgrade"
+      "Free: 6 widgets (Clock, Battery, Storage, Shortcuts, Calendar, Uptime), up to 3 active slots",
+      "Free: Music controls, Shelf (10 items), Clipboard (5 items), Bookmarks (5 items), and full-screen capture",
+      "Pro ($15 once): 12 extra widgets, up to 12 active slots, 60 clipboard items with OCR, 40 bookmarks, 100 shelf items",
+      "Pro ($15 once): Coding agent monitor, Teleprompter, Sessions, Productivity, Screen recording, Camera, Region/Window capture, Browser controls, and HUD styles",
+      "Runs on macOS 13 or later, Apple silicon and Intel, with floating bar fallback on Macs without a notch"
     ],
     techStack: "Native Swift & AppKit for macOS",
     downloadUrl: downloadUrlFor("notchly"),
     terminalCommand: curlCommandFor("notchly"),
-    image: "/images/tools/notchly.webp",
-    keyFromDodo: true,
-    // Notchly 1.2.0 opens everything for everybody and looks for Dodo at an address that does not exist
-    // (api.dodopayments.com in LicenseManager.swift). Remove this line once a fixed version is released
-    // and the Dodo product sends license keys.
-    paused: "Everything in Notchly is open to everybody for now, so there is nothing to pay for. Download it and use it."
+    image: "/images/shots/notchly.webp",
+    accessModel: "free-pro",
+    requiresKey: true
   },
   tool("portpilot", "PortPilot", "macOS Utilities", 9.99, "pdt_0NtaFoAh2iOwljEebFUcv", "network"),
   {
     ...tool("devset", "Developer set", "Developer Tools", 14.99, "pdt_0Nv0varQnCYN2iaK3jDYU", "package"),
     includes: ["portpilot", "jsonlens", "textdiff", "timestamp", "hashcheck", "subnetmate"],
     image: undefined,
-    downloadUrl: "https://mac.everytools.top/devset#install"
+    accessModel: "paid-only",
+    downloadUrl: "https://mac.everytools.top/devset#buy",
+    terminalCommand: ""
   },
   tool("jsonlens", "JSONLens", "Developer Tools", 4.99, "pdt_0NtaFoFYUOplvjF3Y1hJj", "code"),
   tool("hashcheck", "HashCheck", "Developer Tools", 3.99, "pdt_0NtaFoJCLm0YAm4OEyFTv", "shield-check"),
@@ -177,9 +179,11 @@ export function priceApart(product: Product): number {
   return (product.includes ?? []).reduce((sum, slug) => sum + Math.round((getProductBySlug(slug)?.priceUSD ?? 0) * 100), 0) / 100;
 }
 
-/** How somebody can try it, in a few words. */
-export function tryLabel({ copy }: Product): string {
-  return !copy ? "free to download" : copy.trial ? "7 days free" : "free to look, a key to clean";
+/** How somebody gets it, in a few words. */
+export function tryLabel(product: Product): string {
+  if (product.slug === "spaceex") return "free to scan, pro to clean";
+  if (product.accessModel === "free-pro") return "free + pro";
+  return "one-time purchase";
 }
 
 /** Display price for marketing UI (matches Dodo / checkout). */
@@ -208,23 +212,33 @@ export function getProductFaqs(product: Product): ProductFAQ[] {
   const faqs: ProductFAQ[] = [...(copy?.faqs ?? [])];
   if (product.draft) return [...faqs, {
     question: `When can I buy ${name}?`,
-    answer: `${name} is coming soon. The planned price is ${price} once, with a seven-day trial. Downloads and checkout are not open yet.`
+    answer: `${name} is coming soon. The planned price is ${price} once for Pro, with a free preview mode to test the lights around your notch or top line. Downloads and checkout are not open yet.`
   }];
   faqs.push({
     question: "Is it a subscription?",
     answer: `No. You pay ${price} once and keep ${set ? "all six apps, with their updates," : `${name}, with its updates,`} on every Mac you own. Dodo Payments handles the sale and adds tax where your country requires it.`
   });
+  if (product.accessModel === "free-pro") {
+    const freeSummary = copy?.freeSummary ?? "The core widgets, music controls, shelf, clipboard, bookmarks, and full-screen capture stay free forever.";
+    const proSummary = copy?.proSummary ?? `One ${price} offline license key unlocks every Pro widget, higher caps, agent monitor, teleprompter, screen recording, and browser controls.`;
+    faqs.push({
+      question: "What is free and what needs Pro?",
+      answer: `Free: ${freeSummary} Pro: ${proSummary}`
+    });
+  } else {
+    faqs.push({
+      question: "Is there a free trial?",
+      answer: `No. ${name} is a one-time purchase with no trial or subscription. Check the Mac requirements on this page before buying; the installer also checks your Mac before installing. If it cannot run on your Mac or does not do what its page says, write to us within 7 days.`
+    });
+  }
   if (copy) {
     faqs.push(
-      copy.trial
-        ? { question: "Can I try it first?", answer: `Yes. ${set ? "Every app in the set" : `Install ${name} and everything`} works for 7 days, with no account and no card. After that it asks for a key.` }
-        : { question: "Can I try it first?", answer: `Yes. Scanning and looking around is free for as long as you like. You need a key when you want ${name} to move things to the Trash for you.` },
       { question: "Which Macs does it run on?", answer: `${copy.os}.` },
       { question: "Does it send anything over the internet?", answer: `No. ${set ? "The apps do their work on your Mac and have" : `${name} does its work on your Mac and has`} no account and no tracking. Your key is checked on your Mac too.` }
     );
   }
   if (!NOTARISED) faqs.push(WARNING_FAQ);
-  faqs.push(REFUND_FAQ);
+  faqs.push(product.accessModel === "paid-only" ? PAID_ONLY_REFUND_FAQ : REFUND_FAQ);
   return faqs;
 }
 
@@ -233,7 +247,12 @@ export const NOTARISED = false;
 
 export const REFUND_FAQ: ProductFAQ = {
   question: "Can I get a refund?",
-  answer: "No. All sales are final, so please try it for free first. If your key does not arrive, you are charged twice or the app does not do what its page says, write to us and we will put it right."
+  answer: "Free + Pro apps let you try the free version first, so Pro upgrades are final unless your key does not arrive, you are charged twice, or the app does not do what its page says. One-time purchase apps without a free version carry a 7-day compatibility and defect guarantee."
+};
+
+export const PAID_ONLY_REFUND_FAQ: ProductFAQ = {
+  question: "Can I get a refund?",
+  answer: "One-time purchase apps do not include a free trial. If an app cannot run on your Mac or does not do what its page says, write to us within 7 days and we will put it right or refund it."
 };
 
 /** Said the same way everywhere, because it is the first thing a careful person asks. */

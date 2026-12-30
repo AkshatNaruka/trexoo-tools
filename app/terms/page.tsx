@@ -14,7 +14,7 @@ export default function TermsPage() {
       <section className="st-in st-hero">
         <div className="st-doc">
           <h1>Terms</h1>
-          <p className="st-lead">What you get, and what we ask of you. Last changed on 28 December 2026.</p>
+          <p className="st-lead">What you get, and what we ask of you. Last changed on 30 December 2026.</p>
           <h2>Who you buy from</h2>
           <p>The apps are made by Akshat Naruka in India under the name Trexoo. Dodo Payments sells them to you as the merchant of record. It takes the payment, adds tax where required and sends the receipt.</p>
           <h2>What a key covers</h2>
@@ -28,10 +28,10 @@ export default function TermsPage() {
             <li>Do not share, publish or resell your key.</li>
             <li>Do not sell copies of the app or remove its license check.</li>
           </ul>
-          <h2>Free trials</h2>
-          <p>Apps with a trial work fully for 7 days from the first time you open them. After that they need a key. In SpaceEX, scanning and looking stay free, and a key is needed to move things to the Trash.</p>
+          <h2>Free versions and one-time purchases</h2>
+          <p>We do not run time-limited trials. Free + Pro apps (Notchly, SpaceEX, ImageShrink, QRForge, JSONLens, and TextDiff) keep their free features available forever and unlock Pro with a one-time offline key. One-time purchase apps (CaptionWala, PortPilot, SubnetMate, HashCheck, Timestamp, Images2PDF, DateCalc, MarginCalc, and the Developer set) require payment before downloading.</p>
           <h2>Refunds</h2>
-          <p>All sales are final. Try an app for free before you buy it. <a className="st-link" href="/refund">Refunds</a> says what we do if something is wrong with your order.</p>
+          <p>Free + Pro upgrades are final after you test the free version. One-time purchase apps carry a 7-day compatibility and defect guarantee. <a className="st-link" href="/refund">Refunds</a> explains what we do if something is wrong with your order.</p>
           <h2>If something goes wrong</h2>
           <p>We test the apps, but no software is free of faults. Keep copies of files that matter to you. As far as the law allows, we are not responsible for lost data or lost income, and the most we can owe you is what you paid for the app. The law where you live may give you more rights than this, and those always apply.</p>
           <h2>Changes and questions</h2>

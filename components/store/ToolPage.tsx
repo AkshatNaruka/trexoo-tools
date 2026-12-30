@@ -9,10 +9,18 @@ import { ToolList } from "./ToolList";
 
 function Actions({ product }: { product: Product }) {
   if (product.draft) return <p className="st-row st-soft">Coming soon · {formatUSD(product.priceUSD)} once</p>;
+  if (product.accessModel === "free-pro") {
+    return (
+      <div className="st-row">
+        <a className="st-btn" href={`/checkout?product=${product.slug}`}>Buy Pro for {formatUSD(product.priceUSD)}</a>
+        <a className="st-btn plain" href="#install">Download free</a>
+      </div>
+    );
+  }
   return (
     <div className="st-row">
       <a className="st-btn" href={`/checkout?product=${product.slug}`}>Buy for {formatUSD(product.priceUSD)}</a>
-      <a className="st-btn plain" href="#install">{product.copy?.trial ? "Try it free" : "Scan for free"}</a>
+      <a className="st-btn plain" href="#buy">See what is included</a>
     </div>
   );
 }
@@ -34,7 +42,14 @@ export function ToolPage({ product }: { product: Product }) {
         <h1>{copy.headline}</h1>
         <p className="st-lead">{copy.lead}</p>
         <Actions product={product} />
-        <p className="st-small">{product.draft ? "Seven-day trial planned. " : copy.trial ? "Everything works for 7 days. No account, no card. " : "Looking is free for as long as you like. "}{copy.os}.</p>
+        <p className="st-small">
+          {product.draft
+            ? "Free preview mode + Pro planned once released. "
+            : product.accessModel === "free-pro"
+              ? `Free version included. Pro is ${formatUSD(product.priceUSD)} once, no subscription. `
+              : "One-time purchase. No trial, no subscription. "}
+          {copy.os}.
+        </p>
         {set ? (
           <div className="st-set">
             {set.map((p) => <a key={p.slug} href={`/${p.slug}`}><img src={`/images/app-icons/${p.slug}.webp`} alt="" width={84} height={84} /><span>{p.name}<small>{formatUSD(p.priceUSD)} on its own</small></span></a>)}
@@ -157,24 +172,43 @@ export function ToolPage({ product }: { product: Product }) {
           <div className="st-buy">
             <div>
               <h2 className="price">{formatUSD(product.priceUSD)} <small>once</small></h2>
-              <p style={{ marginTop: 14 }}>{set ? `One by one the six apps cost ${formatUSD(priceApart(product))}. You get a key for each. They work on every Mac you own, with updates.` : "One key for every Mac you own, with updates."} All sales are final, so try it first.</p>
+              {product.accessModel === "free-pro" ? (
+                <p style={{ marginTop: 14 }}>Use the free version as long as you want. One key unlocks Pro on every Mac you own, with updates included. Free + Pro upgrades are final unless something goes wrong with your order.</p>
+              ) : (
+                <p style={{ marginTop: 14 }}>
+                  {set ? `One by one the six apps cost ${formatUSD(priceApart(product))}. You get a key and download link for each. ` : "One key and download link for every Mac you own, with updates. "}
+                  No trial and no subscription. If it cannot run on your Mac or does not do what this page says, write to us within 7 days.
+                </p>
+              )}
               <Actions product={product} />
             </div>
             <div>
-              <h3 style={{ marginBottom: 12 }}>How to start</h3>
-              <ol className="st-steps">
-                <li>Install {set ? "the apps" : name} with one line, or download {set ? "each one" : "it"} below.</li>
-                <li>{copy.trial ? "Use everything free for 7 days." : "Scan and look around for free."}</li>
-                <li>After you buy, choose License in the {set ? "app’s" : name} menu and paste the key from your email.</li>
-              </ol>
+              {product.accessModel === "free-pro" && copy.freeSummary && copy.proSummary ? (
+                <>
+                  <h3 style={{ marginBottom: 12 }}>Free vs Pro</h3>
+                  <ul className="st-ticks">
+                    <li><strong>Free:</strong> {copy.freeSummary}</li>
+                    <li><strong>Pro ({formatUSD(product.priceUSD)} once):</strong> {copy.proSummary}</li>
+                  </ul>
+                </>
+              ) : (
+                <>
+                  <h3 style={{ marginBottom: 12 }}>How it works</h3>
+                  <ol className="st-steps">
+                    <li>Check the Mac requirement: {copy.os}.</li>
+                    <li>Buy once with Dodo Payments. Your {set ? "six keys" : "key"}, personal download link{set ? "s" : ""}, and one-line installer appear right away and arrive by email.</li>
+                    <li>The installer verifies your Mac, checksum, and signature before installing. Open the {set ? "app’s" : name} menu, choose License and paste your key.</li>
+                  </ol>
+                </>
+              )}
             </div>
           </div>
         </section>
       )}
 
-      {!product.draft && (
+      {!product.draft && product.accessModel === "free-pro" && (
         <section className="st-in" id="install">
-          <h2>Install {set ? "all six" : name}</h2>
+          <h2>Download free {name}</h2>
           <Install product={product} />
         </section>
       )}

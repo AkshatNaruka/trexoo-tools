@@ -37,7 +37,7 @@ export function ToolGallery({ tools }: { tools: Product[] }) {
         return (
           <li key={p.slug}>
             <a href={`/${p.slug}`}>
-              <div className="look" style={{ "--tint": TOOL_COPY[p.slug]?.accent ?? "#1d1d1f" } as React.CSSProperties}>
+              <div className="look" style={{ "--tint": TOOL_COPY[p.slug]?.accent ?? (p.slug === "notchly" ? "#2563eb" : "#1d1d1f") } as React.CSSProperties}>
                 {shot
                   ? <img src={`/images/shots/small/${p.slug}.webp`} alt="" width={1100} height={Math.round((1100 * shot[1]) / shot[0])} loading="lazy" />
                   : <Icon product={p} size={128} />}

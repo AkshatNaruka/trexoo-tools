@@ -2,20 +2,20 @@
    Interactive behavior is wired in NotchSite.tsx via element ids/data attrs. */
 
 import { downloadUrlFor } from "@/lib/downloads";
-import { NOTCHLY_DOWNLOAD_HREF, NOTCHLY_PRICE, PORTPILOT_PRICE } from "./catalog";
+import { NOTCHLY_CHECKOUT_HREF, NOTCHLY_DOWNLOAD_HREF, NOTCHLY_PRICE, PORTPILOT_PRICE } from "./catalog";
 
 const APPLE_DL =
   "M12 3v12M8.5 6.5 12 3l3.5 3.5M7.5 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1.5";
 
 export function Ticker() {
   const items = [
-    "Free download",
+    "Free + Pro",
+    "Apple silicon & Intel",
     "Native Swift",
-    "Floating island mode",
+    "Floating bar mode",
     "Clipboard Tray",
-    "Calendar join",
+    "Calendar & Reminders",
     "AirPods battery",
-    "12 modules",
   ];
   return (
     <div className="ticker" aria-hidden="true">
@@ -148,24 +148,24 @@ export function AboutBento() {
             </div>
           </div>
           <div className="acard astat reveal">
-            <div className="abig">12</div>
-            <div className="astat-h">Built-in modules</div>
-            <p>From now-playing to agent monitoring, everything ships inside one small native app.</p>
+            <div className="abig">18</div>
+            <div className="astat-h">Widgets built in</div>
+            <p>6 stay free forever (Clock, Battery, Storage, Shortcuts, Calendar, Uptime). Pro unlocks all 12 extra widgets.</p>
             <div className="arows" role="list">
               <div className="arow" role="listitem">
-                <span className="albl2">Productivity</span>
-                <span className="adots"><i /><i /><i /><i /><i /></span>
-                <b>5</b>
-              </div>
-              <div className="arow" role="listitem">
-                <span className="albl2">Media &amp; status</span>
-                <span className="adots"><i /><i /><i /><i /></span>
-                <b>4</b>
-              </div>
-              <div className="arow" role="listitem">
-                <span className="albl2">System</span>
+                <span className="albl2">Free widgets</span>
                 <span className="adots"><i /><i /><i /></span>
-                <b>3</b>
+                <b>6</b>
+              </div>
+              <div className="arow" role="listitem">
+                <span className="albl2">Pro widgets</span>
+                <span className="adots"><i /><i /><i /><i /><i /></span>
+                <b>12</b>
+              </div>
+              <div className="arow" role="listitem">
+                <span className="albl2">Active slots (Pro)</span>
+                <span className="adots"><i /><i /><i /><i /></span>
+                <b>12</b>
               </div>
             </div>
           </div>
@@ -189,19 +189,19 @@ export function AboutBento() {
             </a>
           </div>
           <div className="acard ared reveal">
-            <div className="abig">$0</div>
-            <h4>For this release</h4>
-            <p>All modules are available without a paid upgrade.</p>
+            <div className="abig">{NOTCHLY_PRICE}</div>
+            <h4>Pro, once</h4>
+            <p>Core tools stay free forever. One offline key unlocks Pro on every Mac you own.</p>
           </div>
           <div className="acard anum reveal">
             <div className="abig">60</div>
-            <h4>Clips in the Tray</h4>
-            <p>Your latest copies and captures, tagged and searchable. Pin what matters and it stays.</p>
+            <h4>Clips in the Tray (Pro)</h4>
+            <p>5 clips stay free. Pro expands the Tray to 60 searchable clips with Vision OCR.</p>
           </div>
           <div className="acard anum hot reveal">
             <div className="abig">1&times;</div>
             <h4>One download</h4>
-            <p>Open the app and choose the modules you want.</p>
+            <p>Download Free now. Paste a Pro key in Settings &gt; License if you upgrade later.</p>
           </div>
         </div>
       </div>
@@ -211,12 +211,12 @@ export function AboutBento() {
 
 export function UnderTheHood() {
   const specs = [
-    { v: "38", u: "pt", l: "Island height, matched to the hardware notch — not approximated." },
+    { v: "38", u: "pt", l: "Island height, matched to the hardware notch, with a floating bar on displays without one." },
     { v: "0.40 / 0.74", u: "", l: "Spring response and damping behind every resize and morph." },
-    { v: "12", u: "", l: "Modules compiled into one small native binary." },
+    { v: "6 / 12", u: "", l: "6 free widgets plus 12 Pro widgets compiled into one native Swift binary." },
     { v: "~0", u: "% idle", l: "CPU when nothing is happening. It sleeps until something happens." },
-    { v: "14+", u: "", l: "Runs on macOS Sonoma or later, Apple silicon." },
-    { v: "1", u: ".dmg", l: "Drag, launch, done. No installer, no background services." },
+    { v: "13+", u: "", l: "Runs on macOS Ventura or later, universal for Apple silicon and Intel." },
+    { v: "1", u: ".zip", l: "Universal build. Drag into Applications, launch, and paste a Pro key if you upgrade." },
   ];
   return (
     <section id="specs">
@@ -470,40 +470,44 @@ export function FaqSection() {
           <details open>
             <summary>Which Macs does Notchly support?</summary>
             <div className="a">
-              MacBook Pro 14&rdquo; and 16&rdquo; (2021 or later) and MacBook Air (2022 or
-              later), running macOS Sonoma or newer on Apple silicon. On any display without a
-              physical notch, Notchly runs as a floating bar at the top of the screen &mdash; it
-              never draws a fake notch over your display. The installer checks your Mac before
-              installing.
+              macOS 13 (Ventura) or later on both Apple silicon and Intel Macs. On MacBooks with
+              a notch it wraps around the camera housing. On any Mac or external display without a
+              notch, Notchly runs as a floating bar at the top of the screen. The installer checks
+              your Mac before installing.
             </div>
           </details>
           <details>
-            <summary>Is Notchly sold as a standalone tool or in a bundle?</summary>
+            <summary>What is Free and what is in Pro?</summary>
             <div className="a">
-              Notchly is a standalone download. The current version is free.
+              Free includes Home, Music controls, Shelf (10 items), Clipboard (5 items), Bookmarks
+              (5 items), Quick Access, Time, Tools, full-screen capture, and 6 widgets (Clock,
+              Battery, Storage, Shortcuts, Calendar, Uptime) with up to 3 active slots. Pro
+              ({NOTCHLY_PRICE} once) unlocks 12 extra widgets, 12 active slots, 60 clipboard items
+              with OCR, 40 bookmarks, 100 shelf items, coding agent monitor, Teleprompter,
+              Sessions, Productivity, screen recording, camera, Region/Window capture, browser
+              controls, and Classic/Minimal HUD styles.
             </div>
           </details>
           <details>
             <summary>Is Notchly a subscription?</summary>
             <div className="a">
-              No. The current release requires no payment or subscription.
+              No. Free stays free with no time limit. Pro is {NOTCHLY_PRICE} once for every Mac
+              you own, with updates included. Your offline TREX- license key is checked on your Mac.
             </div>
           </details>
           <details>
-            <summary>What can live in the notch?</summary>
+            <summary>How do I unlock Pro?</summary>
             <div className="a">
-              Music and now-playing controls, your calendar with one-click join, the clipboard
-              Tray, focus sessions, agent monitoring, AirPods battery, privacy indicators, downloads
-              and more &mdash; twelve modules in total, each appearing only when it has
-              something to say.
+              Buy once on Trexoo to receive an offline TREX- license key by email and on the
+              confirmation page. Open Notchly, go to Settings &gt; License and paste the key. No
+              account or internet check is needed after that.
             </div>
           </details>
           <details>
             <summary>Does it work with Spotify and other players?</summary>
             <div className="a">
-              Yes. Music controls work across system playback, so whatever is playing &mdash;
-              Apple Music, Spotify, or a browser tab &mdash; shows up with artwork and a live
-              waveform in the island.
+              Yes. Music controls work across system playback, so whatever is playing (Apple Music,
+              Spotify, or a browser tab) shows up with artwork and a live waveform in the island.
             </div>
           </details>
           <details>
@@ -532,35 +536,60 @@ export function Pricing() {
     <section id="pricing">
       <div className="wrap">
         <div className="sec-head reveal">
-          <div className="sec-eyebrow">Download Notchly</div>
+          <div className="sec-eyebrow">Free + Pro</div>
           <h2>
-            Every module. <span className="serif">No payment needed.</span>
+            Free essentials. <span className="serif">Pro once for {NOTCHLY_PRICE}.</span>
           </h2>
         </div>
-        <div className="price-card reveal">
-          <div className="price-head">
-            <span className="price-plan">Current release</span>
-            <div className="price-line">
-              <span className="price-now">{NOTCHLY_PRICE}</span>
-              <span className="price-per">for macOS</span>
+        <div style={{ display: "grid", gap: 20, gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", alignItems: "stretch" }}>
+          <div className="price-card reveal" style={{ maxWidth: "none", margin: 0 }}>
+            <div className="price-head">
+              <span className="price-plan">Free</span>
+              <div className="price-line">
+                <span className="price-now">$0</span>
+                <span className="price-per">forever</span>
+              </div>
+              <p className="price-desc">
+                No account, no time limit, no card. Universal for Apple silicon and Intel.
+              </p>
+              <a className="price-cta" href={NOTCHLY_DOWNLOAD_HREF} style={{ background: "#f4f4f5", color: "#09090b" }}>
+                Download Free
+              </a>
             </div>
-            <p className="price-desc">
-              You can use all the modules in this version without a license key.
-            </p>
-            <a className="price-cta" href={NOTCHLY_DOWNLOAD_HREF}>
-              Download Notchly
-            </a>
+            <ul className="price-feats">
+              <li>{CHK}<span>Home, Music, Shelf (10 items), Time &amp; Tools</span></li>
+              <li>{CHK}<span>6 free widgets (up to 3 active slots)</span></li>
+              <li>{CHK}<span>Clipboard (5 items) &amp; Bookmarks (5 items)</span></li>
+              <li>{CHK}<span>Full-screen capture &amp; floating bar fallback</span></li>
+              <li>{CHK}<span>macOS 13+ on Apple silicon and Intel</span></li>
+            </ul>
+            <p className="price-fine"><a href="/downloads">One-line installer and checksums</a></p>
           </div>
-          <ul className="price-feats">
-            <li>{CHK}<span>All 12 modules unlocked</span></li>
-            <li>{CHK}<span>60-item clipboard with OCR search</span></li>
-            <li>{CHK}<span>Session manager &amp; teleprompter</span></li>
-            <li>{CHK}<span>Screen recording &amp; command shortcuts</span></li>
-            <li>{CHK}<span>Unlimited widgets &amp; HUD replacement</span></li>
-            <li>{CHK}<span>Agent monitoring (Claude Code &amp; Codex)</span></li>
-            <li>{CHK}<span>No subscription, no bundles, no account</span></li>
-          </ul>
-          <p className="price-fine"><a href="/downloads">Installation help and checksums</a></p>
+          <div className="price-card reveal" style={{ maxWidth: "none", margin: 0 }}>
+            <div className="price-head">
+              <span className="price-plan">Pro</span>
+              <div className="price-line">
+                <span className="price-now">{NOTCHLY_PRICE}</span>
+                <span className="price-per">once</span>
+              </div>
+              <p className="price-desc">
+                One offline TREX- license key unlocks every Pro feature on every Mac you own.
+              </p>
+              <a className="price-cta" href={NOTCHLY_CHECKOUT_HREF}>
+                Buy Pro for {NOTCHLY_PRICE}
+              </a>
+            </div>
+            <ul className="price-feats">
+              <li>{CHK}<span>12 extra widgets (up to 12 active slots)</span></li>
+              <li>{CHK}<span>60 clipboard items with OCR &amp; 40 bookmarks</span></li>
+              <li>{CHK}<span>100 shelf items, Sessions &amp; Productivity</span></li>
+              <li>{CHK}<span>Coding agent monitor &amp; Teleprompter</span></li>
+              <li>{CHK}<span>Screen recording, Camera, Region/Window capture</span></li>
+              <li>{CHK}<span>Browser controls &amp; Classic/Minimal HUD styles</span></li>
+              <li>{CHK}<span>No subscription, updates included</span></li>
+            </ul>
+            <p className="price-fine"><a href="/refund">Refund policy</a></p>
+          </div>
         </div>
       </div>
     </section>
@@ -612,7 +641,7 @@ export function SiteFooter() {
           <div className="foot-contact">
             <span className="foot-eyebrow">Part of the Trexoo Standalone Suite</span>
             <a className="foot-mail" href="/products">
-              Explore all 13 Tools &rarr;
+              Explore all apps &rarr;
             </a>
           </div>
           <div className="foot-cols">
@@ -640,7 +669,7 @@ export function SiteFooter() {
               <ul>
                 <li><a href="/support?app=notchly">Support</a></li>
                 <li><a href={NOTCHLY_DOWNLOAD_HREF}>Download</a></li>
-                <li><a href="/products">All 13 Tools</a></li>
+                <li><a href="/products">All apps</a></li>
               </ul>
             </div>
           </div>

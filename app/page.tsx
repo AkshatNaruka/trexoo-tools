@@ -8,7 +8,7 @@ import { SHOTS } from "@/lib/shots";
 import { SITE_URL } from "@/lib/site";
 
 const prices = PRODUCTS.filter((p) => !p.draft && !p.paused).map((p) => p.priceUSD);
-const lead = `Each one does a single job well. Try released apps for free. Paid tools cost ${formatUSD(Math.min(...prices))} to ${formatUSD(Math.max(...prices))} once.`;
+const lead = `Each one does a single job well. Free + Pro utilities and one-time purchase Mac apps from ${formatUSD(Math.min(...prices))} to ${formatUSD(Math.max(...prices))}. No subscriptions, no trials.`;
 
 export const metadata: Metadata = {
   title: "Small Mac apps you buy once | Trexoo",
@@ -57,7 +57,7 @@ export default function HomePage() {
         <div className="st-features four">
           <div><h3>One price</h3><p>No subscription and no upgrade fees. Updates are included.</p></div>
           <div><h3>Your files stay with you</h3><p>The apps do their work on your Mac. There are no accounts and no uploads.</p></div>
-          <div><h3>Try it before you pay</h3><p>Use an app for free first, with no account and no card. All sales are final.</p></div>
+          <div><h3>No trials, no lock-in</h3><p>Free + Pro apps stay usable forever. One-time apps include a 7-day compatibility guarantee.</p></div>
           <div><h3>A person answers</h3><p>The maker of the apps reads every message.</p></div>
         </div>
       </section>

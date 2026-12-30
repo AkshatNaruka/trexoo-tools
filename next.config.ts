@@ -1,18 +1,19 @@
 import type { NextConfig } from "next";
-import { assetUrl, ON_PREVIOUS_RELEASE, RELEASE_BASE } from "./lib/downloads";
+import { assetUrl, PUBLIC_DOWNLOAD_FILES } from "./lib/downloads";
 
 const nextConfig: NextConfig = {
   output: "standalone",
   reactStrictMode: true,
   async redirects() {
     return [
-      // Legacy local installer paths now live on the public GitHub release.
-      ...[...ON_PREVIOUS_RELEASE].map((file) => ({ source: `/downloads/${file}`, destination: assetUrl(file), permanent: false })),
+      // Legacy local installer paths for free-tier Track A apps live on the public GitHub release.
+      ...[...PUBLIC_DOWNLOAD_FILES].map((file) => ({ source: `/downloads/${file}`, destination: assetUrl(file), permanent: false })),
       // SpaceEX used to be a disk image.
       { source: "/downloads/SpaceEX.dmg", destination: assetUrl("SpaceEX.zip"), permanent: false },
+      // Paid-only apps require a signed order token; send legacy links to /downloads.
       {
         source: "/downloads/:file",
-        destination: `${RELEASE_BASE}/:file`,
+        destination: "/downloads",
         permanent: false,
       },
       // Older pages whose job is now done by the app list.

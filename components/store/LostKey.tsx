@@ -22,7 +22,7 @@ export function LostKey() {
     setState("idle");
   }
 
-  if (state === "sent") return <p className="st-good" role="status" style={{ maxWidth: 560 }}>If you bought something with this address, your keys are on their way. Look in your spam folder too.</p>;
+  if (state === "sent") return <p className="st-good" role="status" style={{ maxWidth: 560 }}>If you bought something with this address, your keys and fresh download links are on their way. Look in your spam folder too.</p>;
   return (
     <form onSubmit={send} style={{ maxWidth: 560, display: "grid", gap: 14 }}>
       <div className="st-field">
@@ -30,7 +30,7 @@ export function LostKey() {
         <input id="lost-email" name="email" type="email" autoComplete="email" inputMode="email" spellCheck={false} required maxLength={254} />
       </div>
       {error && <p className="st-error" role="alert">{error}</p>}
-      <div><button className="st-btn" disabled={state === "busy"}>{state === "busy" ? "Sending…" : "Send my keys"}</button></div>
+      <div><button className="st-btn" disabled={state === "busy"}>{state === "busy" ? "Sending…" : "Send my keys and links"}</button></div>
     </form>
   );
 }

@@ -14,8 +14,12 @@ export interface ToolCopy {
   limits: string[];
   /** Questions only this tool gets asked. */
   faqs?: { question: string; answer: string }[];
-  /** Everything works for 7 days before paying. */
-  trial: boolean;
+  /** Free tier with offline Pro key upgrade, or one-time purchase with no free download. */
+  accessModel: "free-pro" | "paid-only";
+  /** Summary of what stays free (for Free + Pro apps). */
+  freeSummary?: string;
+  /** Summary of what the one-time Pro key unlocks (for Free + Pro apps). */
+  proSummary?: string;
   version: string;
   os: string;
   /** The live demo on the page, when a browser can run one. */
@@ -25,11 +29,12 @@ export interface ToolCopy {
 }
 
 const MAC = "macOS 13 or later, Apple silicon or Intel";
-const small = { trial: true, version: "2.1.0", os: MAC };
+const paid = { accessModel: "paid-only" as const, version: "3.1.0", os: MAC };
 
 export const TOOL_COPY: Record<string, ToolCopy> = {
   portpilot: {
-    ...small,
+    ...paid,
+    version: "2.2.0",
     headline: "See what is using a port, and stop it",
     lead: "PortPilot sits in the menu bar and lists every server on your Mac by project name. Stop one with a click instead of hunting for its process number.",
     accent: "#1f7a98",
@@ -48,8 +53,10 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
     ]
   },
   spaceex: {
-    trial: false,
-    version: "3.1.0",
+    accessModel: "free-pro",
+    freeSummary: "Scan your disk, inspect System Data, find duplicates and leftovers, and view the cleanup plan for free.",
+    proSummary: "Move selected files and app leftovers to the Trash, undo cleanups, and export Markdown reports.",
+    version: "3.1.1",
     os: MAC,
     headline: "See what is filling up your Mac",
     lead: "SpaceEX scans your disk, tells you in plain words what everything is, and shows what you can do without. Looking is free. You need a key only when you want it to clean.",
@@ -79,7 +86,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
     ]
   },
   devset: {
-    trial: true,
+    accessModel: "paid-only",
     version: "",
     os: MAC,
     headline: "Six small tools for people who build software",
@@ -97,8 +104,11 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
     limits: ["Each app has its own key, so you paste six keys once.", "New apps we make later are not part of the set."]
   },
   jsonlens: {
-    ...small,
-    version: "3.1.0",
+    accessModel: "free-pro",
+    freeSummary: "Format, minify, validate, inspect the outline, query with JSONPath, read JSONC/NDJSON, and generate Swift or TypeScript types.",
+    proSummary: "Redact sensitive keys, compare two documents semantically, generate and validate JSON Schemas, and export query results as CSV.",
+    version: "3.2.0",
+    os: MAC,
     headline: "Read, fix and format JSON on your Mac",
     lead: "Paste a response and see it as a clean outline. If something is wrong, JSONLens tells you the line and what is missing.",
     accent: "#4d69da",
@@ -120,8 +130,8 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
     limits: ["Strict JSON is the default; comments, trailing commas and JSON Lines are read when you turn on or paste them.", "Schema checks cover common keywords and local $ref; remote schemas are never fetched automatically.", "JSONPath covers paths, wildcards, slices, recursive keys and simple filters, not the whole specification.", "Redaction matches key names case-insensitively at any depth; it does not detect personal data inside free text or values under unrelated keys."]
   },
   hashcheck: {
-    ...small,
-    version: "3.1.0",
+    ...paid,
+    version: "3.2.0",
     headline: "Check that a download is the real one",
     lead: "Drop a file and paste the checksum from the download page. HashCheck tells you whether they match.",
     accent: "#2e7d6b",
@@ -139,8 +149,8 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
     limits: ["A matching checksum proves the file is the same one the page describes. It is not a virus scan.", "Manifest mode reads the usual sha256sum and BSD checksum files for SHA-256, SHA-512, SHA-384, SHA-1 and MD5.", "Release inspection hashes a disk image but does not mount it; zip contents are listed without opening files.", "Manifest comparison uses the hashes listed in the two manifests; it does not download or inspect the files themselves."]
   },
   timestamp: {
-    ...small,
-    version: "3.0.0",
+    ...paid,
+    version: "3.1.0",
     headline: "Turn any timestamp into a date you can read",
     lead: "Paste a number from a log or a date from an email. Timestamp works out what it is and shows it in every format you need.",
     accent: "#b85421",
@@ -159,8 +169,8 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
     limits: ["Dates without a time zone are read in your own time zone.", "Batch mode reports lines with a recognisable date or epoch; short numbers in a log are not guessed.", "Developer stamps are decoded automatically where the shape is clear. Snowflake IDs use Discord’s epoch; other systems use different epochs and can give a different date."]
   },
   subnetmate: {
-    ...small,
-    version: "3.0.0",
+    ...paid,
+    version: "3.1.0",
     headline: "Plan IPv4 networks without the mental math",
     lead: "Type an address and drag the slider. See the usable range, the mask and how many devices fit, then split it into smaller networks.",
     accent: "#336bc7",
@@ -178,8 +188,11 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
     limits: ["IPv4 planning, summarisation and VLSM; IPv6 has a calculator and equal splitting, not VLSM.", "VLSM plans whole subnets of fixed sizes; it does not split the leftover space into non-aligned ranges.", "Terraform and CloudFormation exports target AWS VPC subnets; IPv6 splitting works inside the lower 64 bits of a /64 or larger prefix."]
   },
   textdiff: {
-    ...small,
-    version: "3.1.0",
+    accessModel: "free-pro",
+    freeSummary: "Compare two plain texts side by side or in one column, ignore case or whitespace, and copy or save a unified patch.",
+    proSummary: "Compare folders, diff JSON by meaning, diff CSV rows by key, use the Merge workspace, and save standalone HTML reports.",
+    version: "3.2.0",
+    os: MAC,
     headline: "See exactly what changed between two texts",
     lead: "Paste two versions of a contract, a config or some code. TextDiff marks the changed words, not only the changed lines.",
     accent: "#278150",
@@ -199,8 +212,8 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
     limits: ["Text and folder modes compare plain UTF-8 files. JSON and CSV modes compare data, not Word or PDF files.", "Merge works on plain text line changes with two versions; it does not merge three versions or a Git base file."]
   },
   datecalc: {
-    ...small,
-    version: "3.0.0",
+    ...paid,
+    version: "3.1.0",
     headline: "Count working days between two dates",
     lead: "Pick two dates, or add days to one. DateCalc leaves out weekends and the holidays you add.",
     accent: "#c5445a",
@@ -217,8 +230,8 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
     limits: ["Holiday presets cover fixed national days only. Regional, religious and movable holidays vary and are not complete official calendars; add them yourself or import a calendar.", "ICS import reads all-day events only; timed events are skipped.", "Deadlines work in one time zone: the one this Mac is set to."]
   },
   margincalc: {
-    ...small,
-    version: "3.0.0",
+    ...paid,
+    version: "3.1.0",
     headline: "Know what you keep from every sale",
     lead: "Enter your cost and price. MarginCalc takes off tax, payment fees and discounts and shows the profit, margin and break-even point.",
     accent: "#1b8267",
@@ -235,8 +248,11 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
     limits: ["Tax rates are entered per sale; MarginCalc does not file taxes or know local rules.", "One product at a time. It is not a spreadsheet.", "Fee presets are published base rates for US cards; international surcharges and taxes vary."]
   },
   qrforge: {
-    ...small,
-    version: "3.1.1",
+    accessModel: "free-pro",
+    freeSummary: "Create single static Link, Wi-Fi, or Contact QR codes, check scan-back, and export or copy as PNG.",
+    proSummary: "UPI payment codes, centre logos with scan verification, SVG and PDF export, batch SVG+PNG folders, and verified A4 sticker print sheets.",
+    version: "3.2.0",
+    os: MAC,
     headline: "Make QR codes that never expire",
     lead: "Create codes for links, Wi-Fi, contact cards and UPI payments. QRForge reads each one back to check that it works before you print it.",
     demo: "qr",
@@ -255,8 +271,11 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
     limits: ["Because nothing sits in between, you cannot count scans or change the link after printing.", "Logo images are used for the current session only and are not saved in the app. Choose a small central logo and use Quartile or High repair.", "Batch mode reads one code per line: name and payload, separated by a comma or tab, or just the payload.", "UPI codes open a payment request in the payer’s app; QRForge does not confirm or process payments.", "Print sheets are saved as PDFs for your printer; the app does not print directly, and a software scan check does not replace testing a printed sheet with a phone."]
   },
   imageshrink: {
-    ...small,
-    version: "3.2.0",
+    accessModel: "free-pro",
+    freeSummary: "Compress one photo at a time to an exact byte limit, compare before and after, and strip hidden metadata.",
+    proSummary: "Batch compress folders, videos, form and passport pixel presets, Upload Checklists with verification, watched folders, and photo-to-PDF export.",
+    version: "3.3.0",
+    os: MAC,
     headline: "Get any photo or video under the size limit",
     lead: "The form says “200 KB at most”. Type the limit, drop your files, and ImageShrink makes each one fit with the best quality that size allows.",
     accent: "#177f7c",
@@ -281,8 +300,8 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
     ]
   },
   images2pdf: {
-    ...small,
-    version: "3.0.0",
+    ...paid,
+    version: "3.1.0",
     headline: "Turn photos and scans into one PDF",
     lead: "Drop in receipts, scans or photos, drag them into order and save a single PDF. Text stays sharp because pictures keep their full resolution.",
     accent: "#a86214",
@@ -298,8 +317,8 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
     limits: ["It does not recognise text in scans.", "PDF pages keep their original size and cannot be shrunk by the file size limit; only image pages are reduced.", "It combines and orders pages. It does not split a PDF into separate files or edit text inside one."]
   },
   captionwala: {
-    trial: true,
-    version: "1.0.0",
+    accessModel: "paid-only",
+    version: "1.1.0",
     os: "macOS 26 or later, Apple silicon",
     headline: "Hinglish captions for your videos",
     lead: "Speak the way you normally do. CaptionWala writes it as “photo ko yahan dalo”, in English letters, and puts it on the video. Your video never leaves your Mac.",
@@ -319,14 +338,16 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       "It adds captions. It does not cut or join videos."
     ],
     faqs: [
-      { question: "How accurate is it?", answer: "We tried it on 58 public recordings of people teaching in Hinglish. It got about 93 of every 100 words right. Your own voice, microphone and topic will differ, so try it on your videos during the free week." },
+      { question: "How accurate is it?", answer: "We tried it on 58 public recordings of people teaching in Hinglish. It got about 93 of every 100 words right. Your own voice, microphone and topic will differ. If it does not work on your Mac or match this page, write to us within 7 days." },
       { question: "Does it need the internet?", answer: "Only once, when macOS downloads Apple's speech files for your language. After that it works offline. Your video is not uploaded." },
       { question: "Can it do other languages?", answer: "Yes, every language Apple's speech recognition offers on your Mac, English included. We have only measured Hinglish." },
       { question: "Is it built on open source?", answer: "Yes. It grew from Captioner, a free and open source app by Stephen Robles. We added Hinglish as the starting point, a cleaner spelling of common Hindi words and our support. The MIT licence of Captioner comes with the app." }
     ]
   },
   glowcue: {
-    trial: true,
+    accessModel: "free-pro",
+    freeSummary: "Preview and simulate every status cue visually around the notch or top line.",
+    proSummary: "Connect live Claude Code and Codex hooks, Terminal CLI cues, and keyboard, Caps Lock, and MagSafe hardware lights.",
     version: "1.0.0",
     os: "macOS 13 or later, Apple silicon",
     headline: "Status lights for your coding agents",

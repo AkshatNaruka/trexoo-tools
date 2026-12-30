@@ -7,9 +7,7 @@
  */
 
 /** The release with the current apps. Upload its files before deploying the site. */
-export const RELEASE_TAG = "v2.2.0";
-/** Notchly did not change, so it stays on the earlier release. */
-const PREVIOUS_RELEASE_TAG = "v2.0.0";
+export const RELEASE_TAG = "v2.3.0";
 export const RELEASE_REPO = "AkshatNaruka/trexoo-tools";
 export const RELEASE_PAGE = `https://github.com/${RELEASE_REPO}/releases/tag/${RELEASE_TAG}`;
 export const RELEASE_LATEST = `https://github.com/${RELEASE_REPO}/releases/latest`;
@@ -22,8 +20,18 @@ export interface ReleaseAsset {
   sha256: string;
 }
 
-/** Files that still live on the earlier release. */
-export const ON_PREVIOUS_RELEASE = new Set(["Notchly-1.1.0.dmg", "Notchly.zip"]);
+/** Public Track A archives served directly without a purchase token. */
+export const PUBLIC_DOWNLOAD_FILES = new Set([
+  "SpaceEX.zip",
+  "ImageShrink.zip",
+  "QRForge.zip",
+  "JSONLens.zip",
+  "TextDiff.zip",
+  "Notchly.zip",
+]);
+
+/** Files that still live on an earlier release. */
+export const ON_PREVIOUS_RELEASE = new Set<string>();
 
 export interface ToolDownload {
   slug: string;
@@ -49,7 +57,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "CaptionWala",
     zip: {
       file: "CaptionWala.zip",
-      sha256: "f7e67f6fdf99d76424f18cb7b6a2b8b7b843250b7ed59b5d4cd3eb8551902c6f",
+      sha256: "d8d3e2d3e3a454bbf30b37ab74d1db0c476ac43af427289b7ed3c068b7e12d1d",
     },
   },
   spaceex: {
@@ -57,19 +65,15 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "SpaceEX",
     zip: {
       file: "SpaceEX.zip",
-      sha256: "7b59627d334098f85b149cf62e3c087826da138345cfc2f607adc138f0ab6aac",
+      sha256: "b0500e5dd0d550383cae9c56b886a18af93786343d4173d9999ce4fefab80c37",
     },
   },
   notchly: {
     slug: "notchly",
     name: "Notchly",
-    dmg: {
-      file: "Notchly-1.1.0.dmg",
-      sha256: "40a99fab95fbd2031e928bcb271f3083f4b4c63a699096070b67ff2d7793d590",
-    },
     zip: {
       file: "Notchly.zip",
-      sha256: "d54f0cdcbc49ff955bd7b0b4a53d27c84f348dbb434768e6f2fad0f228af0da6",
+      sha256: "dafbea95ea9e10f05d1b77ffad9a2a66380a38c66422f20383afa73e682c0932",
     },
   },
   portpilot: {
@@ -77,7 +81,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "PortPilot",
     zip: {
       file: "PortPilot.zip",
-      sha256: "3c23fc80c7cc714061f6e842bd2675bc4837373af16d24d0410eedc4b760bba3",
+      sha256: "b4b435f9428d8fd3e72282b2993e403c4f2c802ec24dd2c606845840f3de163d",
     },
   },
   jsonlens: {
@@ -85,7 +89,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "JSONLens",
     zip: {
       file: "JSONLens.zip",
-      sha256: "b300f3bb9a16febca99e5f1119521bf93c58bf54b527d9edcf6e50664965c031",
+      sha256: "f0337487a0f72b0cc802f50d3f7068ec670c136bc18adb1053561013ca3bedc4",
     },
   },
   hashcheck: {
@@ -93,7 +97,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "HashCheck",
     zip: {
       file: "HashCheck.zip",
-      sha256: "f482903745288951540b47b0929caba5b434ee0e1a549c22aeb4e6bdd73eafe5",
+      sha256: "f41d8e398fcb8ea5bee1d180de96667e705041d4bbc4925f2ea097cf279ae301",
     },
   },
   timestamp: {
@@ -101,7 +105,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "Timestamp",
     zip: {
       file: "Timestamp.zip",
-      sha256: "5c04210e4d103d5ececcb20ea9074d51e45311d9d1d9c0ddc1d73b75f8102a94",
+      sha256: "de5b30aa3a317d825e99acb2ba8c9ba1d6a1aaeceec8d912e6fd5462ee72efad",
     },
   },
   subnetmate: {
@@ -109,7 +113,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "SubnetMate",
     zip: {
       file: "SubnetMate.zip",
-      sha256: "94319d5811aa40bb5d8ecc01668a568c23d0f6ff996901d4b00213ead1e5cfd0",
+      sha256: "a06c5552980ce762f17a57e871b5b7f93798a8691398db6703ad2e47bd5d3e92",
     },
   },
   textdiff: {
@@ -117,7 +121,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "TextDiff",
     zip: {
       file: "TextDiff.zip",
-      sha256: "d06141e210c1bdeb6dbc663657ead64b10932e58ba68245db8e1d043c7f7b39c",
+      sha256: "38e7c273fa4f9711271eaa6b75296e54fe8e13348e3231f15a81e5df59b33a28",
     },
   },
   datecalc: {
@@ -125,7 +129,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "DateCalc",
     zip: {
       file: "DateCalc.zip",
-      sha256: "013c03792b79821a4b1c25a3df0d92bc01a1647b5b30f65121d9cda150afa372",
+      sha256: "67bcc534bc09a120beedaed8e75969cfef51143ca4f0b57d00f0c7cb9a0c82a1",
     },
   },
   margincalc: {
@@ -133,7 +137,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "MarginCalc",
     zip: {
       file: "MarginCalc.zip",
-      sha256: "23cb06973538511a4482c717c9fb997a8af4a5b5e51339f01bf0a76303d9defd",
+      sha256: "c8203ed1d3d92123d4b50c3fe5846cb732d2d20041cdfab65435ec543cec78e9",
     },
   },
   qrforge: {
@@ -141,7 +145,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "QRForge",
     zip: {
       file: "QRForge.zip",
-      sha256: "cc27b9c12bd2b746cb0451b031af9132b0b4b94eb36cb36f852c399b57c64991",
+      sha256: "35f5693869d062b6bb401ab357c7e5f52e0c1ce718271f8a5672a7e144491d66",
     },
   },
   imageshrink: {
@@ -149,7 +153,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "ImageShrink",
     zip: {
       file: "ImageShrink.zip",
-      sha256: "74b9bf46d197a0ca9a507ef494dc0d10b36515a9b502fe531e3cb24626d15bd5",
+      sha256: "6d0f90ab84f3350c83c8c5d8b639e235cfc32a29049c29936770260d847c67a4",
     },
   },
   images2pdf: {
@@ -157,7 +161,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "Images2PDF",
     zip: {
       file: "Images2PDF.zip",
-      sha256: "13367cdf0eeaf02acfdce8e556a1b76199e11b7934ffa25b433ed33381e64f21",
+      sha256: "d00e707008541e9df79926551a5e023ef12f103f06ca1f9af56d2d11d9ccb299",
     },
   },
 };
@@ -166,8 +170,7 @@ export const SHA256SUMS_URL = `${RELEASE_BASE}/SHA256SUMS.txt`;
 
 /** Direct download URL for a release asset. */
 export function assetUrl(file: string): string {
-  const base = ON_PREVIOUS_RELEASE.has(file) ? RELEASE_BASE.replace(RELEASE_TAG, PREVIOUS_RELEASE_TAG) : RELEASE_BASE;
-  return `${base}/${file}`;
+  return `${RELEASE_BASE}/${file}`;
 }
 
 /**

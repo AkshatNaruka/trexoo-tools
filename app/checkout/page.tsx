@@ -43,19 +43,24 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
             <h1>{formatUSD(product.priceUSD)}, once</h1>
             <p className="st-lead">{product.line}</p>
             <ul className="st-ticks" style={{ marginTop: 26 }}>
-              <li>Your {product.includes ? "six keys arrive" : "key arrives"} by email, a moment after you pay.</li>
-              <li>Runs on {product.copy?.os ?? "macOS 14 or later"}. The installer checks your Mac before installing.</li>
+              <li>Your {product.includes ? "six keys and download links arrive" : "key arrives"} by email, a moment after you pay.</li>
+              <li>Runs on {product.copy?.os ?? "macOS 13 or later, Apple silicon or Intel"}. The installer checks your Mac before installing.</li>
               <li>Updates are included. There is no subscription.</li>
-              <li>All sales are final. {product.copy?.trial === false ? "Scan for free" : "Try it free"} before you pay. <a className="st-link" href="/refund">Read more</a></li>
+              <li>
+                {product.accessModel === "free-pro"
+                  ? "Use the free version first. Pro upgrades are final unless something goes wrong. "
+                  : "One-time purchase, no trial. If it cannot run on your Mac or does not match its page, write within 7 days. "}
+                <a className="st-link" href="/refund">Read more</a>
+              </li>
             </ul>
           </div>
           <div className="st-demo">
             {storeReadiness().ready ? <CheckoutForm slug={slug} /> : (
               <div style={{ display: "grid", gap: 14 }}>
                 <h2 style={{ fontSize: "1.4rem" }}>Buying is paused for a moment</h2>
-                <p>We are working on the shop, so you cannot pay right now. {product.copy?.trial ? `You can start the free trial of ${name} and buy it from the app later.` : "Please try again soon."}</p>
+                <p>We are working on the shop, so you cannot pay right now. {product.accessModel === "free-pro" ? `You can download and use the free version of ${name} and unlock Pro later.` : "Please try again soon."}</p>
                 <div className="st-row">
-                  {product.copy?.trial && <a className="st-btn" href={`/${slug}#install`}>Try it free</a>}
+                  {product.accessModel === "free-pro" && <a className="st-btn" href={`/${slug}#install`}>Download free</a>}
                   <a className="st-link" href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`Buying ${name}`)}`}>Tell me when it is back</a>
                 </div>
               </div>
