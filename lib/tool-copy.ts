@@ -256,7 +256,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
   },
   imageshrink: {
     ...small,
-    version: "3.1.0",
+    version: "3.2.0",
     headline: "Get any photo or video under the size limit",
     lead: "The form says “200 KB at most”. Type the limit, drop your files, and ImageShrink makes each one fit with the best quality that size allows.",
     accent: "#177f7c",
@@ -271,9 +271,10 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "Removes hidden details", text: "Shows what it found, such as the place and the camera, and leaves it out." },
       { title: "Many at once", text: "Drop a hundred files or a folder. You see at once which ones fit." },
       { title: "Originals stay as they are", text: "New files end in “-small”. Nothing is ever replaced." },
-      { title: "Form and photo presets", text: "Pick an upload limit or a document size such as India passport 35×45 mm (413×531 px), UK/Schengen, US passport 2×2 in or a profile square. Photos are turned upright, cropped from the centre and fitted to the exact pixels and byte limit." }
+      { title: "Form and photo presets", text: "Pick an upload limit or a document size such as India passport 35×45 mm (413×531 px), UK/Schengen, US passport 2×2 in or a profile square. Photos are turned upright, cropped from the centre and fitted to the exact pixels and byte limit." },
+      { title: "Upload checklists with verification", text: "Save required slots such as Portrait, Signature and Document with exact pixel, byte and naming rules. Drop an applicant folder, adjust crops, flag missing or duplicate files, and verify every exported file back from disk." }
     ],
-    limits: ["Cannot save WebP, because macOS cannot write it.", "Watching a folder stops when you quit the app.", "A long video cannot fit in a few megabytes and still look good. ImageShrink tells you when a limit is too small.", "Photo presets match dimensions and size only; they do not check head position, background or each authority's acceptance rules."],
+    limits: ["Cannot save WebP, because macOS cannot write it.", "Watching a folder stops when you quit the app.", "A long video cannot fit in a few megabytes and still look good. ImageShrink tells you when a limit is too small.", "Photo presets match dimensions and size only; they do not check head position, background or each authority's acceptance rules.", "Checklists store rules only, never customer files or names; manual crop review stays separate from mechanical checks."],
     faqs: [
       { question: "Does it lower the quality?", answer: "Yes, as little as the limit allows. A file that already fits is not made worse. Drag across the preview to check it before saving." },
       { question: "Is 200 KB counted as 200,000 or 204,800 bytes?", answer: "As 200,000, like Finder does. That is the smaller of the two, so the file passes either way." }

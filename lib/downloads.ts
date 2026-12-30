@@ -149,7 +149,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "ImageShrink",
     zip: {
       file: "ImageShrink.zip",
-      sha256: "e774890422a9cb32ddd35fe168c89679f5bd2fa3837fc9241465d0b20314c624",
+      sha256: "74b9bf46d197a0ca9a507ef494dc0d10b36515a9b502fe531e3cb24626d15bd5",
     },
   },
   images2pdf: {

@@ -1,8 +1,9 @@
 import { formatUSD, getProductBySlug, getProductFaqs, priceApart, PRODUCTS, type Product } from "@/lib/products";
 import { getAlternativesForProduct } from "@/lib/alternatives";
 import { SHOTS } from "@/lib/shots";
+import { DevSetCalculator } from "./DevSetCalculator";
 import { Demo } from "./demos/Demo";
-import { Install } from "./Install";
+import { DownloadLink, Install } from "./Install";
 import { Faq, Shell } from "./Shell";
 import { ToolList } from "./ToolList";
 
@@ -81,15 +82,71 @@ export function ToolPage({ product }: { product: Product }) {
         </section>
       )}
 
+      {slug === "imageshrink" && (
+        <section className="st-in">
+          <div className="st-buy">
+            <div>
+              <h2>Try a synthetic sample pack</h2>
+              <p style={{ marginTop: 10 }}>Test the three-role Upload Checklist on zero-PII sample files: a rotated HEIC portrait with synthetic GPS/camera tags, a transparent PNG signature, and a document scan photo.</p>
+              <div className="st-row">
+                <DownloadLink className="st-btn plain" href="/samples/imageshrink-sample.zip" slug="imageshrink" method="sample">Download sample ZIP</DownloadLink>
+              </div>
+            </div>
+            <div>
+              <h3>When a free tool is enough</h3>
+              <p style={{ marginTop: 10 }} className="st-soft">For one occasional holiday photo, macOS Preview or a free compressor is enough. ImageShrink earns its price when you repeatedly hit strict pixel, byte, orientation, and EXIF rules across batches or applicant folders.</p>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {slug === "qrforge" && (
+        <section className="st-in">
+          <div className="st-buy">
+            <div>
+              <h2>When a free tool is enough</h2>
+              <p style={{ marginTop: 10 }} className="st-soft">For one occasional link, any free static QR generator is fine. QRForge pays off when you need offline batch SVG and PNG exports, no tracking redirects, and A4 sticker sheets where skipped or unreadable cells are caught before printing.</p>
+            </div>
+            <div>
+              <h3>No silent omissions</h3>
+              <p style={{ marginTop: 10 }} className="st-soft">Every row on a print sheet keeps its line number. If a row is blank or too long, or a rendered PDF cell fails scan-back, QRForge stops and names the row before writing over an existing file.</p>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {slug === "devset" && (
+        <>
+          <DevSetCalculator />
+          <section className="st-in">
+            <div className="st-buy">
+              <div>
+                <h2>Try a 3-step incident sample</h2>
+                <p style={{ marginTop: 10 }}>Practice an offline support ticket with synthetic data (no real emails or tokens):</p>
+                <ol className="st-steps" style={{ marginTop: 12 }}>
+                  <li>Open <code>service-a.log</code> in Timestamp to line up mixed epoch seconds, milliseconds, and ISO timestamps.</li>
+                  <li>Open <code>response-before.json</code> in JSONLens to redact synthetic email and token keys before sharing.</li>
+                  <li>Compare <code>response-before.json</code> and <code>response-after.json</code> in TextDiff to spot the changed price and status by path.</li>
+                </ol>
+              </div>
+              <div style={{ alignSelf: "center" }}>
+                <DownloadLink className="st-btn plain" href="/samples/devset-incident-sample.zip" slug="devset" method="sample">Download incident sample ZIP</DownloadLink>
+                <p className="st-small" style={{ marginTop: 10 }}>All records use <code>example.invalid</code> addresses and synthetic tokens.</p>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
       {devset && (
         <section className="st-in">
           <div className="st-buy">
             <div>
-              <h3>Get the Developer set</h3>
-              <p style={{ marginTop: 10 }}>Buy {name} on its own, or get all six developer apps together for {formatUSD(devset.priceUSD)} once. One by one they cost {formatUSD(priceApart(devset))}. Each arrives with its own key.</p>
+              <h3>Check the Developer set math</h3>
+              <p style={{ marginTop: 10 }}>Buy {name} on its own for {formatUSD(product.priceUSD)}. Only pick the {formatUSD(devset.priceUSD)} Developer set if the tools you actually need total more than {formatUSD(devset.priceUSD)} (for example, JSONLens, TextDiff and Timestamp cost $14.97 individually).</p>
             </div>
-            <div>
-              <a className="st-btn" href="/devset">See the Developer set</a>
+            <div style={{ alignSelf: "center" }}>
+              <a className="st-btn" href="/devset#calculator">Check your mix on the Developer set calculator</a>
             </div>
           </div>
         </section>

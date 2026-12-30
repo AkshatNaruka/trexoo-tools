@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { Shell } from "@/components/store/Shell";
-import { CopyLine } from "@/components/store/Install";
+import { CopyLine, DownloadLink } from "@/components/store/Install";
 import { curlCommandFor, DOWNLOADS, downloadUrlFor, SHA256SUMS_URL } from "@/lib/downloads";
 import { NOTARISED, PRODUCTS, tryLabel, WARNING_FAQ } from "@/lib/products";
 import { SITE_URL } from "@/lib/site";
@@ -22,7 +22,7 @@ export default function DownloadsPage() {
       <section className="st-in" style={{ paddingTop: 0 }}>
         <h2>Install with one line</h2>
         <p style={{ maxWidth: 700, marginBottom: 14 }}>Open Terminal, paste this line and press Return. It puts ImageShrink in your Applications folder, and macOS opens it without a warning. Change the last word for another app.</p>
-        <div style={{ maxWidth: 820 }}><CopyLine text={curlCommandFor("imageshrink")} /></div>
+        <div style={{ maxWidth: 820 }}><CopyLine text={curlCommandFor("imageshrink")} trackSlug="imageshrink" /></div>
         <p className="st-small" style={{ marginTop: 12 }}>It checks each file and never asks for your password. You can read <a className="st-link" href="/install.sh">the script</a> first. <a className="st-link" href={SHA256SUMS_URL}>Checksums of all files</a>.</p>
       </section>
       <section className="st-in" >
@@ -40,7 +40,7 @@ export default function DownloadsPage() {
                     <span className="st-soft" style={{ display: "block", marginLeft: 48, fontSize: "0.82rem" }}>{p.copy?.os ?? "macOS 14 or later"}</span>
                   </td>
                   <td className="st-soft">{tryLabel(p).replace(/^./, (c) => c.toUpperCase())}</td>
-                  <td><a className="st-link" href={downloadUrlFor(p.slug)}>Download<span className="st-soft"> {(dmg ?? zip).file.split(".").pop()!.toUpperCase()}</span></a></td>
+                  <td><DownloadLink className="st-link" href={downloadUrlFor(p.slug)} slug={p.slug} method={(dmg ?? zip).file.toLowerCase().endsWith(".dmg") ? "dmg" : "zip"}>Download<span className="st-soft"> {(dmg ?? zip).file.split(".").pop()!.toUpperCase()}</span></DownloadLink></td>
                 </tr>
               );
             })}
