@@ -72,7 +72,7 @@ const HERO_CSS = `
 
 /** The notch with a glow that cycles through the four cue meanings. */
 function GlowCueHero() {
-  const notch = "M 420 0 V 34 Q 420 52 438 52 H 562 Q 580 52 580 34 V 0";
+  const notch = "M 405 0 V 20 Q 405 32 417 32 H 583 Q 595 32 595 20 V 0";
   return (
     <div
       className="gc-hero"
@@ -100,9 +100,9 @@ function GlowCueHero() {
 
         {HERO_STATES.map((state, i) => (
           <g key={state.id} className={`gc-state s${i + 1}`} style={{ color: state.color }}>
-            <path d={notch} fill="none" stroke={state.color} strokeWidth="20" strokeLinecap="round" opacity="0.16" style={{ filter: `blur(8px)` }} />
-            <path d={notch} fill="none" stroke={state.color} strokeWidth="7" strokeLinecap="round" style={{ filter: `drop-shadow(0 0 8px ${state.color}) drop-shadow(0 0 18px ${state.color})` }} />
-            <path d={notch} fill="none" stroke="#ffffff" strokeWidth="1.8" strokeLinecap="round" opacity="0.55" />
+            <path d={notch} fill="none" stroke={state.color} strokeWidth="16" strokeLinecap="round" opacity="0.18" style={{ filter: `blur(6px)` }} />
+            <path d={notch} fill="none" stroke={state.color} strokeWidth="5.5" strokeLinecap="round" style={{ filter: `drop-shadow(0 0 7px ${state.color}) drop-shadow(0 0 16px ${state.color})` }} />
+            <path d={notch} fill="none" stroke="#ffffff" strokeWidth="1.4" strokeLinecap="round" opacity="0.5" />
             <text
               x="500" y="478" textAnchor="middle"
               fill={state.color}
@@ -120,12 +120,12 @@ function GlowCueHero() {
         ))}
 
         {/* Pointing arrow from the handwritten meaning to the glow */}
-        <path d="M 676 432 C 752 366 730 178 600 92" fill="none" stroke="#ffffff" strokeWidth="4.5" strokeLinecap="round" opacity="0.92" />
-        <path d="M 622 110 L 600 92 L 618 124" fill="none" stroke="#ffffff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.92" />
+        <path d="M 676 432 C 746 372 728 166 608 74" fill="none" stroke="#ffffff" strokeWidth="4.5" strokeLinecap="round" opacity="0.92" />
+        <path d="M 628 92 L 608 74 L 626 106" fill="none" stroke="#ffffff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.92" />
 
-        <ellipse cx="500" cy="0" rx="82" ry="6" fill="rgba(0,0,0,0.45)" />
+        <ellipse cx="500" cy="0" rx="98" ry="5" fill="rgba(0,0,0,0.45)" />
         <path d={notch + " Z"} fill="#020307" />
-        <circle cx="500" cy="15" r="4" fill="#232a3d" />
+        <circle cx="500" cy="10" r="3.5" fill="#232a3d" />
 
         <g fontFamily="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" fontSize="15" fill="rgba(255,255,255,0.48)">
           <circle cx="412" cy="582" r="5" fill="#14D9F5" />
