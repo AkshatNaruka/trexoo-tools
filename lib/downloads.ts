@@ -49,7 +49,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "CaptionWala",
     zip: {
       file: "CaptionWala.zip",
-      sha256: "95187e5baf019239060a37606fc325bbd14b9da7d8b6d8fb8e266d21e9f97266",
+      sha256: "8065f40d7e362ff7cc67b56414cdb8f90ef86e4d4b75838d3a00d9feaa080537",
     },
   },
   spaceex: {
@@ -57,7 +57,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "SpaceEX",
     zip: {
       file: "SpaceEX.zip",
-      sha256: "ba6b4661f1b0f15d2867cd5281559852d9030a0d4f9740ee2e7df51811244111",
+      sha256: "431c92785d50f6d4841cf87fa89db1c257a8af957b83f68a9c6cf06b4b0f3f56",
     },
   },
   notchly: {
@@ -77,7 +77,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "PortPilot",
     zip: {
       file: "PortPilot.zip",
-      sha256: "dcc6874e4492499d247d04fc0979d56ee922bcfd63d5295f1abeb4ca913dc57c",
+      sha256: "18e71037252ce9029438184668a66cdd5844dfb2ae064c109bc64d0074469902",
     },
   },
   jsonlens: {
@@ -85,7 +85,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "JSONLens",
     zip: {
       file: "JSONLens.zip",
-      sha256: "ad6de563d77cc567ac7f345fb7b2e14f059484a44d273ee2b8d7db18b4c1e13a",
+      sha256: "331c2bc2c4c8fddd7f6188b18cfe2b9da5bebc53f2f8cdde90764c09f2c24ebf",
     },
   },
   hashcheck: {
@@ -93,7 +93,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "HashCheck",
     zip: {
       file: "HashCheck.zip",
-      sha256: "7e3c9af05636014c87328c7934d10e7033f117d497753778410ca5e43d2bd9d8",
+      sha256: "b7a44dfd746477ec687ad47dba0008072ff38dad6f0c825470a86bd50a8eef05",
     },
   },
   timestamp: {
@@ -101,7 +101,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "Timestamp",
     zip: {
       file: "Timestamp.zip",
-      sha256: "b7a10f5180e840413d40a2597472f6de4458995b7d0a9526239920a1242c3faa",
+      sha256: "f3a2fc7529cc6d23a5091f6fc87ea62d968209dd83f1f3b63b4a8ae0e05cc8d9",
     },
   },
   subnetmate: {
@@ -109,7 +109,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "SubnetMate",
     zip: {
       file: "SubnetMate.zip",
-      sha256: "1ec594353c98f0d700b521c3d03e5f33bb5fd849eb9c72e8b0eda951bca9069b",
+      sha256: "81f7bb4b28c1ef4159026bd6a7137ec40837e332fa4dced6737e693bba9486bd",
     },
   },
   textdiff: {
@@ -117,7 +117,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "TextDiff",
     zip: {
       file: "TextDiff.zip",
-      sha256: "d9c02c25b978adc1154876f794c81f846c558f1d7bd125d1097233496edf542a",
+      sha256: "a695755a884e818741ec663978ecdbd1b14abe47885b812999ccd88e301fe547",
     },
   },
   datecalc: {
@@ -125,7 +125,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "DateCalc",
     zip: {
       file: "DateCalc.zip",
-      sha256: "70da7ecc19c4aaa3f58f55cb9fb50c35cc4d936abc3f1e1e2e0a4b58e143e56d",
+      sha256: "3e925baa4e145cd328ec4760677f103563411423a3b1f2c78b1f7c72297f78a3",
     },
   },
   margincalc: {
@@ -133,7 +133,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "MarginCalc",
     zip: {
       file: "MarginCalc.zip",
-      sha256: "bd9f432087f859e7cb3e315118db387cfb540d7f458e7fd15f12847a6fe99d02",
+      sha256: "ad327e1c2f643968fddb9d28ec07f2deb4d04478eab275ad8448e109f2c28497",
     },
   },
   qrforge: {
@@ -141,7 +141,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "QRForge",
     zip: {
       file: "QRForge.zip",
-      sha256: "0807f37e025d3e0d34aa317cb0b5225f732c3354f87873c30179cc5b3a54752c",
+      sha256: "c43dd275f1d3d9210b773ca3df53fed1cc2f33d1634187d0769959415b458067",
     },
   },
   imageshrink: {
@@ -149,7 +149,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "ImageShrink",
     zip: {
       file: "ImageShrink.zip",
-      sha256: "afab291686289b31e5fbfbd67bba9d3f05a537bacf1c095eb2e04d809fd43533",
+      sha256: "0ee333f8efab7fcf75181d65d2a126f2902490d17fbd88010123240127d2ef31",
     },
   },
   images2pdf: {
@@ -157,7 +157,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "Images2PDF",
     zip: {
       file: "Images2PDF.zip",
-      sha256: "8412bdc40c9d4dc7f832729944e755aad3d17ab920257b20ee59dd76f37da72e",
+      sha256: "960bf607d6573f910229d239f0e1315466179c0324a329740360ebe6113786cd",
     },
   },
 };

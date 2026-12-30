@@ -194,7 +194,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
   },
   datecalc: {
     ...small,
-    version: "2.2.0",
+    version: "3.0.0",
     headline: "Count working days between two dates",
     lead: "Pick two dates, or add days to one. DateCalc leaves out weekends and the holidays you add.",
     accent: "#c5445a",
@@ -205,15 +205,16 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "See every day that counts", text: "A calendar shows working days, weekends and holidays. Click a day to mark it as a holiday. It is remembered and left out." },
       { title: "Add or take away days", text: "Find the date 10 working days from now." },
       { title: "The details", text: "Calendar days, weeks, months and ISO week numbers, each ready to copy." },
-      { title: "Working-hour deadlines", text: "Set your work start and end times, then add working hours. It lands on the exact minute and skips weekends and holidays." }
+      { title: "Working-hour deadlines", text: "Set your work start and end times, then add working hours. It lands on the exact minute and skips weekends and holidays." },
+      { title: "Holiday presets and calendar files", text: "Start with fixed national holidays for India, the US or the UK, import all-day events from an .ics calendar or a YYYY-MM-DD list, and export your holidays as .ics." }
     ],
-    limits: ["You add public holidays yourself. There is no built-in calendar for each country.", "Deadlines work in one time zone: the one this Mac is set to."]
+    limits: ["Holiday presets cover fixed national days only. Regional, religious and movable holidays vary and are not complete official calendars; add them yourself or import a calendar.", "ICS import reads all-day events only; timed events are skipped.", "Deadlines work in one time zone: the one this Mac is set to."]
   },
   margincalc: {
     ...small,
-    version: "2.2.0",
+    version: "3.0.0",
     headline: "Know what you keep from every sale",
-    lead: "Enter your cost and price. MarginCalc takes off payment fees and discounts and shows the profit, margin and break-even point.",
+    lead: "Enter your cost and price. MarginCalc takes off tax, payment fees and discounts and shows the profit, margin and break-even point.",
     accent: "#1b8267",
     demo: "margin",
     pictureAlt: "MarginCalc showing $29.28 kept from every sale, a wide bar of cost, fee and profit, and what discounts would do.",
@@ -222,15 +223,16 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "Fees included", text: "Choose a card fee or enter your own percentage and fixed amount." },
       { title: "What a sale really costs", text: "See how many more you must sell to earn the same at 10, 20, 30 and 50 percent off." },
       { title: "Break-even", text: "Enter your monthly costs to see how many sales cover them." },
-      { title: "Compare checkout fees", text: "See what one sale keeps on Dodo Payments, Stripe, PayPal, Polar, Paddle, Gumroad, Etsy and the App Store, sorted by profit, and apply a rate with one click." }
+      { title: "Compare checkout fees", text: "See what one sale keeps on Dodo Payments, Stripe, PayPal, Polar, Paddle, Gumroad, Etsy and the App Store, sorted by profit, and apply a rate with one click." },
+      { title: "Tax included or added on top", text: "Put in VAT, GST or sales tax and choose whether your price already contains it. Tax comes out before profit, and the fee is estimated on what the customer is charged." }
     ],
-    limits: ["It does not calculate taxes.", "One product at a time. It is not a spreadsheet.", "Fee presets are published base rates for US cards; international surcharges and taxes vary."]
+    limits: ["Tax rates are entered per sale; MarginCalc does not file taxes or know local rules.", "One product at a time. It is not a spreadsheet.", "Fee presets are published base rates for US cards; international surcharges and taxes vary."]
   },
   qrforge: {
     ...small,
-    version: "2.2.0",
+    version: "3.0.0",
     headline: "Make QR codes that never expire",
-    lead: "Create codes for links, Wi-Fi and contact cards. QRForge reads each one back to check that it works before you print it.",
+    lead: "Create codes for links, Wi-Fi, contact cards and UPI payments. QRForge reads each one back to check that it works before you print it.",
     demo: "qr",
     accent: "#3d6175",
     pictureAlt: "QRForge with a large QR code for a menu link, six color pairs to choose from and the words “Read back and correct”.",
@@ -239,9 +241,11 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "Sharp at any size", text: "Save as SVG or PDF for print, or PNG up to poster size." },
       { title: "Your colors and shape", text: "Start from six color pairs that scan well or pick your own, in squares or dots." },
       { title: "No middleman", text: "The link is inside the code itself. No short link, no account, nothing that can be switched off later." },
-      { title: "Batch codes in one go", text: "Paste name and payload lines and save every code as SVG and 1024px PNG in one folder, using the same colours and shape." }
+      { title: "Batch codes in one go", text: "Paste name and payload lines and save every code as SVG and 1024px PNG in one folder, using the same colours and shape." },
+      { title: "Sticker print sheets", text: "Turn a batch into an A4 PDF sheet with cut guides and a label under each code. Pick 2–6 columns and 4–10 rows per page." },
+      { title: "UPI payment codes", text: "Build a UPI link with payee ID, name and optional amount and note for Indian payment apps. Leave the amount empty to let the payer choose." }
     ],
-    limits: ["Because nothing sits in between, you cannot count scans or change the link after printing.", "No logo in the middle.", "Batch mode reads one code per line: name and payload, separated by a comma or tab, or just the payload."]
+    limits: ["Because nothing sits in between, you cannot count scans or change the link after printing.", "No logo in the middle.", "Batch mode reads one code per line: name and payload, separated by a comma or tab, or just the payload.", "UPI codes open a payment request in the payer’s app; QRForge does not confirm or process payments.", "Print sheets are saved as PDFs for your printer; the app does not print directly."]
   },
   imageshrink: {
     ...small,
