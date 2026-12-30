@@ -41,7 +41,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "GlowCue",
     zip: {
       file: "GlowCue.zip",
-      sha256: "f6d016f6af448636fd484d3016291bc2ea60a0cb85d1214f9b27d25946aedb6b",
+      sha256: "dcfd61dbf46846cbab5cc03b715e37a09ed7949753b118142f9450d2168279ba",
     },
   },
   captionwala: {

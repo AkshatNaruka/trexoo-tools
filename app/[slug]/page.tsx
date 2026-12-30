@@ -18,14 +18,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const product = getProductBySlug((await params).slug);
   if (!product) return { title: "Page not found | Trexoo" };
   const title = `${product.name}: ${product.line} | Trexoo`;
-  const description = `${product.description} ${formatUSD(product.priceUSD)} once, no subscription.`;
+  const price = product.paused ? "Currently free." : `${product.draft ? "Coming soon for " : ""}${formatUSD(product.priceUSD)} once.`;
+  const description = `${product.description} ${price}`;
   const url = `${SITE_URL}/${product.slug}`;
   const images = product.copy ? [{ url: `${SITE_URL}/images/og/${product.slug}.jpg`, width: 1200, height: 630 }] : [`${SITE_URL}/og.png`];
   return {
     title,
     description,
-    alternates: { canonical: url },
-    robots: product.draft ? { index: false } : undefined,
+    alternates: { canonical: url, types: { "text/markdown": `${url}/llms.txt` } },
     openGraph: { title, description, url, siteName: "Trexoo", type: "website", images },
     twitter: { card: "summary_large_image", title, description, images }
   };
@@ -37,21 +37,20 @@ export default async function ProductPage({ params }: PageProps) {
 
   return (
     <>
-      {!product.draft && (
-        <JsonLd data={{
-          "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          name: product.name,
-          description: product.description,
-          applicationCategory: "UtilitiesApplication",
-          operatingSystem: product.copy?.os ?? "macOS 14 or later",
-          softwareVersion: product.copy?.version,
-          url: `${SITE_URL}/${product.slug}`,
-          downloadUrl: product.downloadUrl,
-          screenshot: product.image && `${SITE_URL}${product.image}`,
-          offers: { "@type": "Offer", price: product.priceUSD.toFixed(2), priceCurrency: "USD", availability: "https://schema.org/InStock" }
-        }} />
-      )}
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        name: product.name,
+        description: product.description,
+        applicationCategory: product.category === "Developer Tools" ? "DeveloperApplication" : "UtilitiesApplication",
+        publisher: { "@type": "Organization", name: "Trexoo", url: SITE_URL },
+        operatingSystem: product.copy?.os ?? "macOS 14 or later",
+        softwareVersion: product.copy?.version || undefined,
+        url: `${SITE_URL}/${product.slug}`,
+        downloadUrl: product.draft || product.includes ? undefined : product.downloadUrl,
+        screenshot: product.image && `${SITE_URL}${product.image}`,
+        offers: product.draft || product.paused ? undefined : { "@type": "Offer", price: product.priceUSD.toFixed(2), priceCurrency: "USD", availability: "https://schema.org/InStock" }
+      }} />
       {product.copy ? (
         <>
           <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: getProductFaqs(product).map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }} />

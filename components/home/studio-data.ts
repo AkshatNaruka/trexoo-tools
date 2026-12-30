@@ -329,8 +329,8 @@ const STUDIO_TOOLS_RAW: StudioTool[] = [
   {
     slug: "glowcue",
     name: "GlowCue",
-    price: "$9.99",
-    priceNum: 9.99,
+    price: "$4.99",
+    priceNum: 4.99,
     category: "macOS System",
     categorySlug: "macos-utilities",
     glyph: "◡",

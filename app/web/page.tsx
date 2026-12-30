@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     url: "https://mac.everytools.top/web",
     siteName: "Trexoo",
     type: "website",
+    images: ["/images/og/home.jpg"],
   },
 };
 

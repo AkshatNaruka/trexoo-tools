@@ -20,7 +20,7 @@ export function ToolList({ tools }: { tools: Product[] }) {
               <strong>{p.name}</strong>
               <span>{p.line}</span>
             </div>
-            <b>{p.draft ? "Soon" : formatUSD(p.priceUSD)}</b>
+            <b>{p.draft ? `Soon · ${formatUSD(p.priceUSD)}` : p.paused ? "Free" : formatUSD(p.priceUSD)}</b>
           </a>
         </li>
       ))}
@@ -44,7 +44,7 @@ export function ToolGallery({ tools }: { tools: Product[] }) {
               </div>
               <div className="about">
                 <strong>{p.name}</strong>
-                <b>{p.draft ? "Soon" : formatUSD(p.priceUSD)}</b>
+                <b>{p.draft ? `Soon · ${formatUSD(p.priceUSD)}` : p.paused ? "Free" : formatUSD(p.priceUSD)}</b>
                 <span>{p.line}</span>
               </div>
             </a>

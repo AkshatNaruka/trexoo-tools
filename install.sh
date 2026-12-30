@@ -46,7 +46,7 @@ install_one() {
     imageshrink)      name="ImageShrink" ;;
     images2pdf)       name="Images2PDF" ;;
     captionwala)      name="CaptionWala" ;;
-    glowcue)          name="GlowCue" ;;
+    glowcue)          fail "GlowCue is not released yet" ;;
     *) fail "Unknown tool: '$raw'. Available: imageshrink, spaceex, captionwala, notchly, portpilot, jsonlens, hashcheck, timestamp, subnetmate, textdiff, datecalc, margincalc, qrforge, images2pdf, and devset for the six developer tools" ;;
   esac
   if [[ "$name" == "CaptionWala" ]]; then

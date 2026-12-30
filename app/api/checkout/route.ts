@@ -23,6 +23,11 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Buying is paused for a moment. You have not been charged. You can use the free download until it is back." }, { status: 503 });
   }
 
+  const cents = await DodoPaymentsService.getPriceInCents(productId);
+  if (cents !== Math.round(product.priceUSD * 100)) {
+    return NextResponse.json({ error: "We could not confirm the advertised price. Please try again later. You have not been charged." }, { status: 503 });
+  }
+
   const origin = process.env.NODE_ENV === "production" ? SITE_URL : req.nextUrl.origin;
   const returnUrl = `${origin}/checkout/success?slug=${product.slug}`;
   try {

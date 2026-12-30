@@ -6,7 +6,7 @@ import { Faq, Shell } from "./Shell";
 import { ToolList } from "./ToolList";
 
 function Actions({ product }: { product: Product }) {
-  if (product.draft) return <p className="st-row st-soft">Not on sale yet.</p>;
+  if (product.draft) return <p className="st-row st-soft">Coming soon · {formatUSD(product.priceUSD)} once</p>;
   return (
     <div className="st-row">
       <a className="st-btn" href={`/checkout?product=${product.slug}`}>Buy for {formatUSD(product.priceUSD)}</a>
@@ -30,7 +30,7 @@ export function ToolPage({ product }: { product: Product }) {
         <h1>{copy.headline}</h1>
         <p className="st-lead">{copy.lead}</p>
         <Actions product={product} />
-        <p className="st-small">{copy.trial ? "Everything works for 7 days. No account, no card. " : "Looking is free for as long as you like. "}{copy.os}.</p>
+        <p className="st-small">{product.draft ? "Seven-day trial planned. " : copy.trial ? "Everything works for 7 days. No account, no card. " : "Looking is free for as long as you like. "}{copy.os}.</p>
         {set ? (
           <div className="st-set">
             {set.map((p) => <a key={p.slug} href={`/${p.slug}`}><img src={`/images/app-icons/${p.slug}.webp`} alt="" width={84} height={84} /><span>{p.name}<small>{formatUSD(p.priceUSD)} on its own</small></span></a>)}

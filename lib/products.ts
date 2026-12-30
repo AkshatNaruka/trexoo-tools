@@ -26,7 +26,7 @@ export interface Product {
   appStoreUrl?: string;
   terminalCommand: string;
   image?: string;
-  /** Not on sale yet: hidden everywhere unless NEXT_PUBLIC_SHOW_DRAFTS=1. */
+  /** Public preview only. No checkout, install or download until released. */
   draft?: boolean;
   /** The app opens only with a trial or a genuine key. */
   requiresKey?: boolean;
@@ -73,7 +73,7 @@ function tool(slug: string, name: string, category: Product["category"], priceUS
 }
 
 /** In the order the shop shows them. */
-const ALL_PRODUCTS: Product[] = [
+export const PRODUCTS: Product[] = [
   tool("imageshrink", "ImageShrink", "Media & Privacy", 9.99, "pdt_0NtaFopNYIV1pLDEKKrZK", "file-image"),
   tool("spaceex", "SpaceEX", "macOS Utilities", 9.99, "pdt_0NtaFo50zyGzOP3XTRr9T", "hard-drive"),
   tool("captionwala", "CaptionWala", "Media & Privacy", 9.99, "pdt_0Nv350h9B78v9iRbmAKnz", "captions"),
@@ -89,16 +89,15 @@ const ALL_PRODUCTS: Product[] = [
     hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0Nc8R7mvSea8Krzqc0TW5?quantity=1",
     icon: "laptop",
     heroBadge: "MacBook Essential",
-    description: "Notchly transforms the empty black space around your MacBook screen notch into a quick drop zone for files, music controller, and battery status center. Runs natively with 0% idle CPU and zero telemetry.",
+    description: "Notchly transforms the empty black space around your MacBook screen notch into a quick drop zone for files, music controller, and battery status center.",
     problemStatement: "The MacBook notch sits on your screen taking up space without doing anything useful while your desktop stays cluttered with loose files and background windows.",
     solutionStatement: "Just hover over or drag files into your notch to quickly hold files, control music playback with album art, and check your device battery at a glance.",
     keyFeatures: [
-      "Hover over your notch to open a sleek mini dashboard with zero lag",
+      "Hover over your notch to open a sleek mini dashboard",
       "Drag and drop shelf to easily hold files while multitasking across apps",
       "Quick music controls with live album art, track details, and playback buttons",
       "Battery health, time, and calendar peek right from your notch bezel",
-      "Runs smoothly with zero battery drain on Apple Silicon (M1/M2/M3/M4)",
-      "Includes in-app License tab for instant lifetime activation and offline updates"
+      "Use the current release without a paid upgrade"
     ],
     techStack: "Native Swift & AppKit for macOS",
     downloadUrl: downloadUrlFor("notchly"),
@@ -128,17 +127,16 @@ const ALL_PRODUCTS: Product[] = [
   tool("images2pdf", "Images2PDF", "File & Documents", 4.99, "pdt_0NtaFotiXAsfmtxrcJolu", "file-text"),
   {
     // Replace the Dodo product with a real one before removing draft.
-    ...tool("glowcue", "GlowCue", "macOS Utilities", 9.99, "glowcue-has-no-dodo-product-yet", "lightbulb"),
+    ...tool("glowcue", "GlowCue", "macOS Utilities", 4.99, "unreleased", "lightbulb"),
     hostedCheckoutUrl: "",
+    terminalCommand: "",
+    downloadUrl: "",
     draft: true
   }
 ];
 
-/** What the site shows and sells. */
-export const PRODUCTS: Product[] = ALL_PRODUCTS.filter((p) => !p.draft || process.env.NEXT_PUBLIC_SHOW_DRAFTS === "1");
-
 export function getProductBySlug(slug: string): Product | undefined {
-  const byDodoId = PRODUCTS.find(p => p.dodoProductId === slug);
+  const byDodoId = PRODUCTS.find(p => !p.draft && p.dodoProductId === slug);
   if (byDodoId) return byDodoId;
   const normalized = slug.toLowerCase().replace(/[^a-z0-9]/g, "");
   return PRODUCTS.find(p => p.slug.toLowerCase().replace(/[^a-z0-9]/g, "") === normalized);
@@ -150,6 +148,7 @@ export function getProductBySlug(slug: string): Product | undefined {
  * test mode, which also stops anyone from getting a real key with a test card. Server only.
  */
 export function dodoIdFor(product: Product): string | undefined {
+  if (product.draft) return undefined;
   if (process.env.DODO_PAYMENTS_ENVIRONMENT === "live_mode") return product.dodoProductId;
   try {
     return JSON.parse(process.env.DODO_TEST_PRODUCTS || "{}")[product.slug];
@@ -207,6 +206,10 @@ export function getProductFaqs(product: Product): ProductFAQ[] {
   const { name, copy } = product;
   const price = formatUSD(product.priceUSD), set = product.includes;
   const faqs: ProductFAQ[] = [...(copy?.faqs ?? [])];
+  if (product.draft) return [...faqs, {
+    question: `When can I buy ${name}?`,
+    answer: `${name} is coming soon. The planned price is ${price} once, with a seven-day trial. Downloads and checkout are not open yet.`
+  }];
   faqs.push({
     question: "Is it a subscription?",
     answer: `No. You pay ${price} once and keep ${set ? "all six apps, with their updates," : `${name}, with its updates,`} on every Mac you own. Dodo Payments handles the sale and adds tax where your country requires it.`

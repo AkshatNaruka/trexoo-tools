@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     "",
     "/products",
-    ...PRODUCTS.filter((p) => !p.draft).map((p) => `/${p.slug}`),
+    ...PRODUCTS.map((p) => `/${p.slug}`),
     ...CATEGORIES.map((c) => `/category/${c.slug}`),
     ...ALTERNATIVES.map((a) => `/alternatives/${a.slug}`),
     "/free",

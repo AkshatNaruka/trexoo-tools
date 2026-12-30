@@ -1,7 +1,7 @@
 "use client";
 
 import { downloadUrlFor } from "@/lib/downloads";
-import { NOTCHLY_CHECKOUT_HREF, NOTCHLY_PRICE } from "./catalog";
+import { NOTCHLY_PRICE } from "./catalog";
 import { useEffect, useRef } from "react";
 import "./island.css";
 import {
@@ -86,11 +86,11 @@ export default function NotchSite() {
             focus sessions and more. <strong>Nothing leaves your Mac.</strong>
           </p>
           <div className="cta-row reveal">
-            <a className="btn" href={NOTCHLY_CHECKOUT_HREF}>
-              Get Notchly Pro — {NOTCHLY_PRICE}
+            <a className="btn" href="#pricing">
+              See what is included
             </a>
             <a className="btn ghost" href={downloadUrlFor("notchly")} download>
-              Download macOS .zip
+              Download for macOS
             </a>
           </div>
         </div>

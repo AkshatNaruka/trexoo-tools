@@ -7,6 +7,7 @@ export async function GET(request: NextRequest) {
   const raw = searchParams.get("product") || searchParams.get("app") || "notchly";
   const product = getProductBySlug(raw);
 
+  if (product?.draft) return new NextResponse("Not released yet", { status: 404 });
   if (product) {
     return NextResponse.redirect(product.downloadUrl);
   }

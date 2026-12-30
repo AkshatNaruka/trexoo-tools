@@ -105,10 +105,13 @@ export class DodoPaymentsService {
   public static async getPriceInCents(productId: string): Promise<number | null> {
     const response = await fetch(`${this.getBaseUrl()}/products/${encodeURIComponent(productId)}`, {
       headers: { Authorization: `Bearer ${process.env.DODO_PAYMENTS_API_KEY}` },
-      cache: "no-store"
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000)
     }).catch(() => null);
     if (!response?.ok) return null;
-    const { price } = await response.json();
+    const data = await response.json().catch(() => null);
+    if (!data || data.is_archived || data.archived || data.is_recurring) return null;
+    const { price } = data;
     return price?.type === "one_time_price" && price.currency === "USD" ? price.price : null;
   }
 

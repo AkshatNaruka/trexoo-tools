@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 /**
  * Is the shop able to sell? Anyone gets yes or no. The owner gets the details, including whether
- * every app exists in Dodo at the price shown on the site:
+ * each paid app exists in Dodo at the price shown on the site:
  *
  *   curl -H "Authorization: Bearer $DODO_PAYMENTS_API_KEY" https://mac.everytools.top/api/store/status
  */
@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
   if (!key || req.headers.get("authorization") !== `Bearer ${key}`) return NextResponse.json({ ready });
 
   const products = await Promise.all(
-    PRODUCTS.filter((p) => !p.draft).map(async (p) => {
+    PRODUCTS.filter((p) => !p.draft && !p.paused).map(async (p) => {
       const id = dodoIdFor(p);
       const cents = id ? await DodoPaymentsService.getPriceInCents(id) : null;
       const expected = Math.round(p.priceUSD * 100);

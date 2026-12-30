@@ -12,14 +12,23 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
   const asked = (await searchParams).product;
   const product = typeof asked === "string" ? getProductBySlug(asked) : undefined;
 
-  if (!product || product.draft) {
+  if (product?.draft || product?.paused) return (
+    <Shell>
+      <section className="st-in st-hero">
+        <h1>{product.draft ? `${product.name} is coming soon` : "You do not need to buy it now"}</h1>
+        <p className="st-lead">{product.paused ?? `Planned price: ${formatUSD(product.priceUSD)} once.`}</p>
+        <a className="st-btn" href={product.draft ? `/${product.slug}` : product.downloadUrl}>{product.draft ? "Preview" : "Download"} {product.name}</a>
+      </section>
+    </Shell>
+  );
+  if (!product) {
     return (
       <Shell>
         <section className="st-in st-hero">
           <h1>Which app would you like?</h1>
           <p className="st-lead">{asked ? "We do not sell an app with that name. These are the ones we have." : "Choose one to see what it does and buy it."}</p>
         </section>
-        <section className="st-in" style={{ paddingTop: 0 }}><ToolList tools={PRODUCTS.filter((p) => !p.draft)} /></section>
+        <section className="st-in" style={{ paddingTop: 0 }}><ToolList tools={PRODUCTS.filter((p) => !p.draft && !p.paused)} /></section>
       </Shell>
     );
   }
@@ -40,13 +49,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
             </ul>
           </div>
           <div className="st-demo">
-            {product.paused ? (
-              <div style={{ display: "grid", gap: 14 }}>
-                <h2 style={{ fontSize: "1.4rem" }}>You do not need to buy it now</h2>
-                <p>{product.paused}</p>
-                <div className="st-row"><a className="st-btn" href={product.downloadUrl}>Download {name}</a></div>
-              </div>
-            ) : storeReadiness().ready ? <CheckoutForm slug={slug} /> : (
+            {storeReadiness().ready ? <CheckoutForm slug={slug} /> : (
               <div style={{ display: "grid", gap: 14 }}>
                 <h2 style={{ fontSize: "1.4rem" }}>Buying is paused for a moment</h2>
                 <p>We are working on the shop, so you cannot pay right now. {product.copy?.trial ? `You can start the free trial of ${name} and buy it from the app later.` : "Please try again soon."}</p>

@@ -46,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <head>
         <link rel="alternate" type="text/markdown" title="Summary for AI assistants" href="/llms.txt" />
+        <link rel="alternate" type="text/markdown" title="Full app catalog" href="/llms-full.txt" />
         <link rel="alternate" type="text/markdown" title="Prices" href="/pricing.md" />
       </head>
       <body>

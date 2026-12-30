@@ -7,8 +7,8 @@ import { formatUSD, getProductBySlug, PRODUCTS } from "@/lib/products";
 import { SHOTS } from "@/lib/shots";
 import { SITE_URL } from "@/lib/site";
 
-const prices = PRODUCTS.filter((p) => !p.draft).map((p) => p.priceUSD);
-const lead = `Each one does a single job well. Try any of them for free. If you like it, pay once, from ${formatUSD(Math.min(...prices))} to ${formatUSD(Math.max(...prices))}.`;
+const prices = PRODUCTS.filter((p) => !p.draft && !p.paused).map((p) => p.priceUSD);
+const lead = `Each one does a single job well. Try released apps for free. Paid tools cost ${formatUSD(Math.min(...prices))} to ${formatUSD(Math.max(...prices))} once.`;
 
 export const metadata: Metadata = {
   title: "Small Mac apps you buy once | Trexoo",
@@ -66,7 +66,7 @@ export default function HomePage() {
         <h2>Questions</h2>
         <Faq items={GENERAL_FAQS} />
       </section>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "ItemList", itemListElement: PRODUCTS.filter((p) => !p.draft).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/${p.slug}` })) }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "ItemList", itemListElement: PRODUCTS.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/${p.slug}` })) }} />
     </Shell>
   );
 }

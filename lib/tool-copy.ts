@@ -287,7 +287,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
     version: "1.0.0",
     os: "macOS 13 or later, Apple silicon",
     headline: "Status lights for your coding agents",
-    lead: "Blue is working, amber needs you, green is done. GlowCue shows it around the notch and on your Mac's own lights.",
+    lead: "GlowCue shows Claude Code and Codex activity around your MacBook notch. Blue means working, amber means you need to respond, and green means done.",
     accent: "#986918",
     pictureAlt: "The GlowCue window while two agents are busy, with switches for the notch, keyboard, Caps Lock and MagSafe lights.",
     features: [
@@ -296,6 +296,11 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "Claude Code and Codex", text: "Connect with one switch. The outline is shared when several are busy." },
       { title: "Your own cues", text: "Use it from any Terminal command or Shortcut." },
       { title: "Quiet hours", text: "Choose when it stays dark. Every light returns to normal when you quit." }
+    ],
+    faqs: [
+      { question: "Does GlowCue need a MacBook with a notch?", answer: "No. On Apple silicon Macs without a notch, a short line appears at the top of the screen. GlowCue requires macOS 13 or later." },
+      { question: "Can I track a build or test run?", answer: "Yes. Run glowcue run npm test with the bundled command-line tool, or trigger your own cue from Shortcuts." },
+      { question: "Do I need to install a helper?", answer: "Only the optional MagSafe light needs a privileged helper. You can use the notch by itself." }
     ],
     limits: ["The outline needs a notch. Other Macs get a short line at the top of the screen.", "The keyboard, Caps Lock and MagSafe lights use interfaces Apple does not document, so a macOS update could stop one until GlowCue is updated."]
   }

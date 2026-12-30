@@ -12,7 +12,7 @@ export interface Readiness {
 export function storeReadiness(): Readiness {
   const parts = {
     payments: Boolean(process.env.DODO_PAYMENTS_API_KEY),
-    products: PRODUCTS.every((p) => p.draft || Boolean(dodoIdFor(p))),
+    products: PRODUCTS.every((p) => p.draft || p.paused || Boolean(dodoIdFor(p))),
     webhook: Boolean(process.env.DODO_PAYMENTS_WEBHOOK_KEY),
     licenseSigning: createLicenseKey("check", "check") !== null,
     email: Boolean(process.env.RESEND_API_KEY),

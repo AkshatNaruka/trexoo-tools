@@ -6,26 +6,26 @@ import { SAAS_PRODUCTS } from "./saas-products";
 import { SITE_URL, SUPPORT_EMAIL } from "./site";
 
 /** Plain text versions of the shop for AI assistants. Built from the same data as the pages. */
-const tools = PRODUCTS.filter((p) => !p.draft);
+const tools = PRODUCTS;
+const offer = (p: typeof tools[number]) => p.draft ? `Coming soon, planned price ${formatUSD(p.priceUSD)} once` :
+  p.paused ? "Currently free, sales paused" : `${formatUSD(p.priceUSD)} once, ${tryLabel(p)}`;
 
 const buying = `## Buying
-- Each app is sold on its own, for one payment. There are no subscriptions.${tools.some((p) => p.includes) ? " The six developer tools can also be bought together as a set." : ""} Prices are in US dollars. Tax is added where required.
+- Each paid app is sold on its own, for one payment. There are no subscriptions.${tools.some((p) => p.includes) ? " The six developer tools can also be bought together as a set." : ""} Prices are in US dollars. Tax is added where required.
 - Apps marked "7 days free" work fully for 7 days without an account or a card.
 - The key arrives by email after payment. One key is for one person, on every Mac they use.
 - All sales are final, so people should try an app first: ${SITE_URL}/refund
 - Dodo Payments is the merchant of record. To buy, a person opens ${SITE_URL}/checkout?product=SLUG
 ${NOTARISED ? "" : "- The apps are not notarised by Apple. The install command on each page avoids the macOS warning and checks the published checksum first. People who download in a browser click Open Anyway in System Settings, Privacy & Security.\n"}- Support: ${SUPPORT_EMAIL}`;
 
-const trial = tryLabel;
-
 export function pricingText(): string {
   return `# Trexoo prices
 
-Small Mac apps, each paid for once.
+Paid apps have a one-time price in USD. Upcoming apps cannot be purchased yet.
 
 | App | Price | Trial | Runs on | Page |
 | :-- | :-- | :-- | :-- | :-- |
-${tools.map((p) => `| ${p.name} | ${formatUSD(p.priceUSD)} | ${trial(p)} | ${p.copy?.os ?? "macOS 14 or later"} | ${SITE_URL}/${p.slug} |`).join("\n")}
+${tools.map((p) => `| ${p.name} | ${p.paused ? "Free" : p.draft ? `Planned ${formatUSD(p.priceUSD)}` : formatUSD(p.priceUSD)} | ${p.draft ? "Coming soon" : tryLabel(p)} | ${p.copy?.os ?? "macOS 14 or later"} | ${SITE_URL}/${p.slug} |`).join("\n")}
 
 ${buying}
 `;
@@ -37,7 +37,7 @@ export function shortText(): string {
 > Small Mac apps that each do a single job. Paid for once.
 
 ## Apps
-${tools.map((p) => `- [${p.name}](${SITE_URL}/${p.slug}): ${p.line}. ${formatUSD(p.priceUSD)} once, ${trial(p)}.`).join("\n")}
+${tools.map((p) => `- [${p.name}](${SITE_URL}/${p.slug}): ${p.line}. ${offer(p)}. [Details](${SITE_URL}/${p.slug}/llms.txt)`).join("\n")}
 
 ${buying}
 
@@ -59,18 +59,22 @@ ${SAAS_PRODUCTS.map((s) => `- [${s.name}](${s.url}): ${s.tagline}`).join("\n")}
 `;
 }
 
-export function fullText(): string {
-  return `# Trexoo, all apps in detail
-
-${tools.map((p) => `## ${p.name}
-${p.line}. ${formatUSD(p.priceUSD)} once, ${trial(p)}. ${p.copy?.os ?? "macOS 14 or later"}.
+export function productText(p: typeof tools[number]): string {
+  return `${p.name}
+${p.line}. ${offer(p)}. ${p.copy?.os ?? "macOS 14 or later"}.
 Page: ${SITE_URL}/${p.slug}
-${p.includes ? "" : `Download: ${p.downloadUrl}\n`}Install: ${p.terminalCommand}
+${p.draft ? "" : p.includes ? `Install: ${p.terminalCommand}` : `Download: ${p.downloadUrl}\nInstall: ${p.terminalCommand}`}
 
 ${p.description}
 
 ${p.keyFeatures.map((f) => `- ${f}`).join("\n")}
-${p.copy ? `\nWhat it does not do:\n${p.copy.limits.map((l) => `- ${l}`).join("\n")}\n\n${(p.copy.faqs ?? []).map((f) => `${f.question} ${f.answer}`).join("\n")}` : ""}`).join("\n\n")}
+${p.copy ? `\nWhat it does not do:\n${p.copy.limits.map((l) => `- ${l}`).join("\n")}\n\n${(p.copy.faqs ?? []).map((f) => `${f.question} ${f.answer}`).join("\n")}` : ""}`.trim();
+}
+
+export function fullText(): string {
+  return `# Trexoo, all apps in detail
+
+${tools.map((p) => `## ${productText(p)}`).join("\n\n")}
 
 ${buying}
 `;
