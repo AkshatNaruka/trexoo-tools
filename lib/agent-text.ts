@@ -1,7 +1,7 @@
 import { FREE_TOOLS } from "./free-tools";
 import { GUIDES } from "./guides";
 import { ALTERNATIVES } from "./alternatives";
-import { formatUSD, NOTARISED, PRODUCTS, tryLabel } from "./products";
+import { formatUSD, NOTARISED, osLabel, PRODUCTS, tryLabel } from "./products";
 import { SAAS_PRODUCTS } from "./saas-products";
 import { SITE_URL, SUPPORT_EMAIL } from "./site";
 
@@ -26,7 +26,7 @@ Paid apps have a one-time price in USD. Upcoming apps cannot be purchased yet.
 
 | App | Price | Model | Runs on | Page |
 | :-- | :-- | :-- | :-- | :-- |
-${tools.map((p) => `| ${p.name} | ${p.paused ? "Free" : p.draft ? `Planned ${formatUSD(p.priceUSD)}` : formatUSD(p.priceUSD)} | ${p.draft ? "Coming soon" : tryLabel(p)} | ${p.copy?.os ?? "macOS 13 or later, Apple silicon or Intel"} | ${SITE_URL}/${p.slug} |`).join("\n")}
+${tools.map((p) => `| ${p.name} | ${p.paused ? "Free" : p.draft ? `Planned ${formatUSD(p.priceUSD)}` : formatUSD(p.priceUSD)} | ${p.draft ? "Coming soon" : tryLabel(p)} | ${osLabel(p)} | ${SITE_URL}/${p.slug} |`).join("\n")}
 
 ${buying}
 `;
@@ -67,7 +67,7 @@ export function productText(p: typeof tools[number]): string {
       ? `Download: ${p.downloadUrl}\nInstall: ${p.terminalCommand}`
       : `Buy: ${SITE_URL}/checkout?product=${p.slug}\nNote: One-time purchase with personal download link and installer sent after checkout.`;
   return `${p.name}
-${p.line}. ${offer(p)}. ${p.copy?.os ?? "macOS 13 or later, Apple silicon or Intel"}.
+${p.line}. ${offer(p)}. ${osLabel(p)}.
 Page: ${SITE_URL}/${p.slug}
 ${accessLines}
 

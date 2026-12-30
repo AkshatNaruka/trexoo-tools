@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { CheckoutForm } from "@/components/store/CheckoutForm";
 import { Shell } from "@/components/store/Shell";
 import { ToolList } from "@/components/store/ToolList";
-import { formatUSD, getProductBySlug, PRODUCTS } from "@/lib/products";
+import { formatUSD, getProductBySlug, osLabel, PRODUCTS } from "@/lib/products";
 import { storeReadiness } from "@/lib/readiness";
 import { SUPPORT_EMAIL } from "@/lib/site";
 
@@ -44,7 +44,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
             <p className="st-lead">{product.line}</p>
             <ul className="st-ticks" style={{ marginTop: 26 }}>
               <li>Your {product.includes ? "six keys and download links arrive" : "key arrives"} by email, a moment after you pay.</li>
-              <li>Runs on {product.copy?.os ?? "macOS 13 or later, Apple silicon or Intel"}. The installer checks your Mac before installing.</li>
+              <li>Runs on {osLabel(product)}. The installer checks your Mac before installing.</li>
               <li>Updates are included. There is no subscription.</li>
               <li>
                 {product.accessModel === "free-pro"

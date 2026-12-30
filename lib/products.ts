@@ -179,6 +179,13 @@ export function priceApart(product: Product): number {
   return (product.includes ?? []).reduce((sum, slug) => sum + Math.round((getProductBySlug(slug)?.priceUSD ?? 0) * 100), 0) / 100;
 }
 
+/** Minimum OS label, including products without tool-copy (Notchly). */
+export function osLabel(product: Product): string {
+  if (product.copy?.os) return product.copy.os;
+  if (product.slug === "notchly") return "macOS 14 or later, Apple silicon and Intel";
+  return "macOS 13 or later, Apple silicon or Intel";
+}
+
 /** How somebody gets it, in a few words. */
 export function tryLabel(product: Product): string {
   if (product.slug === "spaceex") return "free to scan, pro to clean";

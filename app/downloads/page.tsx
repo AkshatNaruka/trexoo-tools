@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { Shell } from "@/components/store/Shell";
 import { CopyLine, DownloadLink } from "@/components/store/Install";
 import { curlCommandFor, DOWNLOADS, downloadUrlFor, SHA256SUMS_URL } from "@/lib/downloads";
-import { formatUSD, NOTARISED, PRODUCTS, tryLabel, WARNING_FAQ } from "@/lib/products";
+import { formatUSD, NOTARISED, osLabel, PRODUCTS, tryLabel, WARNING_FAQ } from "@/lib/products";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -38,7 +38,7 @@ export default function DownloadsPage() {
                 <tr key={p.slug}>
                   <td>
                     <a className="st-row" style={{ gap: 12, flexWrap: "nowrap", fontWeight: 600 }} href={`/${p.slug}`}><img src={`/images/app-icons/${p.slug}.webp`} alt="" width={36} height={36} loading="lazy" />{p.name}</a>
-                    <span className="st-soft" style={{ display: "block", marginLeft: 48, fontSize: "0.82rem" }}>{p.copy?.os ?? "macOS 13 or later, Apple silicon or Intel"}</span>
+                    <span className="st-soft" style={{ display: "block", marginLeft: 48, fontSize: "0.82rem" }}>{osLabel(p)}</span>
                   </td>
                   <td className="st-soft">{tryLabel(p).replace(/^./, (c) => c.toUpperCase())} · Pro {formatUSD(p.priceUSD)}</td>
                   <td><DownloadLink className="st-link" href={downloadUrlFor(p.slug)} slug={p.slug} method={(dmg ?? zip).file.toLowerCase().endsWith(".dmg") ? "dmg" : "zip"}>Download<span className="st-soft"> {(dmg ?? zip).file.split(".").pop()!.toUpperCase()}</span></DownloadLink></td>
@@ -58,7 +58,7 @@ export default function DownloadsPage() {
               <tr key={p.slug}>
                 <td>
                   <a className="st-row" style={{ gap: 12, flexWrap: "nowrap", fontWeight: 600 }} href={`/${p.slug}`}>{!p.includes && <img src={`/images/app-icons/${p.slug}.webp`} alt="" width={36} height={36} loading="lazy" />}{p.name}</a>
-                  <span className="st-soft" style={{ display: "block", marginLeft: p.includes ? 0 : 48, fontSize: "0.82rem" }}>{p.copy?.os ?? "macOS 13 or later, Apple silicon or Intel"}</span>
+                  <span className="st-soft" style={{ display: "block", marginLeft: p.includes ? 0 : 48, fontSize: "0.82rem" }}>{osLabel(p)}</span>
                 </td>
                 <td className="st-soft">{formatUSD(p.priceUSD)} once</td>
                 <td><a className="st-link" href={`/${p.slug}#buy`}>Buy once</a></td>

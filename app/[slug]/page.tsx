@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import NotchSite from "@/components/notchly/NotchSite";
 import { JsonLd } from "@/components/store/Shell";
 import { ToolPage } from "@/components/store/ToolPage";
-import { formatUSD, getProductBySlug, getProductFaqs, PRODUCTS } from "@/lib/products";
+import { formatUSD, getProductBySlug, getProductFaqs, osLabel, PRODUCTS } from "@/lib/products";
 import { SITE_URL } from "@/lib/site";
 
 interface PageProps {
@@ -44,7 +44,7 @@ export default async function ProductPage({ params }: PageProps) {
         description: product.description,
         applicationCategory: product.category === "Developer Tools" ? "DeveloperApplication" : "UtilitiesApplication",
         publisher: { "@type": "Organization", name: "Trexoo", url: SITE_URL },
-        operatingSystem: product.copy?.os ?? "macOS 13 or later, Apple silicon or Intel",
+        operatingSystem: osLabel(product),
         softwareVersion: product.copy?.version || (product.slug === "notchly" ? "1.3.2" : undefined),
         url: `${SITE_URL}/${product.slug}`,
         downloadUrl: product.draft || product.accessModel !== "free-pro" ? undefined : product.downloadUrl,
