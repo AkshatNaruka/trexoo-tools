@@ -95,17 +95,6 @@ export default function NotchSite() {
           </div>
         </div>
 
-        {/* original app screenshot — the real product, first */}
-        <div className="hero-shot reveal">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/shots/notchly.webp"
-            alt="Notchly macOS app screenshot"
-            width={1600}
-            height={1000}
-          />
-        </div>
-
         {/* scroll-driven MacBook demo */}
         <div className="mbp-track" id="mbpTrack">
           <div className="mbp-stage" id="mbpStage">
