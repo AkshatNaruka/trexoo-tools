@@ -241,7 +241,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
   },
   imageshrink: {
     ...small,
-    version: "3.0.0",
+    version: "3.1.0",
     headline: "Get any photo or video under the size limit",
     lead: "The form says “200 KB at most”. Type the limit, drop your files, and ImageShrink makes each one fit with the best quality that size allows.",
     accent: "#177f7c",
@@ -255,9 +255,10 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "Compare before you save", text: "Drag across the photo to see the original on one side and the small one on the other." },
       { title: "Removes hidden details", text: "Shows what it found, such as the place and the camera, and leaves it out." },
       { title: "Many at once", text: "Drop a hundred files or a folder. You see at once which ones fit." },
-      { title: "Originals stay as they are", text: "New files end in “-small”. Nothing is ever replaced." }
+      { title: "Originals stay as they are", text: "New files end in “-small”. Nothing is ever replaced." },
+      { title: "Form and photo presets", text: "Pick an upload limit or a document size such as India passport 35×45 mm (413×531 px), UK/Schengen, US passport 2×2 in or a profile square. Photos are turned upright, cropped from the centre and fitted to the exact pixels and byte limit." }
     ],
-    limits: ["Cannot save WebP, because macOS cannot write it.", "Watching a folder stops when you quit the app.", "A long video cannot fit in a few megabytes and still look good. ImageShrink tells you when a limit is too small."],
+    limits: ["Cannot save WebP, because macOS cannot write it.", "Watching a folder stops when you quit the app.", "A long video cannot fit in a few megabytes and still look good. ImageShrink tells you when a limit is too small.", "Photo presets match dimensions and size only; they do not check head position, background or each authority's acceptance rules."],
     faqs: [
       { question: "Does it lower the quality?", answer: "Yes, as little as the limit allows. A file that already fits is not made worse. Drag across the preview to check it before saving." },
       { question: "Is 200 KB counted as 200,000 or 204,800 bytes?", answer: "As 200,000, like Finder does. That is the smaller of the two, so the file passes either way." }
@@ -265,6 +266,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
   },
   images2pdf: {
     ...small,
+    version: "3.0.0",
     headline: "Turn photos and scans into one PDF",
     lead: "Drop in receipts, scans or photos, drag them into order and save a single PDF. Text stays sharp because pictures keep their full resolution.",
     accent: "#a86214",
@@ -273,9 +275,11 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "See the pages first", text: "Every page is shown as it will print. Drag to reorder, turn or remove." },
       { title: "Full quality or a small file", text: "Keep every pixel for print, or make a small file for email." },
       { title: "A4, US Letter or no paper at all", text: "Pages can also take the exact shape of each picture." },
-      { title: "Lock it", text: "Add a password that is needed to open the PDF." }
+      { title: "Lock it", text: "Add a password that is needed to open the PDF." },
+      { title: "Add existing PDFs", text: "Drop PDFs with photos and scans. Every PDF page can be reordered and turned, and keeps its original vector text." },
+      { title: "Fit a size limit", text: "Choose under 1, 2, 5, 10 or 20 MB. Photo pages are reduced to fit; PDF pages keep their original size." }
     ],
-    limits: ["It does not recognise text in scans.", "It makes PDFs. It does not edit or join existing ones."]
+    limits: ["It does not recognise text in scans.", "PDF pages keep their original size and cannot be shrunk by the file size limit; only image pages are reduced.", "It combines and orders pages. It does not split a PDF into separate files or edit text inside one."]
   },
   captionwala: {
     trial: true,
