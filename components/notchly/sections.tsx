@@ -480,7 +480,7 @@ export function FaqSection() {
             <summary>What is Free and what is in Pro?</summary>
             <div className="a">
               Free includes Home, Music controls, Shelf (10 items), Clipboard (5 items), Bookmarks
-              (5 items), Quick Access, Time, Tools, full-screen capture, and 6 widgets (Clock,
+              (5 items), Quick Access, Time, Tools, full-screen capture, audio notes, Zoom/Google Meet call controls, and 6 widgets (Clock,
               Battery, Storage, Shortcuts, Calendar, Uptime) with up to 3 active slots. Pro
               ({NOTCHLY_PRICE} once) unlocks 12 extra widgets, 12 active slots, 60 clipboard items
               with OCR, 40 bookmarks, 100 shelf items, coding agent monitor, Teleprompter,
@@ -560,7 +560,7 @@ export function Pricing() {
               <li>{CHK}<span>Home, Music, Shelf (10 items), Time &amp; Tools</span></li>
               <li>{CHK}<span>6 free widgets (up to 3 active slots)</span></li>
               <li>{CHK}<span>Clipboard (5 items) &amp; Bookmarks (5 items)</span></li>
-              <li>{CHK}<span>Full-screen capture &amp; floating bar fallback</span></li>
+              <li>{CHK}<span>Full-screen capture, audio notes, call controls &amp; floating bar fallback</span></li>
               <li>{CHK}<span>macOS 14+ on Apple silicon and Intel</span></li>
             </ul>
             <p className="price-fine"><a href="/downloads">One-line installer and checksums</a></p>

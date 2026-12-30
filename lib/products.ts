@@ -97,7 +97,7 @@ export const PRODUCTS: Product[] = [
     solutionStatement: "Hover over or drag files into your notch to hold files, control music playback with live album art, and check battery, storage, and calendar at a glance.",
     keyFeatures: [
       "Free: 6 widgets (Clock, Battery, Storage, Shortcuts, Calendar, Uptime), up to 3 active slots",
-      "Free: Music controls, Shelf (10 items), Clipboard (5 items), Bookmarks (5 items), and full-screen capture",
+      "Free: Music controls, Shelf (10 items), Clipboard (5 items), Bookmarks (5 items), full-screen capture, audio notes, and Zoom/Google Meet call controls",
       "Pro ($15 once): 12 extra widgets, up to 12 active slots, 60 clipboard items with OCR, 40 bookmarks, 100 shelf items",
       "Pro ($15 once): Coding agent monitor, Teleprompter, Sessions, Productivity, Screen recording, Camera, Region/Window capture, Browser controls, and HUD styles",
       "Runs on macOS 14 or later, Apple silicon and Intel, with floating bar fallback on Macs without a notch"
