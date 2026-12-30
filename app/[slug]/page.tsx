@@ -45,7 +45,7 @@ export default async function ProductPage({ params }: PageProps) {
         applicationCategory: product.category === "Developer Tools" ? "DeveloperApplication" : "UtilitiesApplication",
         publisher: { "@type": "Organization", name: "Trexoo", url: SITE_URL },
         operatingSystem: product.copy?.os ?? "macOS 13 or later, Apple silicon or Intel",
-        softwareVersion: product.copy?.version || (product.slug === "notchly" ? "1.3.0" : undefined),
+        softwareVersion: product.copy?.version || (product.slug === "notchly" ? "1.3.1" : undefined),
         url: `${SITE_URL}/${product.slug}`,
         downloadUrl: product.draft || product.accessModel !== "free-pro" ? undefined : product.downloadUrl,
         screenshot: product.image && `${SITE_URL}${product.image}`,
