@@ -49,7 +49,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
   },
   spaceex: {
     trial: false,
-    version: "3.0.0",
+    version: "3.1.0",
     os: MAC,
     headline: "See what is filling up your Mac",
     lead: "SpaceEX scans your disk, tells you in plain words what everything is, and shows what you can do without. Looking is free. You need a key only when you want it to clean.",
@@ -63,11 +63,13 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "Removes apps with their leftovers", text: "Lists the settings and caches an app keeps in your Library, and when you last opened it." },
       { title: "Real duplicates", text: "Reads the files themselves, not the names. Copies that already share their space are left out, because deleting them frees nothing." },
       { title: "What grew since last time", text: "Every scan is remembered on your Mac, so you see which folder ate 18 GB this week." },
-      { title: "Nothing is gone at once", text: "You look over a list first. Then it all goes to the Trash, and one click puts everything back." }
+      { title: "Nothing is gone at once", text: "You look over a list first. Then it all goes to the Trash, and one click puts everything back." },
+      { title: "Guided plan and report", text: "Get an ordered plan (safe caches first, personal files to review, Trash-first), save a Markdown report with sizes and paths, and see Docker, OrbStack and Time Machine snapshot notes without touching them." }
     ],
     limits: [
       "It is a storage tool. It does not look for viruses and does not speed up your Mac.",
       "It does not clean by itself or on a schedule. You choose every time.",
+      "It does not delete Docker/OrbStack data or Time Machine snapshots; it shows the commands and asks you to use those tools.",
       "Mail, Messages and Photos stay closed until you turn on Full Disk Access in System Settings."
     ],
     faqs: [
@@ -153,7 +155,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
   },
   subnetmate: {
     ...small,
-    version: "2.2.0",
+    version: "3.0.0",
     headline: "Plan IPv4 networks without the mental math",
     lead: "Type an address and drag the slider. See the usable range, the mask and how many devices fit, then split it into smaller networks.",
     accent: "#336bc7",
@@ -164,9 +166,11 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "Knows AWS, Azure and Google Cloud", text: "Takes off the addresses each cloud keeps for itself, so the count is right." },
       { title: "See the bits", text: "A strip shows which bits name the network and which number the devices." },
       { title: "Any way of writing it", text: "10.20.0.0/22 or 10.20.0.0 255.255.252.0. Both work." },
-      { title: "Plan mixed subnet sizes (VLSM)", text: "List each subnet and host count. It packs them largest first, counts cloud reserved addresses, shows every range and lists the free space left." }
+      { title: "Plan mixed subnet sizes (VLSM)", text: "List each subnet and host count. It packs them largest first, counts cloud reserved addresses, shows every range and lists the free space left." },
+      { title: "Export deployable plans", text: "Turn a VLSM plan into AWS Terraform, CloudFormation JSON or a Markdown plan with one click, ready to review or commit." },
+      { title: "Summarise and IPv6", text: "Merge overlapping or neighbouring IPv4 CIDRs into the smallest list. Calculate IPv6 networks, expanded forms, address counts and equal splits." }
     ],
-    limits: ["IPv4 only.", "VLSM plans whole subnets of fixed sizes; it does not split the leftover space into non-aligned ranges."]
+    limits: ["IPv4 planning, summarisation and VLSM; IPv6 has a calculator and equal splitting, not VLSM.", "VLSM plans whole subnets of fixed sizes; it does not split the leftover space into non-aligned ranges.", "Terraform and CloudFormation exports target AWS VPC subnets; IPv6 splitting works inside the lower 64 bits of a /64 or larger prefix."]
   },
   textdiff: {
     ...small,
