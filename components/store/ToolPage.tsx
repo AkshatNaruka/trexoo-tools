@@ -1,4 +1,5 @@
 import { formatUSD, getProductBySlug, getProductFaqs, priceApart, PRODUCTS, type Product } from "@/lib/products";
+import { getAlternativesForProduct } from "@/lib/alternatives";
 import { SHOTS } from "@/lib/shots";
 import { Demo } from "./demos/Demo";
 import { Install } from "./Install";
@@ -22,6 +23,8 @@ export function ToolPage({ product }: { product: Product }) {
   const set = product.includes?.map((s) => getProductBySlug(s)!);
   const others = PRODUCTS.filter((p) => p.slug !== slug && !p.draft && !set?.includes(p));
   const related = [...others.filter((p) => p.category === product.category), ...others.filter((p) => p.category !== product.category)].slice(0, 4);
+  const alternatives = getAlternativesForProduct(slug);
+  const devset = product.category === "Developer Tools" && !set && slug !== "devset" ? getProductBySlug("devset") : undefined;
 
   return (
     <Shell tint={copy.accent}>
@@ -62,6 +65,35 @@ export function ToolPage({ product }: { product: Product }) {
         <h2>What it does not do</h2>
         <ul className="st-ticks">{copy.limits.map((l) => <li key={l}>{l}</li>)}</ul>
       </section>
+
+      {alternatives.length > 0 && (
+        <section className="st-in">
+          <h2>How {name} compares</h2>
+          <div className="st-features">
+            {alternatives.map((alt) => (
+              <div key={alt.slug}>
+                <h3><a href={`/alternatives/${alt.slug}`}>vs {alt.competitorName}</a></h3>
+                <p>{alt.summary}</p>
+                <p className="st-small"><a className="st-link" href={`/alternatives/${alt.slug}`}>Read the honest comparison</a></p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {devset && (
+        <section className="st-in">
+          <div className="st-buy">
+            <div>
+              <h3>Get the Developer set</h3>
+              <p style={{ marginTop: 10 }}>Buy {name} on its own, or get all six developer apps together for {formatUSD(devset.priceUSD)} once. One by one they cost {formatUSD(priceApart(devset))}. Each arrives with its own key.</p>
+            </div>
+            <div>
+              <a className="st-btn" href="/devset">See the Developer set</a>
+            </div>
+          </div>
+        </section>
+      )}
 
       {!product.draft && (
         <section className="st-in" id="buy">

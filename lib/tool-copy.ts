@@ -140,7 +140,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
   },
   timestamp: {
     ...small,
-    version: "2.2.0",
+    version: "3.0.0",
     headline: "Turn any timestamp into a date you can read",
     lead: "Paste a number from a log or a date from an email. Timestamp works out what it is and shows it in every format you need.",
     accent: "#b85421",
@@ -151,9 +151,12 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "Copy any format", text: "Eight formats, each with its own copy button." },
       { title: "Day and night in your cities", text: "Each city gets a strip with its night, morning and working hours. Drag along it to find a time that suits everyone." },
       { title: "Step through time", text: "Jump an hour or a day, or to the start and end of the day." },
-      { title: "Batch from a log", text: "Paste many lines and Timestamp finds ISO dates, email dates and 10 to 19 digit epoch numbers inside them. Copy the whole table as CSV." }
+      { title: "Batch from a log", text: "Paste many lines and Timestamp finds ISO dates, email dates and 10 to 19 digit epoch numbers inside them. Copy the whole table as CSV." },
+      { title: "Developer stamps", text: "Paste a UUIDv7, ULID, Snowflake ID, Windows FILETIME, Excel serial date or Chromium/WebKit timestamp and read it as a date. A number can be shown as each format it fits." },
+      { title: "Daylight saving warnings", text: "When a local date and time falls in a DST gap or happens twice, Timestamp says so before you rely on it." },
+      { title: "Duration between two times", text: "Enter two timestamps or dates and get the exact days, hours, minutes and seconds between them." }
     ],
-    limits: ["Dates without a time zone are read in your own time zone.", "Batch mode reports lines with a recognisable date or epoch; short numbers in a log are not guessed."]
+    limits: ["Dates without a time zone are read in your own time zone.", "Batch mode reports lines with a recognisable date or epoch; short numbers in a log are not guessed.", "Developer stamps are decoded automatically where the shape is clear. Snowflake IDs use Discord’s epoch; other systems use different epochs and can give a different date."]
   },
   subnetmate: {
     ...small,
@@ -233,7 +236,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
   },
   qrforge: {
     ...small,
-    version: "3.0.0",
+    version: "3.1.0",
     headline: "Make QR codes that never expire",
     lead: "Create codes for links, Wi-Fi, contact cards and UPI payments. QRForge reads each one back to check that it works before you print it.",
     demo: "qr",
@@ -246,9 +249,10 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "No middleman", text: "The link is inside the code itself. No short link, no account, nothing that can be switched off later." },
       { title: "Batch codes in one go", text: "Paste name and payload lines and save every code as SVG and 1024px PNG in one folder, using the same colours and shape." },
       { title: "Sticker print sheets", text: "Turn a batch into an A4 PDF sheet with cut guides and a label under each code. Pick 2–6 columns and 4–10 rows per page." },
-      { title: "UPI payment codes", text: "Build a UPI link with payee ID, name and optional amount and note for Indian payment apps. Leave the amount empty to let the payer choose." }
+      { title: "UPI payment codes", text: "Build a UPI link with payee ID, name and optional amount and note for Indian payment apps. Leave the amount empty to let the payer choose." },
+      { title: "Centre logo with a scan check", text: "Choose a PNG or JPEG logo, pick Quartile or High repair, and QRForge shows it in the middle with a clear pad. The finished picture is scanned back, so you know before printing if the logo makes it unreadable. Logo appears in PNG, SVG, PDF, batch files and sticker sheets." }
     ],
-    limits: ["Because nothing sits in between, you cannot count scans or change the link after printing.", "No logo in the middle.", "Batch mode reads one code per line: name and payload, separated by a comma or tab, or just the payload.", "UPI codes open a payment request in the payer’s app; QRForge does not confirm or process payments.", "Print sheets are saved as PDFs for your printer; the app does not print directly."]
+    limits: ["Because nothing sits in between, you cannot count scans or change the link after printing.", "Logo images are used for the current session only and are not saved in the app. Choose a small central logo and use Quartile or High repair.", "Batch mode reads one code per line: name and payload, separated by a comma or tab, or just the payload.", "UPI codes open a payment request in the payer’s app; QRForge does not confirm or process payments.", "Print sheets are saved as PDFs for your printer; the app does not print directly."]
   },
   imageshrink: {
     ...small,
