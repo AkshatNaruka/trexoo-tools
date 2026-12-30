@@ -96,6 +96,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
   },
   jsonlens: {
     ...small,
+    version: "2.2.0",
     headline: "Read, fix and format JSON on your Mac",
     lead: "Paste a response and see it as a clean outline. If something is wrong, JSONLens tells you the line and what is missing.",
     accent: "#4d69da",
@@ -107,12 +108,15 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "Swift and TypeScript types", text: "Turns a sample response into types you can paste into your project." },
       { title: "Find and copy a path", text: "Filter by key or value, then copy the path to it." },
       { title: "Large files", text: "Checks in the background, so typing stays smooth in big documents." },
-      { title: "Works without internet", text: "Customer records and tokens never leave your Mac." }
+      { title: "Works without internet", text: "Customer records and tokens never leave your Mac." },
+      { title: "Query with JSONPath", text: "Pull out values with $.items[*].sku, $..price, slices and filters like [?(@.price > 10)], then copy them as JSON." },
+      { title: "Check against a JSON Schema", text: "Paste a schema and see every mismatch with its path: types, required keys, enums, ranges, patterns, items and additional keys." }
     ],
-    limits: ["It reads standard JSON. Comments and trailing commas are reported as errors.", "No JSON Schema validation and no JSONPath queries."]
+    limits: ["It reads standard JSON. Comments and trailing commas are reported as errors.", "Schema checks cover common keywords; $ref and remote schemas are not fetched.", "JSONPath covers paths, wildcards, slices, recursive keys and simple filters, not the whole specification."]
   },
   hashcheck: {
     ...small,
+    version: "2.2.0",
     headline: "Check that a download is the real one",
     lead: "Drop a file and paste the checksum from the download page. HashCheck tells you whether they match.",
     accent: "#2e7d6b",
@@ -122,12 +126,14 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "A yes or no you cannot miss", text: "The whole window turns green or red, with the answer in large words. You never compare 64 characters by eye." },
       { title: "Works out the type", text: "Paste SHA-256, SHA-512, SHA-384, SHA-1 or MD5. It knows which one it is." },
       { title: "Big files are fine", text: "Reads in small pieces, shows progress and can be cancelled." },
-      { title: "Text too", text: "Switch to Text to get the checksums of anything you type." }
+      { title: "Text too", text: "Switch to Text to get the checksums of anything you type." },
+      { title: "Check a whole folder", text: "Paste a SHA256SUMS file or make one from a folder, and see every match, change and missing file at once. Handy for releases and downloads." }
     ],
-    limits: ["A matching checksum proves the file is the same one the page describes. It is not a virus scan.", "One file at a time. No folders or lists of checksums."]
+    limits: ["A matching checksum proves the file is the same one the page describes. It is not a virus scan.", "Manifest mode reads the usual sha256sum and BSD checksum files for SHA-256, SHA-512, SHA-384, SHA-1 and MD5."]
   },
   timestamp: {
     ...small,
+    version: "2.2.0",
     headline: "Turn any timestamp into a date you can read",
     lead: "Paste a number from a log or a date from an email. Timestamp works out what it is and shows it in every format you need.",
     accent: "#b85421",
@@ -137,12 +143,14 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "One box for everything", text: "Seconds, milliseconds, microseconds, nanoseconds, ISO 8601, database and email dates." },
       { title: "Copy any format", text: "Eight formats, each with its own copy button." },
       { title: "Day and night in your cities", text: "Each city gets a strip with its night, morning and working hours. Drag along it to find a time that suits everyone." },
-      { title: "Step through time", text: "Jump an hour or a day, or to the start and end of the day." }
+      { title: "Step through time", text: "Jump an hour or a day, or to the start and end of the day." },
+      { title: "Batch from a log", text: "Paste many lines and Timestamp finds ISO dates, email dates and 10 to 19 digit epoch numbers inside them. Copy the whole table as CSV." }
     ],
-    limits: ["Dates without a time zone are read in your own time zone.", "One value at a time, not whole log files."]
+    limits: ["Dates without a time zone are read in your own time zone.", "Batch mode reports lines with a recognisable date or epoch; short numbers in a log are not guessed."]
   },
   subnetmate: {
     ...small,
+    version: "2.2.0",
     headline: "Plan IPv4 networks without the mental math",
     lead: "Type an address and drag the slider. See the usable range, the mask and how many devices fit, then split it into smaller networks.",
     accent: "#336bc7",
@@ -152,12 +160,14 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "Split a network", text: "Divide it into equal parts, see each one as a block, and copy the whole list." },
       { title: "Knows AWS, Azure and Google Cloud", text: "Takes off the addresses each cloud keeps for itself, so the count is right." },
       { title: "See the bits", text: "A strip shows which bits name the network and which number the devices." },
-      { title: "Any way of writing it", text: "10.20.0.0/22 or 10.20.0.0 255.255.252.0. Both work." }
+      { title: "Any way of writing it", text: "10.20.0.0/22 or 10.20.0.0 255.255.252.0. Both work." },
+      { title: "Plan mixed subnet sizes (VLSM)", text: "List each subnet and host count. It packs them largest first, counts cloud reserved addresses, shows every range and lists the free space left." }
     ],
-    limits: ["IPv4 only.", "Splits into equal parts. It does not plan networks of mixed sizes."]
+    limits: ["IPv4 only.", "VLSM plans whole subnets of fixed sizes; it does not split the leftover space into non-aligned ranges."]
   },
   textdiff: {
     ...small,
+    version: "2.2.0",
     headline: "See exactly what changed between two texts",
     lead: "Paste two versions of a contract, a config or some code. TextDiff marks the changed words, not only the changed lines.",
     accent: "#278150",
@@ -167,12 +177,15 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "Changed words stand out", text: "30 days became 45 days. You see the number, not two long lines." },
       { title: "The size of the change first", text: "Lines added, lines removed and how alike the texts are, in large numbers. The detail is below, side by side or in one column." },
       { title: "Ignore the noise", text: "Leave out differences in spaces or capital letters." },
-      { title: "Makes a patch", text: "Save the changes as a patch file that works with git apply." }
+      { title: "Makes a patch", text: "Save the changes as a patch file that works with git apply." },
+      { title: "Compare folders", text: "Choose two folders and see every added, removed and changed file with sizes. Open any text file's diff with one click." },
+      { title: "Share an HTML report", text: "Save a standalone page with the summary and coloured changes that anyone can open, no app needed." }
     ],
-    limits: ["Compares plain text. It does not open Word or PDF files.", "Compares two texts. It does not merge three."]
+    limits: ["Compares plain text and UTF-8 files. It does not open Word or PDF files.", "Compares two files or two folders. It does not merge three versions."]
   },
   datecalc: {
     ...small,
+    version: "2.2.0",
     headline: "Count working days between two dates",
     lead: "Pick two dates, or add days to one. DateCalc leaves out weekends and the holidays you add.",
     accent: "#c5445a",
@@ -182,12 +195,14 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "Your working week", text: "Monday to Friday, Sunday to Thursday, or any days you choose." },
       { title: "See every day that counts", text: "A calendar shows working days, weekends and holidays. Click a day to mark it as a holiday. It is remembered and left out." },
       { title: "Add or take away days", text: "Find the date 10 working days from now." },
-      { title: "The details", text: "Calendar days, weeks, months and ISO week numbers, each ready to copy." }
+      { title: "The details", text: "Calendar days, weeks, months and ISO week numbers, each ready to copy." },
+      { title: "Working-hour deadlines", text: "Set your work start and end times, then add working hours. It lands on the exact minute and skips weekends and holidays." }
     ],
-    limits: ["You add public holidays yourself. There is no built-in calendar for each country.", "It counts days, not hours."]
+    limits: ["You add public holidays yourself. There is no built-in calendar for each country.", "Deadlines work in one time zone: the one this Mac is set to."]
   },
   margincalc: {
     ...small,
+    version: "2.2.0",
     headline: "Know what you keep from every sale",
     lead: "Enter your cost and price. MarginCalc takes off payment fees and discounts and shows the profit, margin and break-even point.",
     accent: "#1b8267",
@@ -197,12 +212,14 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "Start from what you know", text: "Your price, the margin you want or the markup you use. It works out the rest." },
       { title: "Fees included", text: "Choose a card fee or enter your own percentage and fixed amount." },
       { title: "What a sale really costs", text: "See how many more you must sell to earn the same at 10, 20, 30 and 50 percent off." },
-      { title: "Break-even", text: "Enter your monthly costs to see how many sales cover them." }
+      { title: "Break-even", text: "Enter your monthly costs to see how many sales cover them." },
+      { title: "Compare checkout fees", text: "See what one sale keeps on Dodo Payments, Stripe, PayPal, Polar, Paddle, Gumroad, Etsy and the App Store, sorted by profit, and apply a rate with one click." }
     ],
-    limits: ["It does not calculate taxes.", "One product at a time. It is not a spreadsheet."]
+    limits: ["It does not calculate taxes.", "One product at a time. It is not a spreadsheet.", "Fee presets are published base rates for US cards; international surcharges and taxes vary."]
   },
   qrforge: {
     ...small,
+    version: "2.2.0",
     headline: "Make QR codes that never expire",
     lead: "Create codes for links, Wi-Fi and contact cards. QRForge reads each one back to check that it works before you print it.",
     demo: "qr",
@@ -212,9 +229,10 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "Checked before you print", text: "Each code is scanned back on your Mac. If your colors make it unreadable, you find out now." },
       { title: "Sharp at any size", text: "Save as SVG or PDF for print, or PNG up to poster size." },
       { title: "Your colors and shape", text: "Start from six color pairs that scan well or pick your own, in squares or dots." },
-      { title: "No middleman", text: "The link is inside the code itself. No short link, no account, nothing that can be switched off later." }
+      { title: "No middleman", text: "The link is inside the code itself. No short link, no account, nothing that can be switched off later." },
+      { title: "Batch codes in one go", text: "Paste name and payload lines and save every code as SVG and 1024px PNG in one folder, using the same colours and shape." }
     ],
-    limits: ["Because nothing sits in between, you cannot count scans or change the link after printing.", "One code at a time, and no logo in the middle."]
+    limits: ["Because nothing sits in between, you cannot count scans or change the link after printing.", "No logo in the middle.", "Batch mode reads one code per line: name and payload, separated by a comma or tab, or just the payload."]
   },
   imageshrink: {
     ...small,
