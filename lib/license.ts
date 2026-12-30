@@ -10,10 +10,19 @@ const ACCEPTED_PUBLIC_KEYS_B64 = [
 ];
 const ED25519_SPKI_PREFIX = Buffer.from("302a300506032b6570032100", "hex");
 
+/** Test mode only works with the throwaway test key, so a test purchase can never produce a real key. */
+function isTestMode(): boolean {
+  return process.env.DODO_PAYMENTS_ENVIRONMENT !== "live_mode";
+}
+
 /** Lets the local checkout test sign with a throwaway key. Ignored in production. */
 function acceptedKeys(): string[] {
-  const test = process.env.NODE_ENV !== "production" ? process.env.LICENSE_TEST_PUBLIC_KEY : undefined;
-  return test ? [...ACCEPTED_PUBLIC_KEYS_B64, test] : ACCEPTED_PUBLIC_KEYS_B64;
+  const test = process.env.LICENSE_TEST_PUBLIC_KEY;
+  // Test mode accepts only test keys. A live signing key is refused rather than trusted.
+  if (isTestMode()) return process.env.NODE_ENV !== "production" && test ? [test] : [];
+  return process.env.NODE_ENV !== "production" && test
+    ? [...ACCEPTED_PUBLIC_KEYS_B64, test]
+    : ACCEPTED_PUBLIC_KEYS_B64;
 }
 
 function toBase64Url(buf: Buffer): string {

@@ -48,7 +48,7 @@ export function InstallCommandSnippet({
               letterSpacing: "0.05em",
             }}
           >
-            GATEKEEPER QUARANTINE BYPASS PIPELINE
+ONE-LINE MAC INSTALL
           </span>
         </div>
 
@@ -85,19 +85,13 @@ export function InstallCommandSnippet({
           overflowX: "auto",
         }}
       >
-        <span style={{ color: "#666666" }}># 1. Direct one-line installation & verification:</span>
+        <span style={{ color: "#666666" }}># Checks the published checksum before installing:</span>
         {"\n"}
         <span style={{ color: "#ffffff", fontWeight: 600 }}>{command}</span>
         {"\n\n"}
-        <span style={{ color: "#666666" }}># 2. Automated extended-attribute sanitization performed locally:</span>
+        <span style={{ color: "#666666" }}># If you downloaded the file in a browser, macOS asks once:</span>
         {"\n"}
-        <span style={{ color: "var(--text-secondary)" }}>xattr -dr com.apple.quarantine /Applications/JSONLens.app</span>
-        {"\n"}
-        <span style={{ color: "var(--text-secondary)" }}>xattr -cr /Applications/JSONLens.app</span>
-        {"\n"}
-        <span style={{ color: "var(--text-secondary)" }}>codesign --force --deep --sign - /Applications/JSONLens.app</span>
-        {"\n"}
-        <span style={{ color: "var(--text-secondary)" }}>open /Applications/JSONLens.app</span>
+        <span style={{ color: "var(--text-secondary)" }}>System Settings → Privacy &amp; Security → Open Anyway</span>
       </pre>
     </div>
   );

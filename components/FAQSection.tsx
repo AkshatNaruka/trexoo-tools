@@ -37,7 +37,7 @@ export function FAQSection() {
               marginTop: "8px",
             }}
           >
-            Clear answers regarding one-time licensing, Gatekeeper quarantine bypass, and zero-telemetry architecture.
+            Clear answers regarding one-time licensing, macOS installation and zero-telemetry architecture.
           </p>
         </div>
 

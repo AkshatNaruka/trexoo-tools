@@ -89,7 +89,7 @@ export const PRODUCTS: Product[] = [
     hostedCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0Nc8R7mvSea8Krzqc0TW5?quantity=1",
     icon: "laptop",
     heroBadge: "MacBook Essential",
-    description: "Notchly transforms the empty black space around your MacBook screen notch into a quick drop zone for files, music controller, and battery status center.",
+    description: "Notchly transforms the empty black space around your MacBook screen notch into a quick drop zone for files, music controller, and battery status center. On Macs without a notch it runs as a floating bar at the top of the screen.",
     problemStatement: "The MacBook notch sits on your screen taking up space without doing anything useful while your desktop stays cluttered with loose files and background windows.",
     solutionStatement: "Just hover over or drag files into your notch to quickly hold files, control music playback with album art, and check your device battery at a glance.",
     keyFeatures: [

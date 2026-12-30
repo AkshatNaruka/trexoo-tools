@@ -27,6 +27,7 @@ export default function DownloadsPage() {
       </section>
       <section className="st-in" >
         <h2>Or download a file</h2>
+        <p style={{ maxWidth: 760, marginBottom: 14 }}>Each app lists what it needs under its name (macOS version and Apple silicon or Intel). Not sure about your Mac? Open the Apple menu, choose About This Mac. The one-line installer also checks your macOS version and processor and stops with a clear message if the app cannot run, so nothing is half-installed.</p>
         <table className="st-table">
           <thead><tr><th scope="col">App</th><th scope="col">Before you buy</th><th scope="col"><span className="st-soft">File</span></th></tr></thead>
           <tbody>
@@ -34,7 +35,10 @@ export default function DownloadsPage() {
               const { dmg, zip } = DOWNLOADS[p.slug];
               return (
                 <tr key={p.slug}>
-                  <td><a className="st-row" style={{ gap: 12, flexWrap: "nowrap", fontWeight: 600 }} href={`/${p.slug}`}><img src={`/images/app-icons/${p.slug}.webp`} alt="" width={36} height={36} loading="lazy" />{p.name}</a></td>
+                  <td>
+                    <a className="st-row" style={{ gap: 12, flexWrap: "nowrap", fontWeight: 600 }} href={`/${p.slug}`}><img src={`/images/app-icons/${p.slug}.webp`} alt="" width={36} height={36} loading="lazy" />{p.name}</a>
+                    <span className="st-soft" style={{ display: "block", marginLeft: 48, fontSize: "0.82rem" }}>{p.copy?.os ?? "macOS 14 or later"}</span>
+                  </td>
                   <td className="st-soft">{tryLabel(p).replace(/^./, (c) => c.toUpperCase())}</td>
                   <td><a className="st-link" href={downloadUrlFor(p.slug)}>Download<span className="st-soft"> {(dmg ?? zip).file.split(".").pop()!.toUpperCase()}</span></a></td>
                 </tr>

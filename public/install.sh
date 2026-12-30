@@ -8,7 +8,10 @@
 # /Applications. It never asks for your password.
 #
 # The apps are not registered with Apple, so macOS cannot vouch for them. A file that a browser
-# downloads gets a "quarantine" mark and macOS then warns about it. This script leaves that mark off.
+# downloads gets a "quarantine" mark and macOS then warns about it. This script downloads with curl,
+# which does not add that mark, and it never removes Apple's marks or re-signs the bundle. The
+# published bundle signature and checksum must both match, and an existing copy is replaced only
+# after the new one has been checked.
 
 set -euo pipefail
 
@@ -27,6 +30,26 @@ fail() { echo -e "${RED}[error]${NC} $1"; exit 1; }
 
 # Gives up on a connection that has frozen and tries again, instead of waiting for ever.
 fetch() { curl -fsSL --connect-timeout 15 --speed-time 15 --speed-limit 500 --retry 4 --retry-all-errors "$@"; }
+
+# The real processor, even when this shell runs under Rosetta.
+host_arch() {
+  if [ "$(sysctl -n hw.optional.arm64 2>/dev/null || echo 0)" = "1" ]; then echo arm64; else echo x86_64; fi
+}
+
+# True when macOS version $1 is at least $2. Versions look like 13.0, 26.8.1.
+version_ge() {
+  local IFS=.
+  local have=($1) need=($2) i a b
+  for i in 0 1 2; do
+    a=${have[i]:-0}; b=${need[i]:-0}
+    a=${a//[^0-9]/}; b=${b//[^0-9]/}
+    [ -z "$a" ] && a=0
+    [ -z "$b" ] && b=0
+    [ "$a" -gt "$b" ] && return 0
+    [ "$a" -lt "$b" ] && return 1
+  done
+  return 0
+}
 
 install_one() {
   local raw="$1" tool name base tmp archive expected actual app dest
@@ -50,7 +73,7 @@ install_one() {
     *) fail "Unknown tool: '$raw'. Available: imageshrink, spaceex, captionwala, notchly, portpilot, jsonlens, hashcheck, timestamp, subnetmate, textdiff, datecalc, margincalc, qrforge, images2pdf, and devset for the six developer tools" ;;
   esac
   if [[ "$name" == "CaptionWala" ]]; then
-    [[ "$(uname -m)" == "arm64" && "$(sw_vers -productVersion | cut -d. -f1)" -ge 26 ]] || fail "CaptionWala needs macOS 26 or later on a Mac with Apple silicon, so it was not installed."
+    [[ "$(host_arch)" == "arm64" ]] && version_ge "$(sw_vers -productVersion)" "26.0" || fail "CaptionWala needs macOS 26 or later on a Mac with Apple silicon, so it was not installed."
   fi
   base="$RELEASES/v2.2.0"
   [[ "$name" == "Notchly" ]] && base="$RELEASES/v2.0.0"
@@ -70,18 +93,52 @@ install_one() {
   app="$tmp/$name.app"
   [[ -d "$app" ]] || fail "$name.zip does not contain $name.app, so nothing was installed."
 
+  # Check the app against this Mac before changing anything. An app built for another
+  # processor or a newer macOS cannot run here, so say so instead of installing it.
+  local plist="$app/Contents/Info.plist" minimum executable binary archs host
+  host="$(host_arch)"
+  minimum=$(/usr/libexec/PlistBuddy -c "Print :LSMinimumSystemVersion" "$plist" 2>/dev/null || true)
+  if [[ -n "$minimum" ]] && ! version_ge "$(sw_vers -productVersion)" "$minimum"; then
+    fail "$name needs macOS $minimum or later. This Mac is on macOS $(sw_vers -productVersion), so it was not installed."
+  fi
+  executable=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$plist" 2>/dev/null || echo "$name")
+  binary="$app/Contents/MacOS/$executable"
+  if [[ -f "$binary" ]]; then
+    archs=$(lipo -archs "$binary" 2>/dev/null || true)
+    if [[ -n "$archs" && " $archs " != *" $host "* ]]; then
+      fail "$name is built for $archs, but this Mac is $host, so it was not installed."
+    fi
+  fi
+
+  # Never strip security metadata or re-sign. The bundle must still match the signature it shipped with.
+  if ! codesign --verify --deep --strict "$app" 2>/dev/null; then
+    fail "$name's signature does not check out, so it was not installed. Your existing copy, if any, was left alone."
+  fi
+
+  dest="$INSTALL_DIR/$name.app"
+  stage="$INSTALL_DIR/.$name.installing.$$"
+  backup="$INSTALL_DIR/.$name.previous.$$"
+  rm -rf "$stage" "$backup"
+  if ! ditto "$app" "$stage"; then
+    rm -rf "$stage"
+    fail "Could not copy $name into $INSTALL_DIR, so it was not installed. Your existing copy, if any, was left alone."
+  fi
+
   if pgrep -x "$name" &>/dev/null; then
     info "Closing $name..."
     killall "$name" 2>/dev/null || true
     sleep 1
   fi
 
-  dest="$INSTALL_DIR/$name.app"
-  rm -rf "$dest"
-  ditto "$app" "$dest"
-  xattr -cr "$dest" 2>/dev/null || true
-  # Only repair a broken signature. Signing again would throw away a notarised one.
-  codesign --verify "$dest" 2>/dev/null || codesign --force --deep --sign - "$dest" 2>/dev/null || true
+  if [[ -e "$dest" ]]; then
+    mv "$dest" "$backup" || { rm -rf "$stage"; fail "Could not move the existing $name aside, so nothing was changed."; }
+  fi
+  if ! mv "$stage" "$dest"; then
+    [[ -e "$backup" ]] && mv "$backup" "$dest"
+    rm -rf "$stage"
+    fail "Could not put $name in $INSTALL_DIR. Your existing copy, if any, was left alone."
+  fi
+  rm -rf "$backup"
   ok "$name is in $INSTALL_DIR."
   LAST="$dest"
 }
@@ -97,4 +154,8 @@ done
 for t in "${TOOLS[@]}"; do install_one "$t"; done
 
 # Several windows at once would only be in the way.
-if [[ ${#TOOLS[@]} -eq 1 ]]; then open "$LAST"; else ok "All done. Open them from your Applications folder."; fi
+if [[ ${#TOOLS[@]} -eq 1 ]]; then
+  [[ -n "${TREXOO_NO_OPEN:-}" ]] || open "$LAST"
+else
+  ok "All done. Open them from your Applications folder."
+fi

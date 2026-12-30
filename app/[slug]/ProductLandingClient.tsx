@@ -335,26 +335,7 @@ export default function ProductLandingClient({ product }: ProductLandingClientPr
                 }}
               >
                 <li>Unzip the download and drag {product.name}.app into Applications.</li>
-                <li>
-                  First launch only — clear Apple&apos;s quarantine flag:
-                  <code
-                    style={{
-                      display: "block",
-                      marginTop: "6px",
-                      padding: "8px 10px",
-                      background: "#000000",
-                      border: "1px solid rgba(255, 255, 255, 0.08)",
-                      borderRadius: "6px",
-                      fontFamily: "var(--font-mono)",
-                      fontSize: "0.72rem",
-                      color: "#7dd3fc",
-                      overflowX: "auto",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    sudo xattr -r -d com.apple.quarantine /Applications/{product.name}.app
-                  </code>
-                </li>
+                <li>If macOS warns that it cannot check the app, open System Settings, choose Privacy &amp; Security and click Open Anyway.</li>
                 <li>Open the app — it runs fully unlocked, 100% offline.</li>
                 <li>After purchase, enter your key in the in-app License tab.</li>
               </ol>

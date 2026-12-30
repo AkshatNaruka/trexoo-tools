@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { curlCommandFor, downloadUrlFor, unblockCommandFor } from "@/lib/downloads";
+import { curlCommandFor, downloadUrlFor, unblockHelpFor } from "@/lib/downloads";
 import { NOTARISED, type Product } from "@/lib/products";
 
 /** One line to paste somewhere, with a button that copies it. */
@@ -32,11 +32,7 @@ export function Install({ product }: { product: Product }) {
           <h3>Or download the file</h3>
           <p className="st-soft"><a className="st-link" href={downloadUrlFor(slug)}>Download {name}</a>, open the file and drag {name} to your Applications folder.</p>
           {!NOTARISED && (
-            <>
-              <p className="st-soft">macOS will say that it cannot check the app, because we are not in Apple’s paid program yet. This line tells your Mac that you trust {name}:</p>
-              <CopyLine text={unblockCommandFor(slug)} />
-              <p className="st-small">Without Terminal: open {name} once, close the message, then open System Settings, choose Privacy &amp; Security and click Open Anyway.</p>
-            </>
+            <p className="st-soft">macOS will say that it cannot check the app, because we are not in Apple’s paid program yet. {unblockHelpFor(slug)}</p>
           )}
         </div>
       )}

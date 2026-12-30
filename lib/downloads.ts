@@ -197,7 +197,11 @@ export function curlCommandFor(slug: string): string {
   return `curl -fsSL ${INSTALL_SCRIPT_URL} | bash -s ${slug}`;
 }
 
-/** For people who downloaded the file themselves: takes the quarantine mark off one app. */
-export function unblockCommandFor(slug: string): string {
-  return `xattr -dr com.apple.quarantine /Applications/${DOWNLOADS[slug]?.name ?? "App"}.app`;
+/**
+ * What macOS asks a person to do when they downloaded the file themselves. We never ask anyone to
+ * remove Apple's security marks; they allow the app once in System Settings instead.
+ */
+export function unblockHelpFor(slug: string): string {
+  const name = DOWNLOADS[slug]?.name ?? "App";
+  return `Open ${name} once, close the warning, then open System Settings, choose Privacy & Security and click Open Anyway. You only do this once.`;
 }

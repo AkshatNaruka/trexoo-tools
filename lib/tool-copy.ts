@@ -287,21 +287,21 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
     version: "1.0.0",
     os: "macOS 13 or later, Apple silicon",
     headline: "Status lights for your coding agents",
-    lead: "GlowCue shows Claude Code and Codex activity around your MacBook notch. Blue means working, amber means you need to respond, and green means done.",
+    lead: "GlowCue shows Claude Code and Codex activity around your MacBook notch — or as a short line at the top on Macs without one. Blue means working, amber means you need to respond, and green means done.",
     accent: "#986918",
     pictureAlt: "The GlowCue window while two agents are busy, with switches for the notch, keyboard, Caps Lock and MagSafe lights.",
     features: [
-      { title: "Around the notch", text: "An outline on all three sides, with 12 effects." },
+      { title: "Around the notch", text: "An outline on all three sides, with 12 effects. Macs without a notch get a short line at the top." },
       { title: "Real lights", text: "Keyboard backlight, Caps Lock and MagSafe, each with its own switch." },
       { title: "Claude Code and Codex", text: "Connect with one switch. The outline is shared when several are busy." },
       { title: "Your own cues", text: "Use it from any Terminal command or Shortcut." },
       { title: "Quiet hours", text: "Choose when it stays dark. Every light returns to normal when you quit." }
     ],
     faqs: [
-      { question: "Does GlowCue need a MacBook with a notch?", answer: "No. On Apple silicon Macs without a notch, a short line appears at the top of the screen. GlowCue requires macOS 13 or later." },
+      { question: "Does GlowCue need a MacBook with a notch?", answer: "No. On Apple silicon Macs without a notch, a short line appears at the top of the screen. Macs without a keyboard backlight, Caps Lock light or MagSafe port simply turn that switch off. GlowCue requires macOS 13 or later on Apple silicon." },
       { question: "Can I track a build or test run?", answer: "Yes. Run glowcue run npm test with the bundled command-line tool, or trigger your own cue from Shortcuts." },
-      { question: "Do I need to install a helper?", answer: "Only the optional MagSafe light needs a privileged helper. You can use the notch by itself." }
+      { question: "Do I need to install a helper?", answer: "Only the optional MagSafe light needs a privileged helper, and only MacBooks with a MagSafe light have that option. You can use the notch or the top line by itself." }
     ],
-    limits: ["The outline needs a notch. Other Macs get a short line at the top of the screen.", "The keyboard, Caps Lock and MagSafe lights use interfaces Apple does not document, so a macOS update could stop one until GlowCue is updated."]
+    limits: ["On Macs without a notch, the outline becomes a short line at the top of the screen.", "Keyboard backlight, Caps Lock and MagSafe switches are turned off on Macs that do not have that light; battery cues only run on a Mac with a battery. Those lights use interfaces Apple does not document, so a macOS update could stop one until GlowCue is updated."]
   }
 };

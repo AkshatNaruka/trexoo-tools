@@ -1,5 +1,5 @@
 import { KEY_FROM_DODO } from "./commerce";
-import { curlCommandFor, downloadUrlFor, unblockCommandFor } from "./downloads";
+import { curlCommandFor, downloadUrlFor, unblockHelpFor } from "./downloads";
 import { keysOf, NOTARISED, type Product } from "./products";
 import { SITE_URL, SUPPORT_EMAIL } from "./site";
 
@@ -37,7 +37,7 @@ export function buildDeliveryEmail({ product, licenseKey, orderId }: DeliveryPay
     `If you do not have ${app} yet, open Terminal, paste the line below and press Return. It puts ${it} in your Applications folder.`,
     product.copy ? `Open the ${includes ? "app's" : name} menu, choose License and paste the key.` : `Paste the key when ${name} asks for it.`
   ];
-  const unblock = NOTARISED || includes ? "" : `If you download it in a browser, macOS says it cannot check the app, because we are not in Apple's paid program yet. This line tells your Mac that you trust it: ${unblockCommandFor(product.slug)}`;
+  const unblock = NOTARISED || includes ? "" : `If you download it in a browser, macOS says it cannot check the app, because we are not in Apple's paid program yet. ${unblockHelpFor(product.slug)}`;
   const downloads = (includes ? keys.map((k) => k.app) : [product]).map((p) => ({ name: p.name, url: downloadUrlFor(p.slug) }));
   const keep = `${keys.length > 1 ? "The keys do not expire and work" : "The key does not expire and works"} on every Mac you own. Keep this email.`;
   const help = "If something does not work, reply to this email and we will put it right.";

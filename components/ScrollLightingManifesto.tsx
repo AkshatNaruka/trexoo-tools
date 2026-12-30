@@ -124,7 +124,7 @@ export function ScrollLightingManifesto() {
               <h3 style={{ fontSize: "14px", fontWeight: 700 }}>Super Fast</h3>
             </div>
             <p style={{ fontSize: "12.5px", color: "var(--text-muted)", lineHeight: 1.6, margin: 0 }}>
-              Built specifically for Apple Silicon and Intel Macs. Opens in 0.1s with zero battery drain.
+              Native Swift apps for macOS. Most run on Apple silicon and Intel; CaptionWala and GlowCue need Apple silicon.
             </p>
           </div>
 

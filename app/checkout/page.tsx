@@ -44,6 +44,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
             <p className="st-lead">{product.line}</p>
             <ul className="st-ticks" style={{ marginTop: 26 }}>
               <li>Your {product.includes ? "six keys arrive" : "key arrives"} by email, a moment after you pay.</li>
+              <li>Runs on {product.copy?.os ?? "macOS 14 or later"}. The installer checks your Mac before installing.</li>
               <li>Updates are included. There is no subscription.</li>
               <li>All sales are final. {product.copy?.trial === false ? "Scan for free" : "Try it free"} before you pay. <a className="st-link" href="/refund">Read more</a></li>
             </ul>

@@ -23,6 +23,25 @@ export interface WebhookRecordInput {
   payload: unknown;
 }
 
+/**
+ * Without a database, recent webhook ids are still remembered for the life of the process so a
+ * Dodo retry does not send the buyer a second email. Restarting clears this, which at worst sends
+ * the same deterministic key again.
+ */
+const recentWebhookIds = new Set<string>();
+const MAX_REMEMBERED_WEBHOOKS = 5000;
+
+function rememberWebhook(webhookId: string): boolean {
+  if (!webhookId) return false;
+  if (recentWebhookIds.has(webhookId)) return true;
+  recentWebhookIds.add(webhookId);
+  if (recentWebhookIds.size > MAX_REMEMBERED_WEBHOOKS) {
+    const oldest = recentWebhookIds.values().next().value;
+    if (oldest) recentWebhookIds.delete(oldest);
+  }
+  return false;
+}
+
 /** True when this webhook_id was already processed (idempotent replay). */
 export async function registerWebhookEvent(input: WebhookRecordInput): Promise<{
   ok: boolean;
@@ -30,7 +49,7 @@ export async function registerWebhookEvent(input: WebhookRecordInput): Promise<{
   error?: string;
 }> {
   if (!isSupabaseConfigured()) {
-    return { ok: true, duplicate: false };
+    return { ok: true, duplicate: rememberWebhook(input.webhookId) };
   }
 
   const supabase = getSupabaseAdmin()!;
@@ -52,6 +71,7 @@ export async function registerWebhookEvent(input: WebhookRecordInput): Promise<{
 
 /** Lets Dodo deliver the event again after something went wrong here. */
 export async function forgetWebhookEvent(webhookId: string): Promise<void> {
+  recentWebhookIds.delete(webhookId);
   await getSupabaseAdmin()?.from("webhook_events").delete().eq("provider", "dodo").eq("webhook_id", webhookId);
 }
 

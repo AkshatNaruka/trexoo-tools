@@ -215,7 +215,7 @@ export function UnderTheHood() {
     { v: "0.40 / 0.74", u: "", l: "Spring response and damping behind every resize and morph." },
     { v: "12", u: "", l: "Modules compiled into one small native binary." },
     { v: "~0", u: "% idle", l: "CPU when nothing is happening. It sleeps until something happens." },
-    { v: "14+", u: "", l: "Runs on macOS Sonoma and later, Intel and Apple silicon." },
+    { v: "14+", u: "", l: "Runs on macOS Sonoma or later, Apple silicon." },
     { v: "1", u: ".dmg", l: "Drag, launch, done. No installer, no background services." },
   ];
   return (
@@ -471,9 +471,10 @@ export function FaqSection() {
             <summary>Which Macs does Notchly support?</summary>
             <div className="a">
               MacBook Pro 14&rdquo; and 16&rdquo; (2021 or later) and MacBook Air (2022 or
-              later), running macOS Sonoma or newer. On displays without a physical notch,
-              Notchly runs as a floating bar at the top of the screen &mdash; it never draws a
-              fake notch over your display.
+              later), running macOS Sonoma or newer on Apple silicon. On any display without a
+              physical notch, Notchly runs as a floating bar at the top of the screen &mdash; it
+              never draws a fake notch over your display. The installer checks your Mac before
+              installing.
             </div>
           </details>
           <details>
