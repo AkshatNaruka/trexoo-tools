@@ -100,7 +100,7 @@ export const PRODUCTS: Product[] = [
       "Free: Music controls, Shelf (10 items), Clipboard (5 items), Bookmarks (5 items), and full-screen capture",
       "Pro ($15 once): 12 extra widgets, up to 12 active slots, 60 clipboard items with OCR, 40 bookmarks, 100 shelf items",
       "Pro ($15 once): Coding agent monitor, Teleprompter, Sessions, Productivity, Screen recording, Camera, Region/Window capture, Browser controls, and HUD styles",
-      "Runs on macOS 13 or later, Apple silicon and Intel, with floating bar fallback on Macs without a notch"
+      "Runs on macOS 14 or later, Apple silicon and Intel, with floating bar fallback on Macs without a notch"
     ],
     techStack: "Native Swift & AppKit for macOS",
     downloadUrl: downloadUrlFor("notchly"),

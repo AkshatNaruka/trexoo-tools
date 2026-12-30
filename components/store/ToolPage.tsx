@@ -6,6 +6,7 @@ import { Demo } from "./demos/Demo";
 import { DownloadLink, Install } from "./Install";
 import { Faq, Shell } from "./Shell";
 import { ToolList } from "./ToolList";
+import GlowCueHero from "./GlowCueHero";
 
 function Actions({ product }: { product: Product }) {
   if (product.draft) return <p className="st-row st-soft">Coming soon · {formatUSD(product.priceUSD)} once</p>;
@@ -54,6 +55,10 @@ export function ToolPage({ product }: { product: Product }) {
           <div className="st-set">
             {set.map((p) => <a key={p.slug} href={`/${p.slug}`}><img src={`/images/app-icons/${p.slug}.webp`} alt="" width={84} height={84} /><span>{p.name}<small>{formatUSD(p.priceUSD)} on its own</small></span></a>)}
           </div>
+        ) : slug === "glowcue" ? (
+        <div className="st-shot glowcue-visual">
+          <GlowCueHero />
+        </div>
         ) : (
         <div className={`st-shot ${slug === "portpilot" ? "two" : ""}`}>
           <img src={`/images/shots/${slug}.webp`} alt={copy.pictureAlt} width={width / 2} height={height / 2} fetchPriority="high" />

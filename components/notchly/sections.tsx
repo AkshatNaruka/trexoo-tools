@@ -201,7 +201,7 @@ export function AboutBento() {
           <div className="acard anum hot reveal">
             <div className="abig">1&times;</div>
             <h4>One download</h4>
-            <p>Download Free now. Paste a Pro key in Settings &gt; License if you upgrade later.</p>
+            <p>Download Free now. Open Settings, click Enter Key under Account, and paste a Pro key if you upgrade later.</p>
           </div>
         </div>
       </div>
@@ -215,7 +215,7 @@ export function UnderTheHood() {
     { v: "0.40 / 0.74", u: "", l: "Spring response and damping behind every resize and morph." },
     { v: "6 / 12", u: "", l: "6 free widgets plus 12 Pro widgets compiled into one native Swift binary." },
     { v: "~0", u: "% idle", l: "CPU when nothing is happening. It sleeps until something happens." },
-    { v: "13+", u: "", l: "Runs on macOS Ventura or later, universal for Apple silicon and Intel." },
+    { v: "14+", u: "", l: "Runs on macOS Sonoma or later, universal for Apple silicon and Intel." },
     { v: "1", u: ".zip", l: "Universal build. Drag into Applications, launch, and paste a Pro key if you upgrade." },
   ];
   return (
@@ -470,7 +470,7 @@ export function FaqSection() {
           <details open>
             <summary>Which Macs does Notchly support?</summary>
             <div className="a">
-              macOS 13 (Ventura) or later on both Apple silicon and Intel Macs. On MacBooks with
+              macOS 14 (Sonoma) or later on both Apple silicon and Intel Macs. On MacBooks with
               a notch it wraps around the camera housing. On any Mac or external display without a
               notch, Notchly runs as a floating bar at the top of the screen. The installer checks
               your Mac before installing.
@@ -499,7 +499,7 @@ export function FaqSection() {
             <summary>How do I unlock Pro?</summary>
             <div className="a">
               Buy once on Trexoo to receive an offline TREX- license key by email and on the
-              confirmation page. Open Notchly, go to Settings &gt; License and paste the key. No
+              confirmation page. Open Notchly, open Settings, click Enter Key under Account, and paste the key. No
               account or internet check is needed after that.
             </div>
           </details>
@@ -561,7 +561,7 @@ export function Pricing() {
               <li>{CHK}<span>6 free widgets (up to 3 active slots)</span></li>
               <li>{CHK}<span>Clipboard (5 items) &amp; Bookmarks (5 items)</span></li>
               <li>{CHK}<span>Full-screen capture &amp; floating bar fallback</span></li>
-              <li>{CHK}<span>macOS 13+ on Apple silicon and Intel</span></li>
+              <li>{CHK}<span>macOS 14+ on Apple silicon and Intel</span></li>
             </ul>
             <p className="price-fine"><a href="/downloads">One-line installer and checksums</a></p>
           </div>

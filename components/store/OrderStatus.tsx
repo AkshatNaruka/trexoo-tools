@@ -80,7 +80,7 @@ export function OrderStatus({ paymentId }: { paymentId: string }) {
       <h2 style={{ margin: "44px 0 16px" }}>What to do now</h2>
       <ol className="st-steps">
         <li>If you do not have {includes ? "the apps" : name} yet, install {includes ? "them" : "it"} as shown below.</li>
-        <li>{slug === "notchly" ? "Open Notchly, go to Settings > License and paste the key." : copy ? `Open the ${includes ? "app’s" : name} menu, choose License and paste the key.` : `Paste the key when ${name} asks for it.`}</li>
+        <li>{slug === "notchly" ? "Open Notchly, open Settings, click Enter Key under Account, and paste the key." : copy ? `Open the ${includes ? "app’s" : name} menu, choose License and paste the key.` : `Paste the key when ${name} asks for it.`}</li>
       </ol>
       <h2 style={{ margin: "44px 0 16px" }}>Install {includes ? "all six" : name}</h2>
       {isPaidOnly && encodedToken ? (

@@ -43,7 +43,7 @@ export function buildDeliveryEmail({ product, licenseKey, orderId, downloadToken
   const steps = [
     `If you do not have ${app} yet, open Terminal, paste the line below and press Return. It puts ${it} in your Applications folder.`,
     product.slug === "notchly"
-      ? "Open Notchly, go to Settings > License and paste your key."
+      ? "Open Notchly, open Settings, click Enter Key under Account, and paste your key."
       : product.copy ? `Open the ${includes ? "app's" : name} menu, choose License and paste the key.` : `Paste the key when ${name} asks for it.`
   ];
   const unblock = NOTARISED || includes ? "" : `If you download it in a browser, macOS says it cannot check the app, because we are not in Apple's paid program yet. ${unblockHelpFor(product.slug)}`;

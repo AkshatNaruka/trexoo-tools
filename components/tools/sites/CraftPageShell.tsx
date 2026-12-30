@@ -189,16 +189,18 @@ export function CraftPageShell({ cfg }: { cfg: CraftPageConfig }) {
           <p className="tc-hero-note">{cfg.heroNote}</p>
         </div>
 
-        {/* Original app screenshot — the real product, first */}
+        {/* Hero stage: a custom product visual when given, otherwise the real app screenshot. */}
         <div className="tc-shot-wrap">
           <div className="tc-shot-frame">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={`/images/tools/${cfg.slug}.webp`}
-              alt={`${cfg.name} macOS app screenshot`}
-              width={1600}
-              height={1000}
-            />
+            {cfg.heroStage ?? (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={`/images/tools/${cfg.slug}.webp`}
+                alt={`${cfg.name} macOS app screenshot`}
+                width={1600}
+                height={1000}
+              />
+            )}
           </div>
         </div>
       </header>

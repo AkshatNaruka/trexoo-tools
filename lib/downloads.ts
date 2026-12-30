@@ -73,7 +73,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "Notchly",
     zip: {
       file: "Notchly.zip",
-      sha256: "58dac2dd5e423ff8906b297cc04cd693e1d95f004c4558d444234851076efd11",
+      sha256: "96a5ea7b1898a2c0ccec4c109c41f3d3ce685c15dd5f22d9b86ed9c0599f3a9b",
     },
   },
   portpilot: {
