@@ -96,7 +96,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
   },
   jsonlens: {
     ...small,
-    version: "2.2.0",
+    version: "3.0.0",
     headline: "Read, fix and format JSON on your Mac",
     lead: "Paste a response and see it as a clean outline. If something is wrong, JSONLens tells you the line and what is missing.",
     accent: "#4d69da",
@@ -109,14 +109,16 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "Find and copy a path", text: "Filter by key or value, then copy the path to it." },
       { title: "Large files", text: "Checks in the background, so typing stays smooth in big documents." },
       { title: "Works without internet", text: "Customer records and tokens never leave your Mac." },
-      { title: "Query with JSONPath", text: "Pull out values with $.items[*].sku, $..price, slices and filters like [?(@.price > 10)], then copy them as JSON." },
-      { title: "Check against a JSON Schema", text: "Paste a schema and see every mismatch with its path: types, required keys, enums, ranges, patterns, items and additional keys." }
+      { title: "Query with JSONPath", text: "Pull out values with $.items[*].sku, $..price, slices and filters like [?(@.price > 10)], then copy them as JSON or CSV." },
+      { title: "Check against a JSON Schema", text: "Paste a schema or make one from your document. See every mismatch with its path, including local $ref definitions." },
+      { title: "JSONC and JSON Lines", text: "Allow comments and trailing commas, or paste NDJSON and read every document. Format and minify both." },
+      { title: "Compare two versions", text: "Paste a second document and see an exact semantic diff by path. Key order and 9.0 versus 9 are ignored." }
     ],
-    limits: ["It reads standard JSON. Comments and trailing commas are reported as errors.", "Schema checks cover common keywords; $ref and remote schemas are not fetched.", "JSONPath covers paths, wildcards, slices, recursive keys and simple filters, not the whole specification."]
+    limits: ["Strict JSON is the default; comments, trailing commas and JSON Lines are read when you turn on or paste them.", "Schema checks cover common keywords and local $ref; remote schemas are never fetched automatically.", "JSONPath covers paths, wildcards, slices, recursive keys and simple filters, not the whole specification."]
   },
   hashcheck: {
     ...small,
-    version: "2.2.0",
+    version: "3.0.0",
     headline: "Check that a download is the real one",
     lead: "Drop a file and paste the checksum from the download page. HashCheck tells you whether they match.",
     accent: "#2e7d6b",
@@ -127,9 +129,10 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "Works out the type", text: "Paste SHA-256, SHA-512, SHA-384, SHA-1 or MD5. It knows which one it is." },
       { title: "Big files are fine", text: "Reads in small pieces, shows progress and can be cancelled." },
       { title: "Text too", text: "Switch to Text to get the checksums of anything you type." },
-      { title: "Check a whole folder", text: "Paste a SHA256SUMS file or make one from a folder, and see every match, change and missing file at once. Handy for releases and downloads." }
+      { title: "Check a whole folder", text: "Paste a SHA256SUMS file or make one from a folder, and see every match, change and missing file at once. Handy for releases and downloads." },
+      { title: "Inspect a release", text: "Drop an app, zip or DMG to see its SHA-256, bundle id, version, architectures, minimum macOS, code signature, hardened runtime, Gatekeeper verdict and archive contents in one place." }
     ],
-    limits: ["A matching checksum proves the file is the same one the page describes. It is not a virus scan.", "Manifest mode reads the usual sha256sum and BSD checksum files for SHA-256, SHA-512, SHA-384, SHA-1 and MD5."]
+    limits: ["A matching checksum proves the file is the same one the page describes. It is not a virus scan.", "Manifest mode reads the usual sha256sum and BSD checksum files for SHA-256, SHA-512, SHA-384, SHA-1 and MD5.", "Release inspection hashes a disk image but does not mount it; zip contents are listed without opening files."]
   },
   timestamp: {
     ...small,
@@ -167,7 +170,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
   },
   textdiff: {
     ...small,
-    version: "2.2.0",
+    version: "3.0.0",
     headline: "See exactly what changed between two texts",
     lead: "Paste two versions of a contract, a config or some code. TextDiff marks the changed words, not only the changed lines.",
     accent: "#278150",
@@ -179,9 +182,11 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "Ignore the noise", text: "Leave out differences in spaces or capital letters." },
       { title: "Makes a patch", text: "Save the changes as a patch file that works with git apply." },
       { title: "Compare folders", text: "Choose two folders and see every added, removed and changed file with sizes. Open any text file's diff with one click." },
-      { title: "Share an HTML report", text: "Save a standalone page with the summary and coloured changes that anyone can open, no app needed." }
+      { title: "Share an HTML report", text: "Save a standalone page with the summary and coloured changes that anyone can open, no app needed." },
+      { title: "Compare JSON by meaning", text: "Switch to JSON to ignore key order and formatting and see only paths whose value changed, was added or was removed." },
+      { title: "Compare CSV tables", text: "Switch to CSV to match rows by their key column and list only added, removed or changed rows and cells, regardless of row order." }
     ],
-    limits: ["Compares plain text and UTF-8 files. It does not open Word or PDF files.", "Compares two files or two folders. It does not merge three versions."]
+    limits: ["Text and folder modes compare plain UTF-8 files. JSON and CSV modes compare data, not Word or PDF files.", "Compares two files, two folders or two tables. It does not merge three versions."]
   },
   datecalc: {
     ...small,
