@@ -236,7 +236,7 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
   },
   qrforge: {
     ...small,
-    version: "3.1.0",
+    version: "3.1.1",
     headline: "Make QR codes that never expire",
     lead: "Create codes for links, Wi-Fi, contact cards and UPI payments. QRForge reads each one back to check that it works before you print it.",
     demo: "qr",
@@ -248,11 +248,11 @@ export const TOOL_COPY: Record<string, ToolCopy> = {
       { title: "Your colors and shape", text: "Start from six color pairs that scan well or pick your own, in squares or dots." },
       { title: "No middleman", text: "The link is inside the code itself. No short link, no account, nothing that can be switched off later." },
       { title: "Batch codes in one go", text: "Paste name and payload lines and save every code as SVG and 1024px PNG in one folder, using the same colours and shape." },
-      { title: "Sticker print sheets", text: "Turn a batch into an A4 PDF sheet with cut guides and a label under each code. Pick 2–6 columns and 4–10 rows per page." },
+      { title: "Sticker print sheets", text: "Turn a batch into an A4 PDF sheet with cut guides and a label under each code. Pick 2–6 columns and 4–10 rows per page. Skipped or overlong rows are reported by line number before writing, and every cell on the finished PDF is scanned back." },
       { title: "UPI payment codes", text: "Build a UPI link with payee ID, name and optional amount and note for Indian payment apps. Leave the amount empty to let the payer choose." },
       { title: "Centre logo with a scan check", text: "Choose a PNG or JPEG logo, pick Quartile or High repair, and QRForge shows it in the middle with a clear pad. The finished picture is scanned back, so you know before printing if the logo makes it unreadable. Logo appears in PNG, SVG, PDF, batch files and sticker sheets." }
     ],
-    limits: ["Because nothing sits in between, you cannot count scans or change the link after printing.", "Logo images are used for the current session only and are not saved in the app. Choose a small central logo and use Quartile or High repair.", "Batch mode reads one code per line: name and payload, separated by a comma or tab, or just the payload.", "UPI codes open a payment request in the payer’s app; QRForge does not confirm or process payments.", "Print sheets are saved as PDFs for your printer; the app does not print directly."]
+    limits: ["Because nothing sits in between, you cannot count scans or change the link after printing.", "Logo images are used for the current session only and are not saved in the app. Choose a small central logo and use Quartile or High repair.", "Batch mode reads one code per line: name and payload, separated by a comma or tab, or just the payload.", "UPI codes open a payment request in the payer’s app; QRForge does not confirm or process payments.", "Print sheets are saved as PDFs for your printer; the app does not print directly, and a software scan check does not replace testing a printed sheet with a phone."]
   },
   imageshrink: {
     ...small,

@@ -141,7 +141,7 @@ export const DOWNLOADS: Record<string, ToolDownload> = {
     name: "QRForge",
     zip: {
       file: "QRForge.zip",
-      sha256: "4a8f2416cad616358230f5723dd73a609f3a21c373db259fdd97498f8833dc8e",
+      sha256: "cc27b9c12bd2b746cb0451b031af9132b0b4b94eb36cb36f852c399b57c64991",
     },
   },
   imageshrink: {
